@@ -36,6 +36,7 @@ from .main import create_app, templates
 
 SCENES = ("normal", "late")
 TREES = ("/s/", "/api/slip/", "/api/counter/", "/api/pos/")
+AWAY = "/api/counter/away"                        # sent by a closing page, not by a finger
 PAGES = {"/counter", "/resume-visit", "/api/events/stream"}
 JOIN = re.compile(r"/j/([A-Za-z0-9_-]{16})(/s/[A-Za-z0-9_-]{22}|/counter)")
 RECEIPT = re.compile(r"/(?:s|api/slip)/([A-Za-z0-9_-]{22})(?:/|$)")
@@ -238,12 +239,13 @@ class Lounge:
 
         The shop frame of the same page may open a moment later on a phone. Its desk counts as present from now on
         for one heartbeat period; if the frame never comes, the shops go quiet exactly as they do at the booth.
+        It has a name of its own: the page being left signs off its shop frame late, with the new room's cookie.
         """
         with room.app.state.database.transaction() as db:
             now = int(self.clock())
             relay.expire(db, now)
             receipt.after_expiration(db, now)
-            receipt.pulse(db, now, "pc/" + owner, receipt.ALL)
+            receipt.pulse(db, now, "tour/" + owner, receipt.ALL)
             return (receipt.resume(db, now, owner=owner)
                     or receipt.booth_round(db, now, "tour-" + secrets.token_hex(12), 2, room.scene))
 
@@ -283,7 +285,7 @@ class Lounge:
         inner = dict(scope, scheme=self.scheme, headers=headers, client=("127.0.0.1" if presenter else "phone", 0))
         inner.pop("state", None)
         room.seen, room.entered = self.clock(), True
-        room.played |= scope["method"] == "POST"
+        room.played |= scope["method"] == "POST" and path != AWAY
         stream = path == FEED
         room.streams += stream
         try:

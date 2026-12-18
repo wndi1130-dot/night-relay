@@ -121,6 +121,29 @@ def test_shops_go_quiet_when_the_shop_screen_never_opens(tmp_path, clock):
     play(story, tmp_path, clock)
 
 
+def test_the_page_being_left_cannot_switch_off_the_new_shops(tmp_path, clock):
+    """Its shop frame signs off after the new room's cookie has arrived, so the sign-off reaches the new room."""
+    async def story(lounge, visitor):
+        c = visitor()
+        await enter(c)
+        await good(c.get("/api/counter/state"))
+        for again in ("/?new=1", "/?new=1&scene=late", "/"):
+            page = await good(c.get(again, follow_redirects=True))
+            token = re.search(r'data-token="([A-Za-z0-9_-]{22})"', page.text)[1]
+            room = lounge.rooms[c.cookies["nr_room"].split(".")[0]]
+            await good(c.post("/api/counter/away"))
+            assert room.played == (again == "/")                        # closing a page is not using the demo
+            assert (await ask(c, token))["chain"]
+            assert room.played
+            await good(c.post(f"/api/slip/{token}/cancel", json={}))
+        token = (await enter(c, "late"))["token"]
+        await good(c.post("/api/counter/away"))
+        assert (await good(c.get("/api/slip/" + token))).json()["items"]
+        clock.advance(15)                                              # no shop screen came: quiet after one heartbeat
+        assert not (await good(c.get("/api/slip/" + token))).json()["items"]
+    play(story, tmp_path, clock)
+
+
 def test_one_identity_for_every_frame_and_one_receipt_per_reload(tmp_path, clock):
     async def story(lounge, visitor):
         c = visitor()
@@ -358,6 +381,7 @@ def test_a_started_demo_outlives_screens_that_were_only_opened(tmp_path, clock):
             opened = (await enter(other))["token"]
             for page in (f"/s/{opened}?stage=true", "/counter", "/api/pos/health"):
                 await good(other.get(page))
+            await good(other.post("/api/counter/away"))              # the tab was closed again
         assert len(lounge.rooms) == 3 and mine in lounge.rooms
         assert (await good(judge.get("/api/slip/" + token))).json()["status"] == "REQUESTED"
     play(story, tmp_path, clock, limit=3)

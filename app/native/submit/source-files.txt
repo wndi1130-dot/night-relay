@@ -38,6 +38,7 @@ app/engine/policy.py
 app/engine/receipt.py
 app/engine/relay.py
 app/launch.py
+app/lounge.py
 app/main.py
 app/native/build.ps1
 app/native/night_policy.dll
@@ -51,6 +52,7 @@ app/README.md
 app/receipt_routes.py
 app/requirements.lock
 app/requirements.txt
+app/requirements-web.txt
 app/services/__init__.py
 app/services/desk.py
 app/services/experiment.py
@@ -106,11 +108,14 @@ app/static/style.css
 app/static/tickets.js
 app/static/times.json
 app/static/title.woff2
+app/static/tour.css
+app/static/tour.js
 app/static/words.js
 app/static/zh.json
 app/templates/base.html
 app/templates/cards.html
 app/templates/counter.html
+app/templates/framed.html
 app/templates/guest.html
 app/templates/ledger.html
 app/templates/merchant.html
@@ -119,6 +124,7 @@ app/templates/pilot.html
 app/templates/rescan.html
 app/templates/show.html
 app/templates/slip.html
+app/templates/tour.html
 app/tests/__init__.py
 app/tests/booth-check.js
 app/tests/conftest.py
@@ -138,6 +144,7 @@ app/tests/test_field.py
 app/tests/test_groups.py
 app/tests/test_guest_recovery.py
 app/tests/test_launch.py
+app/tests/test_lounge.py
 app/tests/test_receipts.py
 app/tests/test_relay_chain.py
 app/tests/test_transit_live.py

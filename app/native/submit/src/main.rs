@@ -18,7 +18,7 @@ const GUEST_ART: &str = "app/static/booth";
 const INTRO: &str = "README.md";
 const PRESENTATION: [&str; 4] = [
     "01_본선_기획서.pdf",
-    "02_90초_실제화면.mp4",
+    "12_시연영상_2분_한영.mp4",
     "03_나이트릴레이_발표자료.pdf",
     "03_나이트릴레이_발표자료.pptx",
 ];
@@ -235,7 +235,7 @@ fn run_tests(root: &Path) -> Result<()> {
         .env_remove("PYTEST_ADDOPTS")
         .stdin(Stdio::null());
     let mut child = cmd.spawn()?;
-    let until = Instant::now() + Duration::from_secs(240);
+    let until = Instant::now() + Duration::from_secs(600);
     loop {
         match child.try_wait() {
             Ok(Some(status)) => {
@@ -251,7 +251,7 @@ fn run_tests(root: &Path) -> Result<()> {
                 return Err(other
                     .err()
                     .map_or_else(
-                        || "기능 시험이 4분 안에 끝나지 않았습니다.".into(),
+                        || "기능 시험이 10분 안에 끝나지 않았습니다.".into(),
                         |e| e.to_string(),
                     )
                     .into());

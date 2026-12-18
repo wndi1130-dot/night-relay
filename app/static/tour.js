@@ -81,10 +81,15 @@
  }else openShop();
  window.addEventListener('beforeunload',()=>{leaving=true});window.addEventListener('pageshow',()=>{leaving=false});
  // Both frames follow the demo themselves. This page only has to notice that its room is gone.
+ // Gone at the very first answer means this browser keeps no cookies: reloading would never end.
+ let met=false;
  watch(async()=>{
-   try{await request('/api/pos/health')}
+   try{await request('/api/pos/health');met=true}
    catch(e){
-     if(e.key==='ROOM_GONE'&&!framed&&!leaving)location.replace('/');
+     if(e.key==='ROOM_GONE'&&!framed&&!leaving){
+       if(met)location.replace('/');
+       else{text('framed','시연에 연결하지 못했어요. 브라우저에서 쿠키를 켠 뒤 여기를 누르세요 ↗');el('framed').hidden=false}
+     }
      if(e.key==='PRESENTER_ONLY')text('now-text','이 브라우저가 다른 시연에 연결됐어요. 「처음부터 다시」를 누르면 새로 시작해요.');
      throw e;
    }

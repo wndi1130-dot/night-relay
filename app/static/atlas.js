@@ -27,7 +27,7 @@ window.Atlas=(()=>{
     const web=links.naver_web||'',naver=ANDROID&&links.naver?links.naver.replace(/^nmap:\/\//,'intent://')+
       '#Intent;scheme=nmap;package=com.nhn.android.nmap;S.browser_fallback_url='+enc(web)+';end':IOS&&links.naver?links.naver:web;
     const row=[['kakao',links.kakaomap,'openKakao'],['naver',naver,'openNaver'],['google',links.google,'openGoogle']].filter(v=>v[1]);
-    return `<div class="handoff">${row.map(([app,href,label])=>`<a class="handoff-btn ${app}" href="${esc(href)}"${/^https:/.test(href)?' target="_blank" rel="noopener noreferrer"':''} data-external="map"${app==='naver'?` data-web="${esc(web)}"`:''}>${tr(label)} ↗</a>`).join('')}</div>`;
+    return `<div class="handoff">${row.map(([app,href,label])=>`<a class="handoff-btn ${app}" href="${esc(href)}"${/^https:/.test(href)?' target="_blank" rel="noopener noreferrer"':''} data-external="map"${app==='naver'?` data-web="${esc(web)}"`:''}>${tr(label)}<i aria-hidden="true">↗</i></a>`).join('')}</div>`;
   }
   function ways(mode,from,a,to,b,name=to,search=to){
     return {kakaomap:url(mode,from,a,to,b),
