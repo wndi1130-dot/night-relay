@@ -6,6 +6,7 @@ every visitor gets their own app instance with its own SQLite file. Nobody sees 
 
 - The browser that opened the room is its presenter (cookie `<room>.<key>`): it plays both the guest and the shop.
 - A phone that scans the receipt or the shop QR joins that room (cookie `<room>`) with the ordinary phone rights.
+  The receipt itself is remembered apart (`<room>.<receipt>`), so a phone keeps a demo of its own next to it.
 - Presenter tools outside the demo (/ops, /merchant, /show, /r) are not served here at all.
 - Rooms are simulated shops and simulated payments. They are deleted when idle.
 """
@@ -37,9 +38,12 @@ SCENES = ("normal", "late")
 TREES = ("/s/", "/api/slip/", "/api/counter/", "/api/pos/")
 PAGES = {"/counter", "/resume-visit", "/api/events/stream"}
 JOIN = re.compile(r"/j/([A-Za-z0-9_-]{16})(/s/[A-Za-z0-9_-]{22}|/counter)")
-COOKIE, TICKET = "nr_room", "nr_ticket"
+RECEIPT = re.compile(r"/(?:s|api/slip)/([A-Za-z0-9_-]{22})(?:/|$)")
+FEED = "/api/events/stream"
+COOKIE, GUEST, TICKET = "nr_room", "nr_guest", "nr_ticket"
 TICKET_FORM = re.compile(r"[A-Za-z0-9_-]{32}")     # the booth app's own anonymous guest cookie
 REUSE, IDLE, LIFE = 40 * 60, 25 * 60, 4 * 3600    # seconds: reopen the same room / no requests / hard limit
+UNUSED = 3 * 60                                   # a page that never loaded its screens: crawlers, link previews
 SPARE, LOW = 150, 25                              # empty rooms kept ready so a crowd does not wait for a database
 HEADERS = {"Cache-Control": "no-store", "Referrer-Policy": "no-referrer", "X-Content-Type-Options": "nosniff"}
 CSP = ("default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; "
@@ -50,6 +54,7 @@ class Room:
     def __init__(self, folder, base, clock):
         self.id, self.key = secrets.token_urlsafe(12), secrets.token_urlsafe(18)
         self.scene, self.born, self.seen, self.streams = "normal", clock(), clock(), 0
+        self.entered = self.played = False        # its screens were loaded / somebody pressed something
         self.folder = Path(folder) / self.id
         self.folder.mkdir(parents=True)
         self.app = create_app(self.folder / "room.db", clock, link=f"{base}/j/{self.id}", gate=0)
@@ -59,6 +64,10 @@ class Room:
     async def open(self):
         await self._life.__aenter__()
         return self
+
+    def worth(self):
+        """What goes last when the house is full: left rooms first, then unused ones, then sleeping screens."""
+        return self.born >= 0, self.streams > 0, self.played, self.entered, self.seen
 
     async def close(self):
         with suppress(Exception):
@@ -71,7 +80,7 @@ class Room:
 
 
 class Lounge:
-    def __init__(self, base, folder=None, clock=time.time, limit=400):
+    def __init__(self, base, folder=None, clock=time.time, limit=800):
         self.base = base.rstrip("/")
         target = urlsplit(self.base)
         if target.scheme not in ("http", "https") or not target.hostname or target.path or target.query:
@@ -85,8 +94,8 @@ class Lounge:
 
     # ---- rooms -------------------------------------------------------------------------------------------------
     async def create(self, scene):
-        while len(self.rooms) >= self.limit:   # the longest-idle room goes first; open screens go last
-            await self.drop(min(self.rooms.values(), key=lambda r: (r.streams > 0, r.seen)))
+        while len(self.rooms) >= self.limit:
+            await self.drop(min(self.rooms.values(), key=Room.worth))
         self._arrival = time.monotonic()
         room = await (self.spare.pop() if self.spare else await self._build()).open()
         room.scene, room.born, room.seen = scene, self.clock(), self.clock()
@@ -115,7 +124,7 @@ class Lounge:
     async def sweep(self):
         now = self.clock()
         for room in list(self.rooms.values()):
-            if now - room.born > LIFE or (not room.streams and now - room.seen > IDLE):
+            if now - room.born > LIFE or (not room.streams and now - room.seen > (IDLE if room.entered else UNUSED)):
                 await self.drop(room)
 
     async def _sweep_forever(self):
@@ -125,7 +134,16 @@ class Lounge:
                 await self.sweep()
 
     def find(self, request):
-        """(room, presenter?) for this browser. A wrong key is treated as no room, never as a guest."""
+        """(room, presenter?) for this browser. A wrong key is treated as no room, never as a guest.
+
+        A scanned receipt leads to its own room with guest rights, whatever else this browser has open.
+        """
+        path = request.url.path
+        named = RECEIPT.match(path)
+        token = named[1] if named else request.query_params.get("slip") if path == FEED else None
+        place, _, scanned = request.cookies.get(GUEST, "").partition(".")
+        if token and token == scanned and place in self.rooms:
+            return self.rooms[place], False
         name, _, key = request.cookies.get(COOKIE, "").partition(".")
         room = self.rooms.get(name)
         if room is None or (key and not secrets.compare_digest(key.encode(), room.key.encode())):
@@ -159,14 +177,23 @@ class Lounge:
         if path == "/favicon.ico":
             return RedirectResponse("/static/mark.svg", 308)
         if path == "/":
+            if request.headers.get("sec-fetch-dest") in ("iframe", "frame", "embed", "object"):
+                # Another site's frame gets no cookies, so the demo cannot run there and must not use up rooms.
+                page = templates.get_template("framed.html").render(home=self.base)
+                return HTMLResponse(page, headers={**HEADERS, "Content-Security-Policy": CSP})
             return await self._tour(request)
         joined = JOIN.fullmatch(path)
         if joined:
-            room, own = self.rooms.get(joined[1]), self.find(request)
+            room, (own, presenter) = self.rooms.get(joined[1]), self.find(request)
             if room is None:
                 return RedirectResponse("/", 303, headers=HEADERS)
             answer = RedirectResponse(joined[2], 303, headers=HEADERS)
-            if own[0] is not room:                    # the presenter's own browser keeps its rights
+            if presenter and own is room:             # scanned on the presenting computer itself
+                return answer
+            guest = joined[2].startswith("/s/")
+            if guest:
+                self._remember(answer, f"{room.id}.{joined[2][3:]}", GUEST)
+            if not (guest and presenter):             # a demo of its own stays open beside the scanned receipt
                 self._remember(answer, room.id)
             return answer
         return None
@@ -255,8 +282,9 @@ class Lounge:
             headers.append((b"host", b"127.0.0.1"))
         inner = dict(scope, scheme=self.scheme, headers=headers, client=("127.0.0.1" if presenter else "phone", 0))
         inner.pop("state", None)
-        room.seen = self.clock()
-        stream = path == "/api/events/stream"
+        room.seen, room.entered = self.clock(), True
+        room.played |= scope["method"] == "POST"
+        stream = path == FEED
         room.streams += stream
         try:
             await room.app(inner, receive, send)

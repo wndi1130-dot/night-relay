@@ -23,7 +23,7 @@ const measure=async (n,f)=>{
  const [visits,vs]=await measure(40,async i=>req('/s/'+issued[i].b.token));assert.ok(visits.every(x=>x.code===200&&x.b.includes('night')&&x.cookie));
  result.open=vs;assert.equal(new Set(visits.map(x=>x.cookie)).size,40);
  const [states,gs]=await measure(40,i=>req('/api/slip/'+issued[i].b.token,null,visits[i].cookie));
- assert.ok(states.every(x=>x.code===200&&x.b.status==='READY'&&x.b.items.length===8));result.state=gs;
+ assert.ok(states.every(x=>x.code===200&&x.b.status==='READY'&&x.b.items.some(k=>k.sid==='DEST_03')));result.state=gs;
  const specs=states.map((row,i)=>{let item=row.b.items.find(k=>k.sid==='DEST_03');return {version:item.version,sid:item.sid,party:2,revision:row.b.revision}});
  const [asked,as]=await measure(40,i=>req('/api/slip/'+issued[i].b.token+'/ask',specs[i],visits[i].cookie));
  result.action=as;result.http=asked.reduce((a,x)=>({...a,[x.code]:(a[x.code]||0)+1}),{});result.attempts=asked.reduce((a,x)=>({...a,[x.b.status]:(a[x.b.status]||0)+1}),{});

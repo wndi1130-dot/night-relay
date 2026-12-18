@@ -7,7 +7,7 @@ import httpx
 import pytest
 
 from app.engine import receipt
-from app.lounge import IDLE, LIFE, REUSE, Lounge
+from app.lounge import IDLE, LIFE, REUSE, UNUSED, Lounge
 
 BASE = "https://night.example"
 
@@ -306,6 +306,162 @@ def test_rooms_stay_bounded_and_open_screens_survive(tmp_path, clock):
         await lounge.sweep()
         assert not lounge.rooms
     play(story, tmp_path, clock, limit=3)
+
+
+def test_a_started_demo_outlives_pages_nobody_used(tmp_path, clock):
+    """Crawlers and link previews open rooms too. They must not push out a juror whose phone went to sleep."""
+    async def story(lounge, visitor):
+        judge, reader = visitor(), visitor()
+        token = (await enter(judge))["token"]
+        mine = next(iter(lounge.rooms))
+        await ask(judge, token)
+        clock.advance(5)
+        await enter(reader)
+        await good(reader.get("/counter"))
+        theirs = next(r for r in lounge.rooms if r != mine)
+        for _ in range(8):
+            clock.advance(2)
+            await good(visitor().get("/"))
+        assert len(lounge.rooms) == 4 and {mine, theirs} <= set(lounge.rooms)
+        assert (await good(judge.get("/api/slip/" + token))).json()["status"] != "READY"
+        await good(judge.get("/?new=1"), 303)                     # a demo its visitor has left goes before all others
+        clock.advance(1)
+        await good(visitor().get("/"))
+        assert mine not in lounge.rooms and theirs in lounge.rooms
+    play(story, tmp_path, clock, limit=4)
+
+
+def test_pages_nobody_used_leave_early(tmp_path, clock):
+    async def story(lounge, visitor):
+        judge, reader = visitor(), visitor()
+        await ask(judge, (await enter(judge))["token"])
+        await enter(reader)
+        await good(reader.get("/counter"))
+        used = set(lounge.rooms)
+        for _ in range(5):
+            await good(visitor().get("/"))
+        clock.advance(UNUSED + 1)
+        await lounge.sweep()
+        assert set(lounge.rooms) == used
+    play(story, tmp_path, clock)
+
+
+def test_a_started_demo_outlives_screens_that_were_only_opened(tmp_path, clock):
+    async def story(lounge, visitor):
+        judge = visitor()
+        token = (await enter(judge))["token"]
+        mine = next(iter(lounge.rooms))
+        await ask(judge, token)
+        for _ in range(6):
+            clock.advance(2)
+            other = visitor()
+            opened = (await enter(other))["token"]
+            for page in (f"/s/{opened}?stage=true", "/counter", "/api/pos/health"):
+                await good(other.get(page))
+        assert len(lounge.rooms) == 3 and mine in lounge.rooms
+        assert (await good(judge.get("/api/slip/" + token))).json()["status"] == "REQUESTED"
+    play(story, tmp_path, clock, limit=3)
+
+
+@pytest.mark.parametrize("shop_first", [False, True])
+@pytest.mark.parametrize("away, guest, desk", [(10, "REQUESTED", ["REQUESTED"]), (22, "EXHAUSTED", []), (60, "EXHAUSTED", []),
+                                               (IDLE - 60, "EXHAUSTED", [])])
+def test_a_returning_visitor_finds_every_deadline_settled(tmp_path, clock, away, guest, desk, shop_first):
+    """Both screens were dark, so the room slept. The very first answer must be up to date, whichever screen asks.
+
+    A dark shop screen is skipped by rule, so after the 20 seconds the round is over and the guest gets a next step.
+    """
+    async def story(lounge, visitor):
+        c = visitor()
+        token = (await enter(c))["token"]
+        await ask(c, token)
+        await good(c.get("/api/counter/state"))
+        clock.advance(away)
+        await lounge.sweep()
+        for look in ("shop", "guest") if shop_first else ("guest", "shop"):
+            if look == "guest":
+                assert (await good(c.get("/api/slip/" + token))).json()["status"] == guest
+            else:
+                assert [v["status"] for v in (await good(c.get("/api/counter/state"))).json()["current"]] == desk
+        if guest == "EXHAUSTED":
+            await good(c.get("/?new=1"), 303)
+            await whole_round(c, (await enter(c))["token"])
+    play(story, tmp_path, clock)
+
+
+def test_scanning_another_demo_keeps_both(tmp_path, clock):
+    """One phone: its own demo is open, then it scans the receipt on the presenter's screen."""
+    async def story(lounge, visitor):
+        stage, phone = visitor(), visitor()
+        shown, own = await enter(stage), await enter(phone)
+        page = await good(phone.get(shown["link"], follow_redirects=True))
+        assert page.url.path == "/s/" + shown["token"]
+        await good(phone.get("/api/pos/health"))                       # its own shop still answers
+        await good(stage.get("/api/counter/state"))
+        await ask(phone, shown["token"])
+        await decide(stage, "yes")
+        assert (await good(phone.get("/api/slip/" + shown["token"]))).json()["code"]
+        await whole_round(phone, own["token"])
+        assert (await good(phone.get("/api/slip/" + shown["token"]))).json()["status"] == "HELD"
+        await good(phone.get("/api/pos/print/" + shown["token"]), 404)   # still no presenter rights over there
+        scanned = phone.cookies["nr_guest"]
+        for key in ("", ".wrong"):                                     # a guest pass never becomes a presenter key
+            thief = {"cookie": f"nr_room={scanned.split('.')[0]}{key}; nr_guest={scanned}"}
+            assert (await visitor().get("/api/pos/health", headers=thief)).status_code in (403, 409)
+            assert (await visitor().get("/api/counter/state", headers=thief)).status_code in (403, 409)
+    play(story, tmp_path, clock)
+
+
+def test_the_change_signal_follows_the_scanned_receipt(tmp_path, clock):
+    """One browser shares one event stream between its tabs, so the page names the receipt it shows."""
+    async def story(lounge, visitor):
+        stage, phone = visitor(), visitor()
+        shown, own = await enter(stage), await enter(phone)
+        await good(phone.get(shown["link"]), 303)
+        cookies = "; ".join(f"{k}={v}" for k, v in phone.cookies.items()).encode()
+        for token, home in ((shown["token"], stage), (own["token"], phone), ("", phone)):
+            room = lounge.rooms[home.cookies["nr_room"].split(".")[0]]
+            query = b"slip=" + token.encode() if token else b""
+            scope = {"type": "http", "asgi": {"version": "3.0"}, "http_version": "1.1", "method": "GET", "scheme": "https",
+                     "path": "/api/events/stream", "raw_path": b"/api/events/stream", "query_string": query, "root_path": "",
+                     "headers": [(b"host", b"night.example"), (b"cookie", cookies)],
+                     "client": ("198.51.100.7", 1), "server": ("night.example", 443)}
+
+            async def send(message):
+                pass
+            listening = asyncio.create_task(lounge(scope, asyncio.Event().wait, send))
+            await asyncio.sleep(.3)
+            assert [r for r in lounge.rooms.values() if r.streams] == [room]
+            listening.cancel()
+            await asyncio.gather(listening, return_exceptions=True)
+    play(story, tmp_path, clock)
+
+
+def test_a_guest_phone_may_open_the_entrance_too(tmp_path, clock):
+    async def story(lounge, visitor):
+        stage, phone = visitor(), visitor()
+        shown = await enter(stage)
+        await good(phone.get(shown["link"], follow_redirects=True))
+        await good(phone.get("/api/pos/health"), 403)
+        own = await enter(phone)
+        assert own["token"] != shown["token"] and len(lounge.rooms) == 2
+        await good(stage.get("/api/counter/state"))
+        await ask(phone, shown["token"])
+        await decide(stage, "yes")
+        assert (await good(phone.get("/api/slip/" + shown["token"]))).json()["code"]
+    play(story, tmp_path, clock)
+
+
+def test_an_embedded_entrance_offers_a_new_window_and_opens_no_room(tmp_path, clock):
+    async def story(lounge, visitor):
+        c = visitor()
+        page = await good(c.get("/", headers={"sec-fetch-dest": "iframe", "sec-fetch-site": "cross-site"}))
+        assert not lounge.rooms and "data-token" not in page.text and "<iframe" not in page.text
+        assert f'href="{BASE}/"' in page.text and 'target="_blank"' in page.text
+        assert "https://*.aifactory.space" in page.headers["content-security-policy"] and not c.cookies
+        await enter(c)
+        assert len(lounge.rooms) == 1
+    play(story, tmp_path, clock)
 
 
 @pytest.mark.parametrize("bad", ["", "night.example", "https://night.example/path", "ftp://night.example"])

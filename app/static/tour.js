@@ -54,7 +54,7 @@
    if(phase==='HELD'&&seen?.code)text('now-text','약도와 번호가 열렸어요. 점주 화면에 '+seen.code.slice(0,3)+' '+seen.code.slice(3)+' 번을 넣고 「입장 확인」을 누르세요.');
  }
  // On a phone the shop sits behind a tab: it opens once the guest screen has been drawn, not before.
- function openShop(){if(!el('cashier').getAttribute('src'))el('cashier').src='/counter'}
+ function openShop(){if(!framed&&!el('cashier').getAttribute('src'))el('cashier').src='/counter'}
  function loadQr(){
    if(!phone.open||!current.printable||phase!=='READY'||el('qr').getAttribute('src'))return;
    el('qr').src='/api/pos/print/'+current.token;el('qr').hidden=false;
@@ -85,6 +85,7 @@
    try{await request('/api/pos/health')}
    catch(e){
      if(e.key==='ROOM_GONE'&&!framed&&!leaving)location.replace('/');
+     if(e.key==='PRESENTER_ONLY')text('now-text','이 브라우저가 다른 시연에 연결됐어요. 「처음부터 다시」를 누르면 새로 시작해요.');
      throw e;
    }
  },30000,true);

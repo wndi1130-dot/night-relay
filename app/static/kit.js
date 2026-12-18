@@ -25,7 +25,9 @@ window.NR=(()=>{
     let feed=null,channel=null,unlock=null,closed=false,pending=null;
     const open=()=>{
       if(closed)return;
-      feed=new EventSource('/api/events/stream');
+      // A scanned receipt may belong to another public demo than the one this browser runs itself.
+      const slip=location.pathname.match(/^\/s\/([\w-]{22})$/);
+      feed=new EventSource('/api/events/stream'+(slip?'?slip='+slip[1]:''));
       feed.addEventListener('refresh',()=>{if(!closed){channel?.postMessage(1);changed()}});
       feed.onerror=()=>{if(!closed)failed()};
     };
