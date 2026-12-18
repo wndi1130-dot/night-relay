@@ -96,6 +96,7 @@ class Lounge:
         self.packed = GZipMiddleware(self.static, minimum_size=720, compresslevel=6)
         self.spare, self._building, self._tasks, self._arrival = [], asyncio.Semaphore(3), [], 0.0
         self.stage, self.seats, self._staging = "", {"guest": ("", 0.0), "shop": ("", 0.0)}, asyncio.Lock()
+        self.crew = []                                # phones that have been on stage: they may always come back
 
     # ---- rooms -------------------------------------------------------------------------------------------------
     async def create(self, scene):
@@ -211,8 +212,7 @@ class Lounge:
             return HTMLResponse("", 200 if request.method == "HEAD" else 405, headers=HEADERS)
         device = request.cookies.get(STAGE, "")
         holder, seen = self.seats[seat]
-        ours = bool(device) and device in [name for name, _ in self.seats.values()]
-        if holder and self.clock() - seen < SEATED and not ours:
+        if holder and self.clock() - seen < SEATED and device not in self.crew:
             return RedirectResponse("/", 303, headers=HEADERS)          # the audience never lands on the stage
         if not TICKET_FORM.fullmatch(device):
             device = secrets.token_urlsafe(24)
@@ -230,6 +230,7 @@ class Lounge:
             for name, (owner, _) in self.seats.items():
                 if owner == device:                   # this phone changed sides
                     self.seats[name] = ("", 0.0)
+            self.crew = [device, *(name for name in self.crew if name != device)][:200]
             self.seats[seat] = (device, 0.0)          # held once its screen asks for something, not by a link preview
         answer = RedirectResponse("/s/" + token if token else "/counter", 303, headers=HEADERS)
         self._remember(answer, device, STAGE, 43200)

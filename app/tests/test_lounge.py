@@ -518,6 +518,28 @@ def test_the_audience_gets_its_own_demo_while_the_stage_is_on(tmp_path, clock):
     play(story, tmp_path, clock)
 
 
+def test_the_presenter_takes_the_stage_back(tmp_path, clock):
+    """The guest phone slept, somebody in the audience scanned first and is already pressing buttons."""
+    async def story(lounge, visitor):
+        shop, guest, stranger = visitor(), visitor(), visitor()
+        await scan(shop, "shop")
+        await good(guest.get("/api/slip/" + await scan(guest, "guest")))
+        clock.advance(SEATED)
+        await good(shop.get("/api/counter/state"))
+        taken = await scan(stranger, "guest")
+        await ask(stranger, taken)
+        token = await scan(guest, "guest")                               # no waiting, whoever sits there now
+        await good(guest.get("/api/slip/" + token))
+        page = await good(stranger.get("/api/slip/" + taken))
+        assert page.json()["status"] not in ("REQUESTED", "HELD")
+        await ask(guest, token)
+        await decide(shop, "yes")
+        assert (await good(guest.get("/api/slip/" + token))).json()["status"] == "HELD"
+        page = await good(visitor().get("/stage/guest", follow_redirects=True))
+        assert page.url.path == "/"
+    play(story, tmp_path, clock)
+
+
 def test_the_stage_survives_a_long_wait_and_a_lost_room(tmp_path, clock):
     async def story(lounge, visitor):
         shop, guest = visitor(), visitor()
