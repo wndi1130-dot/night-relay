@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}계산대와 예약석 표지{% endblock %}
+{% block body %}
+<div class="print-toolbar"><a href="/ops" class="sub-link">← 시험 도구</a><a href="/show" target="_blank" rel="noopener">연무장 식당 · 발급 화면 ↗</a><button id="print" class="primary" disabled>A4 인쇄 / PDF 저장</button></div>
+<main class="print-paper">
+<section class="fold-card" id="bill">
+ <div class="eyebrow">NIGHT RELAY &nbsp; / &nbsp; SEONGSU</div>
+ <h1>식사 다음,<br>한 곳 더 갈까요?</h1>
+ <p>두 분까지, 앱 설치 없이.<br>가게가 답한 뒤에 출발해 주세요.</p>
+ <p class="small">체험용 · 실제 예약과 결제 없음</p>
+ <div id="printed-qr"><img width="182" height="182" alt="일회용 영수증 QR" id="code-img" hidden><b id="printed-address" role="status"></b></div>
+</section>
+<div class="dashed">자르는 선 &nbsp; ✂</div>
+<section class="fold-card" id="reserved">
+ <div class="eyebrow">NIGHT RELAY &nbsp; / &nbsp; 예약석 표지</div>
+ <h1>잠시 비워 둔<br>자리예요.</h1>
+ <p>곧 도착하는 한 팀을 기다립니다.<br>We’re holding this table for a guest.</p>
+ <div class="seat-mark">15<small>분</small></div>
+</section>
+<p class="small muted">점주는 수락하는 순간 표지를 올리고, 입장·취소·만료 시 회수해 주세요. 새 손님에게 약속하려면 다시 문의를 열어 주세요.</p>
+</main>
+{% endblock %}

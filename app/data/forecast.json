@@ -1,0 +1,23 @@
+{
+  "place": "성수카페거리",
+  "date": "20261218",
+  "url": "https://data.seoul.go.kr/SeoulRtd/map?hotspotNm=%EC%84%B1%EC%88%98%EC%B9%B4%ED%8E%98%EA%B1%B0%EB%A6%AC",
+  "retrieved": "2026-12-15T03:48:11.972Z",
+  "weather": "맑음",
+  "levels": [
+    "여유",
+    "보통",
+    "보통",
+    "보통",
+    "여유",
+    "여유"
+  ],
+  "hours": [
+    8,
+    11,
+    14,
+    17,
+    20,
+    23
+  ]
+}

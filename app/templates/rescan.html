@@ -1,0 +1,36 @@
+{% set copy = {
+ 'ko': ("영수증을 찍어 주세요","이 영수증을 열 수 없어요","계산대의 새 영수증 QR을 찍어 주세요. 처음 자리 문의는 발급 후 15분 안에 보내세요.","이미 문의했다면 처음 사용한 브라우저에서 확인하세요. 다시 발급하기 전에 기존 문의부터 확인해 주세요.","손님용 영수증","첫 문의까지","분","가상 매장 · 실제 결제 없음"),
+ 'en': ("Scan your receipt","This receipt won’t open","Scan the guest QR on a new receipt at the counter. Send your first request within 15 minutes of issue.","Already sent a request? Check the original browser before asking for another receipt.","Guest receipt","Time to ask","min","Demo venues · No real payments"),
+ 'ja': ("レシートを読み取ってください","このレシートは開けません","レジで新しいレシートのQRコードを読み取り、発行から15分以内に空席をお問い合わせください。","すでに送信した場合は、再発行の前に最初のブラウザで状況を確認してください。","お客様用レシート","問合せ期限","分","架空店舗・実際の決済なし"),
+ 'zh': ("请扫描小票","无法打开这张小票","请在收银台扫描新小票上的顾客二维码，并在开票后15分钟内发出首次询座请求。","如已发出请求，请先在原浏览器中查看状态，再决定是否需要新小票。","顾客小票","询座时限","分钟","模拟店铺 · 无实际支付")
+ } %}
+{% set line = copy[language] %}
+<!doctype html>
+<html lang="{{language}}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{line[1 if missing else 0]}} · NIGHT RELAY</title>
+<meta name="theme-color" content="#1734c4">
+<link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:NR;src:url('/static/title.woff2') format('woff2');font-weight:900;font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#1734c4;color:#faf6ea;font-family:Pretendard,'Malgun Gothic',system-ui,sans-serif;min-height:100vh}
+main{width:min(100%,484px);margin:auto;padding:max(21px,env(safe-area-inset-top)) 21px 25px}
+header,nav,aside{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{font:900 15px NR,system-ui;letter-spacing:-.04em}header small{font:700 11px system-ui,sans-serif}
+h1{font:900 clamp(31px,9vw,45px)/1.11 NR,Pretendard,system-ui;margin:41px 0 27px;letter-spacing:-.057em;word-break:keep-all;overflow-wrap:anywhere}
+article{position:relative;background:#fcf8ef;color:#162130;padding:21px 20px 24px}
+article:after{content:'';position:absolute;bottom:-8px;left:0;width:100%;height:9px;background:linear-gradient(135deg,#fcf8ef 50%,transparent 0) 0 0/17px 17px,linear-gradient(-135deg,#fcf8ef 50%,transparent 0) 0 0/17px 17px}
+aside{border-bottom:1px dashed;padding-bottom:11px;font-weight:780;letter-spacing:-.02em}
+aside b{font:900 42px NR,sans-serif;letter-spacing:-.05em;color:#1734c4}aside img{width:132px;height:95px;object-fit:contain}p{font-size:18px;font-weight:680;line-height:1.52;letter-spacing:-.025em}p:last-child{font-size:14px;color:#3a4e62;margin-bottom:0}
+nav{margin-top:27px;flex-wrap:wrap;gap:4px}nav a{font-weight:720;text-decoration:none;color:inherit;min-width:51px;min-height:46px;padding:0 11px;display:grid;place-items:center}a[aria-current]{background:#ffdf83;color:#162131}a:focus-visible{outline:3px solid #fff}
+@media(max-width:355px){header small{display:none}main{padding-inline:15px}article{padding-inline:17px}aside img{width:95px}nav a{font-size:14px;padding-inline:7px}h1{margin-top:31px}}
+@media(prefers-reduced-motion:no-preference){article{animation:open .8s cubic-bezier(.19,1,.22,1) both}@keyframes open{from{transform:translateY(40vh)}}}
+h1{text-wrap:balance}p:lang(ko){word-break:keep-all}
+@media(forced-colors:active){a:focus-visible{outline-color:Highlight}}
+</style></head>
+<body><main><header>NIGHT RELAY <small>{{line[7]}}</small></header>
+<h1>{{line[1 if missing else 0]}}</h1><article>
+<aside><div><div>{{line[5]}}</div><b>15</b> {{line[6]}}</div><img src="/static/art/cafe.webp" width="132" height="95" alt=""></aside>
+<p>{{line[2]}}</p><p>{{line[3]}}</p></article>
+<nav aria-label="Language">{% for code,label in [('ko','한국어'),('en','EN'),('ja','日本語'),('zh','中文')] %}<a href="?lang={{code}}" hreflang="{{code}}" lang="{{code}}" {% if code==language %}aria-current="page"{% endif %}>{{label}}</a>{% endfor %}</nav>
+</main></body></html>

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}점주 화면{% endblock %}
+{% block attrs %}data-store="{{store}}"{% endblock %}
+{% block body %}
+<main class="shell staff-shell">
+ <section class="headline"><div><div class="kicker">점주 화면 · 가상 매장</div><h1>{{venues[store].name}}</h1><p class="description">{{venues[store].offer}} · 실내 1테이블, 최대 두 명</p></div>
+ <label>다른 매장<select id="store-list">{% for k,v in venues.items() %}<option value="{{k}}" {% if k==store %}selected{% endif %}>{{v.name}}</option>{% endfor %}</select></label></section>
+ <div class="alert-line"><span>체험용 · 매장 직접 결제 확인 입력 · 실제 대금 이동 없음</span><span id="source-state"></span></div>
+ <div class="merchant-grid">
+  <section class="panel"><div class="row"><h2>지금 온 문의</h2><span id="store-condition" class="mini"></span></div><div id="desk-queue" aria-live="polite"></div></section>
+  <section class="panel"><h2>문의 받을 시간 정하기</h2>
+   <p class="muted small">평소대로 손님을 받으세요. 수락 버튼을 누를 때만 빈 테이블에 예약석 표지를 세워 주세요.</p>
+   <div class="form-horiz"><label>마지막 주문<input id="last-order" type="text" maxlength="5" value="{{venues[store].last_order}}"></label><label>영업 종료<input id="closing" type="text" maxlength="5" value="{{venues[store].close}}"></label></div>
+   <p class="small muted">24시 이후는 24:30처럼 입력해요. 약정 종료가 더 이르면 먼저 닫아요.</p>
+   <div class="v-actions"><button class="primary" data-action="ask-open">앞으로 1시간 문의 받기</button><button class="soft" data-action="close">문의 닫기</button></div>
+   <div id="status-note" class="small"></div>
+  </section>
+ </div>
+ <section class="panel lower"><h2>이 가게의 기록</h2><div id="events"></div></section>
+</main>
+{% endblock %}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#191d2b">
+<title>{% block title %}나이트 릴레이{% endblock %} · NIGHT RELAY</title>
+<link rel="icon" type="image/svg+xml" href="/static/brand.svg">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/phone.css">
+<link rel="stylesheet" href="/static/stage.css">
+<script type="module" src="/static/{{page}}.js"></script>
+</head>
+<body class="{{ page }}" {% block attrs %}{% endblock %}>
+{% if page != "guest" and page != "cards" %}
+<header class="top"><div class="top-inner">
+<a href="/ops" class="wordmark"><img src="/static/brand.svg" width="38" height="38" alt="">NIGHT <b>RELAY</b></a>
+<nav class="main-nav" aria-label="화면">
+{% for name,link,label in [('ops','/ops','시연대'),('merchant','/merchant/DEST_03','점주'),('ledger','/ops/ledger','정산 실험'),('pilot','/ops/pilot','실증 설계'),('cards','/ops/cards','인쇄물')] %}
+<a href="{{link}}" {% if page==name %}aria-current="page"{% endif %}>{{label}}</a>
+{% endfor %}
+</nav>
+<div class="top-right"><span class="badge network" id="network">로컬 시연</span><a class="small-link" href="/r/ORIG_01" target="_blank" rel="noopener">손님 화면 ↗</a></div>
+</div></header>
+{% endif %}
+{% block body %}{% endblock %}
+<aside id="toast" class="toast" role="status" aria-live="polite" hidden></aside>
+<noscript>이 데모에는 자바스크립트가 필요합니다.</noscript>
+</body>
+</html>

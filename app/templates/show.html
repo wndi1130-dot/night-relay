@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+ <meta charset="utf-8"><title>나이트 릴레이 · 영수증 발급</title>
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+ <link rel="stylesheet" href="/static/show.css">
+ <script defer src="/static/kit.js"></script><script defer src="/static/show.js"></script>
+</head>
+<body data-loop="{{ '1' if local_mode else '0' }}" data-net="{{ '1' if internet else '0' }}">
+<header class="show-head"><div class="logo"><i></i><b>NIGHT RELAY</b><span>서울 / 성수</span></div>
+  <div class="tools"><button type="button" data-go="pair" id="pair-btn">점주 폰 연결</button>
+   <button type="button" data-go="open">접수 다시 열기</button><a href="/ops" target="_blank" rel="noopener">시험 도구 ↗</a>
+  </div></header>
+<main>
+ <div class="show-label"><span><b id="present">모의 영수증</b> · 점포 참여 미검증 · 실제 결제 없음</span>
+  <span id="connection">접수 화면 확인 중</span></div>
+ <div class="demo-panels">
+  <aside id="receipt-column">
+   <div class="column-title"><small>01</small><h2>계산대</h2><span>모의 POS</span></div>
+   <section class="receipt-paper" id="receipt-paper">
+    <div class="rip"></div>
+    <div class="paper-mark">NIGHT<span>RELAY</span></div><h1>연무장 식당</h1>
+    <div class="lined"><span>성수 · 서울</span><span id="timestamp"></span></div>
+    <div class="summary"><span>테이블 07</span><b id="printed"></b></div>
+    <div class="paper-copy">다음은 어디로 갈까요?<small>Scan for your next stop</small></div>
+    <div class="qr-wrap"><img id="qr" alt="손님용 일회용 QR" width="204" height="204" hidden>
+    <a id="pc-open" href="#" target="_blank" rel="noopener" hidden>
+     <span class="paper-star" aria-hidden="true">✳</span>
+     <span>손님 화면 열기 ↗</span><small>PC 전용 · 한 번만 사용</small></a>
+    <p id="paper-status" role="status">발급 준비 중</p></div>
+    <div class="fine" id="fine"></div>
+    <div class="tagline">시연용 · 결제 증빙으로 쓸 수 없음</div>
+    <div class="rip lower"></div>
+   </section>
+   <div class="issue-tools">
+    <div class="issue-bar"><label>인원 <select id="headcount"><option value="2">2명</option><option value="1">1명</option></select></label>
+    <button data-go="issue" type="button" class="issue-btn">결제 완료 · 새 QR</button></div>
+    <div class="little"><button type="button" data-go="print">영수증 인쇄</button><button type="button" data-go="void">발급 취소</button><button type="button" data-go="next">다음 시연</button></div>
+    <p class="mode-msg">{% if local_mode %}노트북 전용이에요. 폰 시연은 휴대폰 연결 실행 파일을 여세요.{% elif internet %}휴대폰은 LTE·와이파이 어디서나 접속해요. 10초 안에 연결되지 않으면 오른쪽 화면을 쓰세요.{% else %}휴대폰은 같은 사설망에서 접속해요. 10초 안에 연결되지 않으면 오른쪽 화면을 쓰세요.{% endif %}</p>
+   </div>
+  </aside>
+  <section class="screen-wrap">
+   <div class="column-title"><small>02</small><h2 id="who">손님</h2><a id="link" href="#" target="_blank" rel="noopener">크게 열기 ↗</a></div>
+   <div class="phone-view"><iframe id="visitor" title="영수증을 받은 손님" allow="fullscreen"></iframe></div>
+  </section>
+  <section class="screen-wrap counter-side">
+   <div class="column-title"><small>03</small><h2>점주</h2><a href="/counter" target="_blank" rel="noopener">크게 열기 ↗</a></div>
+   <div class="phone-view"><iframe id="cashier" title="가상 매장 점주" src="/counter"></iframe></div>
+  </section>
+ </div>
+ <details id="guide"><summary>한 사람 시연 순서와 조건 바꾸기</summary>
+  <div class="manual"><article><b>01 &nbsp; 바로 수락</b><p>카페 → 릴레이 시작 → 점주가 ‘받을게요’(가게당 기본 20초 안) → 입장 번호 6자리와 지도 펼침. 번호를 입력하고 직접 결제 기록과 퇴점까지 진행해요.</p></article>
+  <article><b>02 &nbsp; 다른 한 곳으로</b><p>먼저 퇴점하고 ‘접수 다시 열기’와 ‘새 QR’을 눌러요. 손님은 카페 → 릴레이 시작. 첫 가게는 ‘지금은 어려워요’를 누르거나(바로 넘어감) 20초 동안 답하지 않아요. 다음 가게로 저절로 넘어가면 그 가게에서 ‘받을게요’를 눌러요.</p></article>
+  <article><b>03 &nbsp; 돌아갈 시간</b><p>이전 방문을 마치고 ‘토요일 22:25’를 눌러요. 새 영수증에서 막차 알림 → 잠실 → 카페를 고르면 4분이 부족한 저녁정원이 빠져요. 지하철 시각은 정규 시간표예요.</p>
+   <div class="small-tools"><button data-go="late">토요일 22:25</button><button data-go="normal">평일 21:20</button></div></article></div>
+  <p>‘다음 시연’은 진행 중인 방문이 없을 때 평일 21시 20분으로 돌아가 접수를 열고 새 영수증을 발급해요. 이전 결제는 남겨 둬요. 주소가 바뀌거나 발급 후 15분이 지나면 다시 발급해요.</p>
+  <button type="button" data-go="recover" hidden>진행 중인 영수증 다시 열기 ↗</button>
+  <p id="team-summary" role="status"></p>
+  <a href="/api/pos/teams.csv" download>팀별 시연 기록 저장 ↓</a>
+  <p><b>12월 15일 성수 자료 재생</b>　서울시 21시 기준 22,000~24,000명, 여유. 당시 확인한 두 시점으로 검사해요. 가상 점포의 응답과 입장 기한은 지금부터 세요. 회차를 마친 뒤 ‘다음 시연’으로 돌아오세요.</p>
+  <div class="small-tools"><button type="button" data-go="city">21:04:36 · 자료 유효</button><button type="button" data-go="past">21:20:08 · 15분 경과</button></div>
+ </details>
+</main>
+<dialog id="pair-dialog">
+ <div class="pair-title"><b>점주 폰 연결</b><button type="button" data-go="close" aria-label="닫기">×</button></div>
+ <p>손님에게 보여주지 마세요. 연결용 QR은 한 기기에서 한 번만 쓸 수 있어요. 연결 기한은 3분, 접속은 4시간이에요.</p>
+ <label>접수 권한<select id="scope"><option value="floor">본선 시연용 · 가상 매장 16곳</option>{% for id, name in stores.items() %}<option value="{{id}}">{{name}} 한 곳만</option>{% endfor %}</select></label>
+ <img id="pair-img" width="244" height="244" alt="점주 기기 연결 QR" hidden>
+ <strong id="pair-state"></strong>
+ <p>폰에서 연결 후 소리를 켜고 화면을 열어 두세요. 화면이 잠기면 문의가 안 보일 수 있어요.</p>
+ <div class="little"><button data-go="pair" type="button">코드 새로 받기</button>
+ <button data-go="unpair" type="button">모든 점주 폰 연결 해제</button></div>
+</dialog>
+<div id="notice" role="status" hidden></div>
+</body></html>

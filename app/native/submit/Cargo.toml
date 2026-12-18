@@ -1,0 +1,15 @@
+[package]
+name = "nr-submit"
+version = "1.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+sha2 = "0.10.9"
+zip = { version = "=2.6.1", default-features = false, features = ["deflate-miniz"] }
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+strip = true
+codegen-units = 1

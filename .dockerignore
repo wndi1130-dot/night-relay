@@ -1,0 +1,12 @@
+.git
+.gitignore
+**/__pycache__
+*.pyc
+*.db
+*.env
+.env
+app/data/local
+06_*
+*.cmd
+.github
+docs

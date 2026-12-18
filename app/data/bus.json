@@ -1,0 +1,25 @@
+{
+  "line": "N62",
+  "route_id": "100100588",
+  "as_of": "2026-11-02",
+  "collected": "2026-12-15",
+  "stop_count": 167,
+  "depot_first": "23:40",
+  "depot_last": "03:10",
+  "stops": [
+    {
+      "ars": "04253",
+      "name": "성수역4번출구",
+      "stop_seq": 65,
+      "towards": "면목동",
+      "station_last": null
+    },
+    {
+      "ars": "04240",
+      "name": "성수역1번출구",
+      "stop_seq": 105,
+      "towards": "양천",
+      "station_last": null
+    }
+  ]
+}

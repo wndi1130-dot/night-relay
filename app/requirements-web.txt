@@ -1,0 +1,11 @@
+# Public entrance (app.lounge) only. Versions come from requirements.lock: pip install -r … -c requirements.lock
+fastapi
+uvicorn
+httptools
+jinja2
+httpx
+qrcode
+pillow
+python-multipart
+python-dotenv
+tzdata

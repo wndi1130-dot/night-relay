@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}정산 실험{% endblock %}
+{% block body %}
+<main class="shell">
+ <section class="headline">
+  <div><div class="kicker">정산 실험 · 시연 전용</div><h1>결제한 돈은 가게에 남아요.</h1><p>가정한 후불 수수료만 계산해요. 실제 과금·송금·카드 승인은 없어요.</p></div>
+  <a href="/ops" class="soft as-link">시연대로 돌아가기</a>
+ </section>
+ <div id="summary" class="money-summary"></div>
+ <div class="wide-grid split">
+  <section class="panel">
+   <div class="row"><h2>결제와 환불</h2><span class="mini">가상 주문</span></div>
+   <div id="order-list"></div>
+   <div id="refund-panel" hidden>
+    <label for="refund-amount">취소할 금액(원)</label><div class="rail-actions"><input type="number" id="refund-amount" value="1000" min="1"><button class="primary" data-action="refund">일부 환불</button><button class="soft" data-action="full">잔액 전부</button></div>
+    <div class="rail-actions"><button class="text-button" data-action="dupe">마지막 결제 중복 전송</button><button class="text-button" data-action="loop">24시간 내 역송객 시험</button></div>
+   </div>
+   <p class="notice" role="status" id="test-info">입장 번호 확인 후 가상의 직접 결제액을 입력하면 여기에 나타나요.</p>
+  </section>
+  <section class="panel">
+   <div class="row"><h2>가상 수수료 장부</h2><span id="balance-check" class="mini"></span></div>
+   <div id="trial"></div>
+   <div class="small muted">취소는 남은 원금 기준으로 다시 계산해요. 전액 취소하면 이 주문의 세 계정이 모두 0원이 돼요.</div>
+   <details><summary>최근 분개 보기</summary><div id="journal"></div></details>
+  </section>
+ </div>
+ <section class="band">
+  <header class="band-title"><div><div class="kicker">수익성 가설</div><h2>매출이 늘어도 손해일 수 있어요</h2></div></header>
+  <div class="wide-grid split">
+   <section class="panel"><h3>가게의 손익분기점</h3>
+    <div class="form-horiz"><label>공헌이익률(%)<input id="margin" type="number" value="45" min="1" max="100"></label>
+    <label>추가로 생긴 소비 비율(%)<input type="number" id="increment" value="10" min="0" max="100"></label></div>
+    <div id="margin-result" aria-live="polite"></div>
+    <p class="small muted">가상 매출 18,000원 × 순증 비율 × 공헌이익률 − 수수료 1,080원. 인건비와 노쇼 손실은 빠져 있어요.</p>
+   </section>
+   <section class="panel"><h3>한 시간 연장하면 남을까?</h3>
+    <div class="form-horiz"><label>예시 가게<select id="venue">{% for k,v in venues.items() %}<option value="{{k}}" {% if k=='DEST_03' %}selected{% endif %}>{{v.name}}</option>{% endfor %}</select></label>
+     <label>예상 결제 팀<input type="number" min="1" max="100" id="parties" value="6"></label></div>
+    <div id="extension"></div><p class="small muted">팀당 1인분, 가정한 순증률 하한과 공헌이익률, 추가 비용 25,000원 기준. 자동 연장이나 현장 약속에 반영하지 않아요.</p>
+   </section>
+  </div>
+ </section>
+ <section class="panel lower">
+  <div class="row"><h2>예선의 네 가지 배정 방식</h2><span class="mini">합성 실험</span></div>
+  <p class="small muted">예선 모형은 시간대별 여러 좌석을 다뤄요. 지금 시연한 점주 수락 방식의 성과와는 별개예요.</p>
+  <div id="ablation"></div><div class="rail-actions"><button class="soft" data-action="batch" data-value="5">5일 다시 계산</button><button class="soft" data-action="batch" data-value="30">30일 다시 계산</button><span id="batch-label" aria-live="polite" class="small"></span></div>
+ </section>
+</main>
+{% endblock %}

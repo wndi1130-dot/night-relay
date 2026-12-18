@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#202e2b"><title>매장 접수 · 나이트 릴레이</title>
+ <link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+ <link rel="stylesheet" href="/static/counter.css">
+ <script defer src="/static/kit.js"></script><script defer src="/static/counter.js"></script>
+</head>
+<body data-pc="{{ '1' if pc else '0' }}">
+<div class="desk">
+ <a class="skip-to" href="#slot">접수 화면 바로가기</a>
+ <header class="counter-head">
+  <div class="cn-brand"><span aria-hidden="true">◩</span> NIGHT RELAY</div>
+  <p class="health" id="health" role="status">기기 확인 중</p>
+  <button type="button" id="sound" aria-pressed="false">소리 켜기</button>
+ </header>
+ <main>
+  <div class="cn-top"><span class="cn-loc" id="shop-title">점주 접수대</span>
+  <button id="choices" type="button" aria-expanded="false" aria-controls="list" hidden>접수 관리 ↗</button></div>
+  <div id="note" role="alert" hidden></div>
+  <div id="list" hidden></div>
+  <div id="arrival" class="sr" role="status"></div>
+  <div id="pending-list"></div>
+  <div id="slot" tabindex="-1"><h1>매장에 연결 중</h1></div>
+  <div id="recent"></div>
+  <footer><span>가상 매장 · 실제 결제 없음</span><span id="clock-hm"></span></footer>
+ </main>
+</div></body></html>

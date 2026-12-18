@@ -1,0 +1,5747 @@
+{
+  "date": "2026-12-15",
+  "scope": "로컬 시연과 가상 점포. 실제 매출·상용 결제·물리적 휴대폰 카메라·행사장 망은 검증 대상에서 제외.",
+  "unit": "측정 시간 ms, 금액 원, 화면 CSS px. 배열로 표시한 지연 시간은 [중앙값, 95백분위, 최댓값].",
+  "tests": {
+    "pytest": 111,
+    "elapsed_seconds": 25.01,
+    "rust_tests": 5,
+    "rust_policy": 2,
+    "rust_packer": 3,
+    "node_stamp": 5,
+    "node_routes_with_archived_graph": 2,
+    "windows_smoke": "Chrome, separate temporary profile and DB, included in 111"
+  },
+  "display": {
+    "cases": 170,
+    "controls": 1561,
+    "unlabelled": 0,
+    "keyboard": {
+      "distinctActions": true,
+      "trapAndReturn": true,
+      "validation": true,
+      "completed": true,
+      "timers": "quiet",
+      "settled": 18000
+    },
+    "screen_reader_audio": false,
+    "widths": [
+      320,
+      360,
+      390,
+      412,
+      434,
+      490,
+      520,
+      568,
+      600,
+      667,
+      740,
+      844,
+      1024,
+      1366
+    ],
+    "guest_langs": [
+      "ko",
+      "en",
+      "ja",
+      "zh"
+    ],
+    "shop_cases": 4,
+    "min_title_train_gap": 3.2,
+    "first_menu_offscreen": 0,
+    "offers_cta_offscreen": 0,
+    "width_overflow": 0,
+    "small": 0,
+    "missing": 0,
+    "contrast": {
+      "print": {
+        "screens": 170,
+        "inspections": 182,
+        "observed": 3990,
+        "estimated": 886,
+        "unresolved": 329,
+        "observedLow": 0,
+        "estimatedLow": 0,
+        "screenPass": true,
+        "errors": 0
+      },
+      "sun": {
+        "screens": 170,
+        "inspections": 182,
+        "observed": 3990,
+        "estimated": 886,
+        "unresolved": 329,
+        "observedLow": 0,
+        "estimatedLow": 0,
+        "screenPass": true,
+        "errors": 0
+      },
+      "night": {
+        "screens": 170,
+        "inspections": 182,
+        "observed": 4039,
+        "estimated": 556,
+        "unresolved": 329,
+        "observedLow": 0,
+        "estimatedLow": 0,
+        "screenPass": true,
+        "errors": 0
+      }
+    }
+  },
+  "motion": {
+    "n": 25,
+    "version": "158.0.8127.108",
+    "bytesPerSecond": 200000,
+    "latency": 180,
+    "css": 800,
+    "reduced": {
+      "ready": 733,
+      "media": true,
+      "buttons": 4,
+      "timing": "0s",
+      "list": 815
+    },
+    "animationstart": [
+      455,
+      491,
+      519
+    ],
+    "animationend": [
+      1251,
+      1291,
+      1319
+    ],
+    "ready": [
+      1255,
+      1301,
+      1324
+    ],
+    "list": [
+      1341,
+      1401,
+      1417
+    ]
+  },
+  "network": {
+    "version": "158.0.8127.108",
+    "rtt_ms": 180,
+    "down_Bps": 200000,
+    "up_Bps": 100000,
+    "cold": {
+      "n": 25,
+      "firstPaint": [
+        424,
+        444,
+        452
+      ],
+      "tappable": [
+        1707,
+        1741,
+        1750
+      ],
+      "visible": [
+        719,
+        744,
+        750
+      ],
+      "illustrated": [
+        719,
+        745,
+        749
+      ],
+      "wire": [
+        98073,
+        98077,
+        98077
+      ],
+      "code": [
+        98073,
+        98077,
+        98077
+      ],
+      "initialResponse": [
+        181,
+        182,
+        185
+      ]
+    },
+    "warm": {
+      "n": 25,
+      "firstPaint": [
+        580,
+        600,
+        604
+      ],
+      "tappable": [
+        1714,
+        1733,
+        1746
+      ],
+      "visible": [
+        763,
+        773,
+        785
+      ],
+      "illustrated": [
+        763,
+        773,
+        785
+      ],
+      "wire": [
+        56202,
+        56206,
+        56210
+      ],
+      "code": [
+        56202,
+        56206,
+        56210
+      ],
+      "initialResponse": [
+        368,
+        375,
+        378
+      ]
+    }
+  },
+  "burst": {
+    "origin": "loopback-only",
+    "simulation": true,
+    "issued": {
+      "n": 40,
+      "p50": 324,
+      "p95": 708,
+      "max": 739,
+      "all": 744
+    },
+    "open": {
+      "n": 40,
+      "p50": 126,
+      "p95": 249,
+      "max": 256,
+      "all": 260
+    },
+    "state": {
+      "n": 40,
+      "p50": 82,
+      "p95": 156,
+      "max": 164,
+      "all": 166
+    },
+    "action": {
+      "n": 40,
+      "p50": 115,
+      "p95": 182,
+      "max": 196,
+      "all": 197
+    },
+    "http": {
+      "200": 1,
+      "409": 39
+    },
+    "attempts": {
+      "REQUESTED": 1,
+      "NOT_AVAILABLE": 39
+    },
+    "healthy": true,
+    "accepted": [
+      200,
+      409,
+      409,
+      409,
+      409,
+      409
+    ],
+    "after": 1,
+    "onHoldAmount": 0,
+    "active": 0,
+    "pass": true
+  },
+  "two_browsers": {
+    "onScreenQr": [
+      176,
+      177
+    ],
+    "counterQr": [
+      244,
+      244
+    ],
+    "sound": true,
+    "reusedPair": 403,
+    "unpairedDenied": true,
+    "toCounterMs": 493,
+    "toGuestMs": 122,
+    "mirrorPrivate": true,
+    "secondGuest": "CLAIMED",
+    "passSaved": true,
+    "cachedWhileOpen": true,
+    "ledger": [
+      18000,
+      1080,
+      true
+    ],
+    "staffRevoked": true,
+    "external": [],
+    "errors": [],
+    "passed": true
+  },
+  "guest_history": {
+    "scene": [
+      "start/READY",
+      "offers/READY+drawer",
+      "offers/READY",
+      "offers/READY+drawer",
+      "offers/READY",
+      "start/READY",
+      "travel/READY",
+      "stops/READY",
+      "route/READY",
+      "route/READY+drawer",
+      "route/READY",
+      "stops/READY",
+      "travel/READY",
+      "stops/READY",
+      "stops/READY+drawer",
+      "stops/READY",
+      "start/READY",
+      "offers/READY",
+      "start/REQUESTED",
+      "start/REQUESTED+drawer",
+      "start/REQUESTED",
+      "start/HELD",
+      "start/HELD+drawer",
+      "start/HELD",
+      "start/CANCELLED"
+    ],
+    "recovered": [
+      "ko",
+      "en",
+      "ja",
+      "zh"
+    ],
+    "posts": 1,
+    "output": "passed",
+    "errors": [],
+    "homeLeavesReceipt": true
+  },
+  "staff_queue": {
+    "guests": 3,
+    "retainedFocus": true,
+    "retainedCode": true,
+    "isolatedCode": true,
+    "retainedAmount": true,
+    "settled": 18137,
+    "active": 0,
+    "pageErrors": 0
+  },
+  "both_slow": {
+    "network": {
+      "down_Bps": 200000,
+      "up_Bps": 100000,
+      "delay_ms": 180
+    },
+    "independentMobileContexts": true,
+    "tries": [
+      {
+        "menuReady": 1257,
+        "tapToList": 100,
+        "askToBoth": 715,
+        "acceptToMap": 1224,
+        "totalToMap": 3296
+      },
+      {
+        "menuReady": 1255,
+        "tapToList": 80,
+        "askToBoth": 692,
+        "acceptToMap": 1216,
+        "totalToMap": 3243
+      },
+      {
+        "menuReady": 1255,
+        "tapToList": 79,
+        "askToBoth": 683,
+        "acceptToMap": 1216,
+        "totalToMap": 3233
+      },
+      {
+        "menuReady": 1272,
+        "tapToList": 88,
+        "askToBoth": 698,
+        "acceptToMap": 1242,
+        "totalToMap": 3300
+      },
+      {
+        "menuReady": 1248,
+        "tapToList": 78,
+        "askToBoth": 710,
+        "acceptToMap": 1215,
+        "totalToMap": 3251
+      },
+      {
+        "menuReady": 1237,
+        "tapToList": 79,
+        "askToBoth": 672,
+        "acceptToMap": 1224,
+        "totalToMap": 3212
+      },
+      {
+        "menuReady": 1237,
+        "tapToList": 86,
+        "askToBoth": 709,
+        "acceptToMap": 1198,
+        "totalToMap": 3230
+      }
+    ],
+    "errors": [],
+    "flags": {
+      "offlinePassSaved": true,
+      "saveData": true,
+      "noWasmOrEvents": true,
+      "missingResponseRecovered": true,
+      "noFalseCancellation": true,
+      "cancellationRetriedExplicitly": true
+    },
+    "external": [],
+    "passed": true,
+    "browser": "158.0.8127.108",
+    "paymentCount": 8,
+    "results": {
+      "menuReady": {
+        "min": 1237,
+        "median": 1255,
+        "max": 1272
+      },
+      "tapToList": {
+        "min": 78,
+        "median": 80,
+        "max": 100
+      },
+      "askToBoth": {
+        "min": 672,
+        "median": 698,
+        "max": 715
+      },
+      "acceptToMap": {
+        "min": 1198,
+        "median": 1216,
+        "max": 1242
+      },
+      "totalToMap": {
+        "min": 3212,
+        "median": 3243,
+        "max": 3300
+      }
+    }
+  },
+  "streaming": {
+    "earlyInput": true,
+    "recovery": true,
+    "asks": 2,
+    "errors": [],
+    "pass": true
+  },
+  "rail": {
+    "asOf": "2026-09-01",
+    "rows": 423107,
+    "checked": [
+      {
+        "day": "DAY",
+        "to": "강남",
+        "depart": "24:24",
+        "arrive": "24:46",
+        "rows": 12
+      },
+      {
+        "day": "DAY",
+        "to": "잠실",
+        "depart": "24:44",
+        "arrive": "24:54",
+        "rows": 6
+      },
+      {
+        "day": "DAY",
+        "to": "홍대입구",
+        "depart": "24:33",
+        "arrive": "25:00",
+        "rows": 16
+      },
+      {
+        "day": "DAY",
+        "to": "을지로입구",
+        "depart": "24:45",
+        "arrive": "25:00",
+        "rows": 10
+      },
+      {
+        "day": "DAY",
+        "to": "왕십리",
+        "depart": "24:45",
+        "arrive": "24:50",
+        "rows": 4
+      },
+      {
+        "day": "DAY",
+        "to": "신설동",
+        "depart": "24:51",
+        "arrive": "25:00",
+        "rows": 5
+      },
+      {
+        "day": "DAY",
+        "to": "건대입구",
+        "depart": "24:44",
+        "arrive": "24:45",
+        "rows": 2
+      },
+      {
+        "day": "DAY",
+        "to": "신도림",
+        "depart": "24:11",
+        "arrive": "25:00",
+        "rows": 24
+      },
+      {
+        "day": "DAY",
+        "to": "강남구청",
+        "depart": "24:11",
+        "arrive": "24:32",
+        "rows": 6
+      },
+      {
+        "day": "SAT",
+        "to": "강남",
+        "depart": "23:21",
+        "arrive": "23:44",
+        "rows": 12
+      },
+      {
+        "day": "SAT",
+        "to": "잠실",
+        "depart": "23:42",
+        "arrive": "23:53",
+        "rows": 6
+      },
+      {
+        "day": "SAT",
+        "to": "홍대입구",
+        "depart": "23:32",
+        "arrive": "24:00",
+        "rows": 16
+      },
+      {
+        "day": "SAT",
+        "to": "을지로입구",
+        "depart": "23:42",
+        "arrive": "24:00",
+        "rows": 10
+      },
+      {
+        "day": "SAT",
+        "to": "왕십리",
+        "depart": "23:42",
+        "arrive": "23:47",
+        "rows": 4
+      },
+      {
+        "day": "SAT",
+        "to": "신설동",
+        "depart": "23:51",
+        "arrive": "24:00",
+        "rows": 5
+      },
+      {
+        "day": "SAT",
+        "to": "건대입구",
+        "depart": "23:42",
+        "arrive": "23:43",
+        "rows": 2
+      },
+      {
+        "day": "SAT",
+        "to": "신도림",
+        "depart": "23:10",
+        "arrive": "24:00",
+        "rows": 24
+      },
+      {
+        "day": "SAT",
+        "to": "강남구청",
+        "depart": "23:21",
+        "arrive": "23:49",
+        "rows": 6
+      },
+      {
+        "day": "END",
+        "to": "강남",
+        "depart": "23:21",
+        "arrive": "23:44",
+        "rows": 12
+      },
+      {
+        "day": "END",
+        "to": "잠실",
+        "depart": "23:42",
+        "arrive": "23:53",
+        "rows": 6
+      },
+      {
+        "day": "END",
+        "to": "홍대입구",
+        "depart": "23:32",
+        "arrive": "24:00",
+        "rows": 16
+      },
+      {
+        "day": "END",
+        "to": "을지로입구",
+        "depart": "23:42",
+        "arrive": "24:00",
+        "rows": 10
+      },
+      {
+        "day": "END",
+        "to": "왕십리",
+        "depart": "23:42",
+        "arrive": "23:47",
+        "rows": 4
+      },
+      {
+        "day": "END",
+        "to": "신설동",
+        "depart": "23:51",
+        "arrive": "24:00",
+        "rows": 5
+      },
+      {
+        "day": "END",
+        "to": "건대입구",
+        "depart": "23:42",
+        "arrive": "23:43",
+        "rows": 2
+      },
+      {
+        "day": "END",
+        "to": "신도림",
+        "depart": "23:10",
+        "arrive": "24:00",
+        "rows": 24
+      },
+      {
+        "day": "END",
+        "to": "강남구청",
+        "depart": "23:21",
+        "arrive": "23:49",
+        "rows": 6
+      }
+    ],
+    "legs": 30,
+    "displayedStops": 255,
+    "transfer": 3,
+    "afterMidnight": 17
+  },
+  "printing": {
+    "input": "80×165mm 인쇄용 PDF, jsQR",
+    "cases": 15,
+    "dpi": [
+      96,
+      144,
+      203
+    ],
+    "expected": 15,
+    "transformations": [
+      "원본",
+      "흑백",
+      "흑백 +8°",
+      "흑백 −12°",
+      "흑백 90°"
+    ]
+  },
+  "android_14": [
+    {
+      "stage": "started",
+      "realPhone": false,
+      "ms": 1994
+    },
+    {
+      "stage": "qr-read",
+      "px": 194,
+      "ok": true,
+      "engine": "Chrome/113.0.5672.136",
+      "ms": 2748
+    },
+    {
+      "stage": "correct-qr-route",
+      "ok": true,
+      "ms": 2879
+    },
+    {
+      "stage": "mobile-ready",
+      "width": 412,
+      "height": 818,
+      "dpr": 2.625,
+      "choices": 4,
+      "overflow": false,
+      "wasm": "ok",
+      "ms": 4399
+    },
+    {
+      "stage": "asked",
+      "ms": 4791
+    },
+    {
+      "stage": "map-open",
+      "digits": 6,
+      "valid": true,
+      "route": "From A, Seongsui-ro 14-gil × Yeonmujang 11-gil B, 251 m",
+      "lang": "en",
+      "overflow": false,
+      "ms": 6825
+    },
+    {
+      "stage": "completed",
+      "confirmed": true,
+      "ms": 7289
+    },
+    {
+      "stage": "passed",
+      "ms": 7698
+    },
+    {
+      "stage": "test-package-removed",
+      "deleted": true,
+      "ms": 8094
+    }
+  ],
+  "removed": {
+    "test_avd_owned": true,
+    "probe_absent": true,
+    "own_reverse_absent": true
+  },
+  "legacy": {
+    "checks": [
+      {
+        "width": 390,
+        "n": "oldguest",
+        "status": 200,
+        "overflow": 0,
+        "chars": 652
+      },
+      {
+        "width": 390,
+        "n": "oldowner",
+        "status": 200,
+        "overflow": 0,
+        "chars": 462
+      },
+      {
+        "width": 390,
+        "n": "tools",
+        "status": 200,
+        "overflow": 0,
+        "chars": 1808
+      },
+      {
+        "width": 390,
+        "n": "ledger",
+        "status": 200,
+        "overflow": 0,
+        "chars": 1051
+      },
+      {
+        "width": 390,
+        "n": "harness",
+        "status": 200,
+        "overflow": 0,
+        "chars": 1916
+      },
+      {
+        "width": 390,
+        "n": "table",
+        "status": 200,
+        "overflow": 0,
+        "chars": 399
+      },
+      {
+        "width": 1440,
+        "n": "oldguest",
+        "status": 200,
+        "overflow": 0,
+        "chars": 652
+      },
+      {
+        "width": 1440,
+        "n": "oldowner",
+        "status": 200,
+        "overflow": 0,
+        "chars": 469
+      },
+      {
+        "width": 1440,
+        "n": "tools",
+        "status": 200,
+        "overflow": 0,
+        "chars": 1837
+      },
+      {
+        "width": 1440,
+        "n": "ledger",
+        "status": 200,
+        "overflow": 0,
+        "chars": 1058
+      },
+      {
+        "width": 1440,
+        "n": "harness",
+        "status": 200,
+        "overflow": 0,
+        "chars": 1922
+      },
+      {
+        "width": 1440,
+        "n": "table",
+        "status": 200,
+        "overflow": 0,
+        "chars": 399
+      }
+    ],
+    "external": [],
+    "details": {
+      "race": [
+        "HELD",
+        "HELD_FALLBACK"
+      ],
+      "ci": "CHECKED_IN",
+      "fee": 1080,
+      "duplicate": "DUPLICATE_IGNORED",
+      "reciprocal": "HELD_RECIPROCAL_LOOP_24H",
+      "refunds": [
+        200,
+        409,
+        200
+      ],
+      "lines": 9,
+      "net": 0,
+      "balance": true,
+      "accounts": [
+        0,
+        0,
+        0
+      ],
+      "held": 1
+    }
+  },
+  "presentation": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 900,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "90.000000",
+        "nb_frames": "2700"
+      }
+    ],
+    "format": {
+      "duration": "90.000000",
+      "size": "7300585"
+    },
+    "errors": [],
+    "external": [],
+    "interval_ms": 31394,
+    "method": "두 번째 시연에서 문의 직전부터 점주 화면이 여름 한 컵으로 변경되기까지, 녹화 스크립트 경과 시각",
+    "chrome_playback": {
+      "success": true,
+      "duration": 90,
+      "seeked_seconds": [
+        0.31,
+        21,
+        27.44,
+        60,
+        66,
+        71,
+        76.6,
+        80,
+        87.5
+      ],
+      "errors": 0
+    }
+  },
+  "observations": [
+    {
+      "source": "PUBLIC_WEB",
+      "url": "https://data.seoul.go.kr/SeoulRtd/map?hotspotNm=%EC%84%B1%EC%88%98%EC%B9%B4%ED%8E%98%EA%B1%B0%EB%A6%AC",
+      "area_nm": "성수카페거리",
+      "area_cd": "POI068",
+      "code_basis": "OA-21778 장소 목록의 정확한 명칭과 대조",
+      "ppltn_time": "2026-12-15 13:00",
+      "retrieved_at": "2026-12-15 13:03:06",
+      "congest_lvl": "보통",
+      "pop_min": 36000,
+      "pop_max": 38000,
+      "commercial": "바쁜",
+      "commercial_time": null
+    },
+    {
+      "source": "PUBLIC_WEB",
+      "url": "https://data.seoul.go.kr/SeoulRtd/map?hotspotNm=%EC%84%B1%EC%88%98%EC%B9%B4%ED%8E%98%EA%B1%B0%EB%A6%AC",
+      "area_nm": "성수카페거리",
+      "area_cd": "POI068",
+      "code_basis": "OA-21778 장소 목록의 정확한 명칭과 대조",
+      "ppltn_time": "2026-12-15 16:00",
+      "retrieved_at": "2026-12-15 16:05:18",
+      "congest_lvl": "약간 붐빔",
+      "pop_min": 36000,
+      "pop_max": 38000,
+      "commercial": "바쁜",
+      "commercial_time": null
+    },
+    {
+      "source": "PUBLIC_WEB",
+      "url": "https://data.seoul.go.kr/SeoulRtd/map?hotspotNm=%EC%84%B1%EC%88%98%EC%B9%B4%ED%8E%98%EA%B1%B0%EB%A6%AC",
+      "area_nm": "성수카페거리",
+      "area_cd": "POI068",
+      "code_basis": "OA-21778 장소 목록의 정확한 명칭과 대조",
+      "ppltn_time": "2026-12-15 18:00",
+      "retrieved_at": "2026-12-15 18:31:31",
+      "congest_lvl": "보통",
+      "pop_min": 32000,
+      "pop_max": 34000,
+      "commercial": "바쁜",
+      "commercial_time": null
+    },
+    {
+      "source": "PUBLIC_WEB",
+      "url": "https://data.seoul.go.kr/SeoulRtd/map?hotspotNm=%EC%84%B1%EC%88%98%EC%B9%B4%ED%8E%98%EA%B1%B0%EB%A6%AC",
+      "area_nm": "성수카페거리",
+      "area_cd": "POI068",
+      "code_basis": "OA-21778 장소 목록의 정확한 명칭과 대조",
+      "ppltn_time": "2026-12-15 19:00",
+      "retrieved_at": "2026-12-15 19:03:08",
+      "congest_lvl": "약간 붐빔",
+      "pop_min": 30000,
+      "pop_max": 32000,
+      "commercial": "바쁜",
+      "commercial_time": null
+    },
+    {
+      "source": "PUBLIC_WEB",
+      "url": "https://data.seoul.go.kr/SeoulRtd/map?hotspotNm=%EC%84%B1%EC%88%98%EC%B9%B4%ED%8E%98%EA%B1%B0%EB%A6%AC",
+      "area_nm": "성수카페거리",
+      "area_cd": "POI068",
+      "code_basis": "OA-21778 장소 목록의 정확한 명칭과 대조",
+      "ppltn_time": "2026-12-15 20:00",
+      "retrieved_at": "2026-12-15 20:03:13",
+      "congest_lvl": "여유",
+      "pop_min": 26000,
+      "pop_max": 28000,
+      "commercial": "바쁜",
+      "commercial_time": null
+    },
+    {
+      "source": "PUBLIC_WEB",
+      "url": "https://data.seoul.go.kr/SeoulRtd/map?hotspotNm=%EC%84%B1%EC%88%98%EC%B9%B4%ED%8E%98%EA%B1%B0%EB%A6%AC",
+      "area_nm": "성수카페거리",
+      "area_cd": "POI068",
+      "code_basis": "OA-21778 장소 목록의 정확한 명칭과 대조",
+      "ppltn_time": "2026-12-15 21:00",
+      "retrieved_at": "2026-12-15 21:03:21",
+      "congest_lvl": "여유",
+      "pop_min": 22000,
+      "pop_max": 24000,
+      "commercial": "바쁜",
+      "commercial_time": null
+    },
+    {
+      "source": "PUBLIC_WEB",
+      "url": "https://data.seoul.go.kr/SeoulRtd/map?hotspotNm=%EC%84%B1%EC%88%98%EC%B9%B4%ED%8E%98%EA%B1%B0%EB%A6%AC",
+      "area_nm": "성수카페거리",
+      "area_cd": "POI068",
+      "code_basis": "OA-21778 장소 목록의 정확한 명칭과 대조",
+      "ppltn_time": "2026-12-15 21:00",
+      "retrieved_at": "2026-12-15 21:20:23",
+      "congest_lvl": "여유",
+      "pop_min": 20000,
+      "pop_max": 22000,
+      "commercial": "바쁜",
+      "commercial_time": null
+    },
+    {
+      "source": "PUBLIC_WEB",
+      "url": "https://data.seoul.go.kr/SeoulRtd/map?hotspotNm=%EC%84%B1%EC%88%98%EC%B9%B4%ED%8E%98%EA%B1%B0%EB%A6%AC",
+      "area_nm": "성수카페거리",
+      "area_cd": "POI068",
+      "code_basis": "OA-21778 장소 목록의 정확한 명칭과 대조",
+      "ppltn_time": "2026-12-15 22:00",
+      "retrieved_at": "2026-12-15 22:03:16",
+      "congest_lvl": "여유",
+      "pop_min": 18000,
+      "pop_max": 20000,
+      "commercial": "바쁜",
+      "commercial_time": null
+    },
+    {
+      "source": "PUBLIC_WEB",
+      "url": "https://data.seoul.go.kr/SeoulRtd/map?hotspotNm=%EC%84%B1%EC%88%98%EC%B9%B4%ED%8E%98%EA%B1%B0%EB%A6%AC",
+      "area_nm": "성수카페거리",
+      "area_cd": "POI068",
+      "code_basis": "OA-21778 장소 목록의 정확한 명칭과 대조",
+      "ppltn_time": "2026-12-15 11:00",
+      "retrieved_at": "2026-12-15 23:03:16",
+      "congest_lvl": "여유",
+      "pop_min": 14000,
+      "pop_max": 16000,
+      "commercial": "바쁜",
+      "commercial_time": null
+    },
+    {
+      "source": "PUBLIC_WEB",
+      "url": "https://data.seoul.go.kr/SeoulRtd/map?hotspotNm=%EC%84%B1%EC%88%98%EC%B9%B4%ED%8E%98%EA%B1%B0%EB%A6%AC",
+      "area_nm": "성수카페거리",
+      "area_cd": "POI068",
+      "code_basis": "OA-21778 장소 목록의 정확한 명칭과 대조",
+      "ppltn_time": "2026-12-16 00:00",
+      "retrieved_at": "2026-12-16 00:05:27",
+      "congest_lvl": "여유",
+      "pop_min": 12000,
+      "pop_max": 14000,
+      "commercial": "바쁜",
+      "commercial_time": null
+    },
+    {
+      "source": "PUBLIC_WEB",
+      "url": "https://data.seoul.go.kr/SeoulRtd/map?hotspotNm=%EC%84%B1%EC%88%98%EC%B9%B4%ED%8E%98%EA%B1%B0%EB%A6%AC",
+      "area_nm": "성수카페거리",
+      "area_cd": "POI068",
+      "code_basis": "OA-21778 장소 목록의 정확한 명칭과 대조",
+      "ppltn_time": "2026-12-16 01:00",
+      "retrieved_at": "2026-12-16 01:04:24",
+      "congest_lvl": "여유",
+      "pop_min": 8000,
+      "pop_max": 8500,
+      "commercial": "바쁜",
+      "commercial_time": null
+    }
+  ],
+  "workbook": {
+    "07_실증_기록표": [
+      "보류",
+      "보류"
+    ],
+    "accept": [
+      "재설계",
+      "탐색 유지"
+    ],
+    "burden": [
+      "재설계",
+      "재설계"
+    ],
+    "convert": [
+      "재설계",
+      "탐색 유지"
+    ],
+    "cross-bad": [
+      "탐색 검토",
+      "보류"
+    ],
+    "few": [
+      "재설계",
+      "탐색 유지"
+    ],
+    "incident": [
+      "중단",
+      "탐색 유지"
+    ],
+    "mismatch": [
+      "보류",
+      "탐색 유지"
+    ],
+    "missing": [
+      "보류",
+      "보류"
+    ],
+    "no-base": [
+      "재설계",
+      "탐색 유지"
+    ],
+    "no-reuse": [
+      "재설계",
+      "탐색 유지"
+    ],
+    "no-use": [
+      "재설계",
+      "탐색 유지"
+    ],
+    "pass": [
+      "탐색 검토",
+      "탐색 유지"
+    ],
+    "short": [
+      "재설계",
+      "탐색 유지"
+    ],
+    "zero": [
+      "재설계",
+      "보류"
+    ]
+  },
+  "external_map_links": [
+    {
+      "what": "walk",
+      "origin": true,
+      "target": true,
+      "routeActive": true,
+      "distance": true,
+      "title": "도보 길찾기 | 카카오맵"
+    },
+    {
+      "what": "traffic",
+      "origin": true,
+      "target": true,
+      "routeActive": true,
+      "distance": true,
+      "title": "대중교통 길찾기 | 카카오맵"
+    },
+    {
+      "what": "car",
+      "origin": true,
+      "target": true,
+      "routeActive": true,
+      "distance": true,
+      "title": "자동차 길찾기 | 카카오맵"
+    }
+  ],
+  "android_pair": {
+    "description": "노트북의 전용 시험 서버와 Android 14 가상 기기 2대. 각 WebView가 QR 이미지를 읽고 에뮬레이터 호스트 주소로 직접 이동. 자동화한 안드로이드 터치로 버튼 54회 확인. 언어와 숫자는 자바스크립트로 설정. 실물 렌즈, 수동 조작과 행사장 사설망은 미검증.",
+    "phone_qr_px": 176,
+    "staff_qr_px": 244,
+    "guest": {
+      "engine": "Chrome/113.0.5672.136",
+      "screen": [
+        412,
+        818
+      ],
+      "pixelRatio": 2.625
+    },
+    "staff": {
+      "engine": "Chrome/113.0.5672.136",
+      "screen": [
+        393,
+        758
+      ],
+      "pixelRatio": 2.75
+    },
+    "cases": {
+      "direct": {
+        "taps": {
+          "guest": 2,
+          "shop": 4,
+          "matched": 6,
+          "nativeAndroid": true,
+          "allPointerTypeTouch": true,
+          "allTrusted": true,
+          "minimumTarget": 56
+        },
+        "language": "en",
+        "party": 2,
+        "stores": [
+          "DEST_03",
+          "DEST_07"
+        ],
+        "scopedToOne": false,
+        "originalConsentOff": true,
+        "relaySelected": false,
+        "secondShown": false,
+        "alternateRequestInterval_ms": null,
+        "adultSeatText": false,
+        "zero": false,
+        "marginEight": false,
+        "measurements": {
+          "payment": 18000,
+          "fees": 1080,
+          "balanced": true,
+          "distance": 251,
+          "simultaneousAndroid": 2,
+          "revoked": true,
+          "active": 0
+        },
+        "events": {
+          "ISSUED": 1,
+          "REQUESTED": 1,
+          "TIMED_OUT": 0,
+          "RELAY_SENT": 0,
+          "HELD": 1,
+          "CHECKED_IN": 1,
+          "SETTLED": 1,
+          "TABLE_CLEARED": 1
+        },
+        "csv": true,
+        "table_closed": true,
+        "ticket_removed_at_end": true,
+        "kept_receipt": true,
+        "removed": true
+      },
+      "backup": {
+        "taps": {
+          "guest": 3,
+          "shop": 4,
+          "matched": 7,
+          "nativeAndroid": true,
+          "allPointerTypeTouch": true,
+          "allTrusted": true,
+          "minimumTarget": 56
+        },
+        "language": "ja",
+        "party": 2,
+        "stores": [
+          "DEST_03",
+          "DEST_07"
+        ],
+        "scopedToOne": false,
+        "originalConsentOff": true,
+        "relaySelected": true,
+        "secondShown": true,
+        "alternateRequestInterval_ms": 31209,
+        "adultSeatText": false,
+        "zero": false,
+        "marginEight": false,
+        "measurements": {
+          "payment": 16000,
+          "fees": 960,
+          "balanced": true,
+          "distance": 346,
+          "simultaneousAndroid": 2,
+          "revoked": true,
+          "active": 0
+        },
+        "events": {
+          "ISSUED": 1,
+          "REQUESTED": 2,
+          "TIMED_OUT": 1,
+          "RELAY_SENT": 1,
+          "HELD": 1,
+          "CHECKED_IN": 1,
+          "SETTLED": 1,
+          "TABLE_CLEARED": 1
+        },
+        "csv": true,
+        "table_closed": true,
+        "ticket_removed_at_end": true,
+        "kept_receipt": true,
+        "removed": true
+      },
+      "late": {
+        "taps": {
+          "guest": 4,
+          "shop": 4,
+          "matched": 8,
+          "nativeAndroid": true,
+          "allPointerTypeTouch": true,
+          "allTrusted": true,
+          "minimumTarget": 45
+        },
+        "language": "ko",
+        "party": 2,
+        "stores": [
+          "DEST_07"
+        ],
+        "scopedToOne": false,
+        "originalConsentOff": true,
+        "relaySelected": false,
+        "secondShown": false,
+        "alternateRequestInterval_ms": null,
+        "adultSeatText": false,
+        "zero": false,
+        "marginEight": true,
+        "measurements": {
+          "payment": 16000,
+          "fees": 960,
+          "balanced": true,
+          "distance": 346,
+          "simultaneousAndroid": 2,
+          "revoked": true,
+          "active": 0
+        },
+        "events": {
+          "ISSUED": 1,
+          "REQUESTED": 1,
+          "TIMED_OUT": 0,
+          "RELAY_SENT": 0,
+          "HELD": 1,
+          "CHECKED_IN": 1,
+          "SETTLED": 1,
+          "TABLE_CLEARED": 1
+        },
+        "csv": true,
+        "table_closed": true,
+        "ticket_removed_at_end": true,
+        "kept_receipt": true,
+        "removed": true
+      },
+      "zero": {
+        "taps": {
+          "guest": 4,
+          "shop": 4,
+          "matched": 8,
+          "nativeAndroid": true,
+          "allPointerTypeTouch": true,
+          "allTrusted": true,
+          "minimumTarget": 44
+        },
+        "language": "zh",
+        "party": 1,
+        "stores": [
+          "DEST_14"
+        ],
+        "scopedToOne": true,
+        "originalConsentOff": true,
+        "relaySelected": false,
+        "secondShown": false,
+        "alternateRequestInterval_ms": null,
+        "adultSeatText": false,
+        "zero": true,
+        "marginEight": false,
+        "measurements": {
+          "payment": 16000,
+          "fees": 960,
+          "balanced": true,
+          "distance": 208,
+          "simultaneousAndroid": 2,
+          "revoked": true,
+          "active": 0
+        },
+        "events": {
+          "ISSUED": 1,
+          "REQUESTED": 1,
+          "TIMED_OUT": 0,
+          "RELAY_SENT": 0,
+          "HELD": 1,
+          "CHECKED_IN": 1,
+          "SETTLED": 1,
+          "TABLE_CLEARED": 1
+        },
+        "csv": true,
+        "table_closed": true,
+        "ticket_removed_at_end": true,
+        "kept_receipt": true,
+        "removed": true
+      },
+      "grill": {
+        "taps": {
+          "guest": 15,
+          "shop": 4,
+          "matched": 19,
+          "nativeAndroid": true,
+          "allPointerTypeTouch": true,
+          "allTrusted": true,
+          "minimumTarget": 44
+        },
+        "language": "ko",
+        "party": 2,
+        "stores": [
+          "DEST_10",
+          "DEST_11"
+        ],
+        "scopedToOne": false,
+        "originalConsentOff": true,
+        "relaySelected": false,
+        "secondShown": false,
+        "alternateRequestInterval_ms": null,
+        "adultSeatText": false,
+        "zero": false,
+        "marginEight": false,
+        "measurements": {
+          "payment": 24000,
+          "fees": 1440,
+          "balanced": true,
+          "distance": 322,
+          "simultaneousAndroid": 2,
+          "revoked": true,
+          "active": 0
+        },
+        "events": {
+          "ISSUED": 1,
+          "REQUESTED": 1,
+          "TIMED_OUT": 0,
+          "RELAY_SENT": 0,
+          "HELD": 1,
+          "CHECKED_IN": 1,
+          "SETTLED": 1,
+          "TABLE_CLEARED": 1
+        },
+        "csv": true,
+        "table_closed": true,
+        "ticket_removed_at_end": true,
+        "kept_receipt": true,
+        "removed": true,
+        "transport": [
+          {
+            "local": true,
+            "mode": "bus",
+            "external": "traffic",
+            "rail": [],
+            "nightBus": true
+          },
+          {
+            "local": true,
+            "mode": "taxi",
+            "external": "car",
+            "rail": [],
+            "nightBus": false
+          },
+          {
+            "local": true,
+            "mode": "subway",
+            "external": "traffic",
+            "rail": [
+              "211",
+              "212",
+              "727",
+              "728",
+              "729",
+              "730"
+            ],
+            "nightBus": false
+          }
+        ]
+      },
+      "adult": {
+        "taps": {
+          "guest": 2,
+          "shop": 4,
+          "matched": 6,
+          "nativeAndroid": true,
+          "allPointerTypeTouch": true,
+          "allTrusted": true,
+          "minimumTarget": 56
+        },
+        "language": "en",
+        "party": 2,
+        "stores": [
+          "DEST_12",
+          "DEST_13"
+        ],
+        "scopedToOne": false,
+        "originalConsentOff": true,
+        "relaySelected": false,
+        "secondShown": false,
+        "alternateRequestInterval_ms": null,
+        "adultSeatText": true,
+        "zero": false,
+        "marginEight": false,
+        "measurements": {
+          "payment": 19000,
+          "fees": 1140,
+          "balanced": true,
+          "distance": 189,
+          "simultaneousAndroid": 2,
+          "revoked": true,
+          "active": 0
+        },
+        "events": {
+          "ISSUED": 1,
+          "REQUESTED": 1,
+          "TIMED_OUT": 0,
+          "RELAY_SENT": 0,
+          "HELD": 1,
+          "CHECKED_IN": 1,
+          "SETTLED": 1,
+          "TABLE_CLEARED": 1
+        },
+        "csv": true,
+        "table_closed": true,
+        "ticket_removed_at_end": true,
+        "kept_receipt": true,
+        "removed": true
+      }
+    },
+    "cleanup": {
+      "guest": {
+        "test_avd_owned": true,
+        "probe_absent": true,
+        "own_reverse_absent": true
+      },
+      "staff": {
+        "test_avd_owned": true,
+        "probe_absent": true,
+        "own_reverse_absent": true
+      }
+    },
+    "packaged_retest": {
+      "direct": {
+        "matched": 6,
+        "table_closed": true,
+        "summary_unchanged": true,
+        "events_unchanged": true,
+        "alternate_ms": null,
+        "cleanup": true
+      },
+      "backup": {
+        "matched": 7,
+        "table_closed": true,
+        "summary_unchanged": true,
+        "events_unchanged": true,
+        "alternate_ms": 30695,
+        "cleanup": true
+      },
+      "late": {
+        "matched": 8,
+        "table_closed": true,
+        "summary_unchanged": true,
+        "events_unchanged": true,
+        "alternate_ms": null,
+        "cleanup": true
+      },
+      "zero": {
+        "matched": 8,
+        "table_closed": true,
+        "summary_unchanged": true,
+        "events_unchanged": true,
+        "alternate_ms": null,
+        "cleanup": true
+      },
+      "grill": {
+        "matched": 19,
+        "table_closed": true,
+        "summary_unchanged": true,
+        "events_unchanged": true,
+        "alternate_ms": null,
+        "cleanup": true
+      },
+      "adult": {
+        "matched": 6,
+        "table_closed": true,
+        "summary_unchanged": true,
+        "events_unchanged": true,
+        "alternate_ms": null,
+        "cleanup": true
+      }
+    },
+    "saved_image": {
+      "note": "저장 화면을 바꾼 직후 Android 14 전용 가상 기기 두 대로 확인한 결과입니다. 마지막 기한 초과 안내 변경은 그 뒤 별도 브라우저 시험으로 확인했습니다. 여섯 흐름에서 손님이 약도 저장을 한 번씩 더 눌렀습니다. 각 PNG는 테스트 앱 전용 WebView의 다운로드 처리기로 받았습니다. 실제 단말의 카메라와 사진 앱은 확인하지 않았습니다.",
+      "cases": {
+        "direct": {
+          "taps": {
+            "guest": 3,
+            "shop": 4,
+            "matched": 7,
+            "nativeAndroid": true,
+            "allPointerTypeTouch": true,
+            "allTrusted": true,
+            "minimumTarget": 46
+          },
+          "bytes": 413141,
+          "pixels": [
+            1080,
+            1800
+          ],
+          "ink": {
+            "code": 30779,
+            "time": 8672,
+            "date": 748,
+            "path": 8337,
+            "sign": 9317,
+            "other": 4767
+          },
+          "cleanup": {
+            "guest": {
+              "saved": 6,
+              "removed": true,
+              "absent": true
+            },
+            "shop": {
+              "saved": 4,
+              "removed": true,
+              "absent": true
+            }
+          },
+          "paid": 1,
+          "left": 1,
+          "summaryMatches": true,
+          "alternate_ms": null
+        },
+        "backup": {
+          "taps": {
+            "guest": 4,
+            "shop": 4,
+            "matched": 8,
+            "nativeAndroid": true,
+            "allPointerTypeTouch": true,
+            "allTrusted": true,
+            "minimumTarget": 46
+          },
+          "bytes": 483977,
+          "pixels": [
+            1080,
+            1800
+          ],
+          "ink": {
+            "code": 27482,
+            "time": 8954,
+            "date": 748,
+            "path": 9034,
+            "sign": 6820,
+            "other": 4052
+          },
+          "cleanup": {
+            "guest": {
+              "saved": 6,
+              "removed": true,
+              "absent": true
+            },
+            "shop": {
+              "saved": 5,
+              "removed": true,
+              "absent": true
+            }
+          },
+          "paid": 1,
+          "left": 1,
+          "summaryMatches": true,
+          "alternate_ms": 30319
+        },
+        "late": {
+          "taps": {
+            "guest": 5,
+            "shop": 4,
+            "matched": 9,
+            "nativeAndroid": true,
+            "allPointerTypeTouch": true,
+            "allTrusted": true,
+            "minimumTarget": 45
+          },
+          "bytes": 460301,
+          "pixels": [
+            1080,
+            1800
+          ],
+          "ink": {
+            "code": 27603,
+            "time": 8954,
+            "date": 748,
+            "path": 9034,
+            "sign": 5281,
+            "other": 5488
+          },
+          "cleanup": {
+            "guest": {
+              "saved": 6,
+              "removed": true,
+              "absent": true
+            },
+            "shop": {
+              "saved": 4,
+              "removed": true,
+              "absent": true
+            }
+          },
+          "paid": 1,
+          "left": 1,
+          "summaryMatches": true,
+          "alternate_ms": null
+        },
+        "zero": {
+          "taps": {
+            "guest": 5,
+            "shop": 4,
+            "matched": 9,
+            "nativeAndroid": true,
+            "allPointerTypeTouch": true,
+            "allTrusted": true,
+            "minimumTarget": 44
+          },
+          "bytes": 394210,
+          "pixels": [
+            1080,
+            1800
+          ],
+          "ink": {
+            "code": 29773,
+            "time": 8954,
+            "date": 748,
+            "path": 6658,
+            "sign": 10297,
+            "other": 5453
+          },
+          "cleanup": {
+            "guest": {
+              "saved": 6,
+              "removed": true,
+              "absent": true
+            },
+            "shop": {
+              "saved": 4,
+              "removed": true,
+              "absent": true
+            }
+          },
+          "paid": 1,
+          "left": 1,
+          "summaryMatches": true,
+          "alternate_ms": null
+        },
+        "grill": {
+          "taps": {
+            "guest": 16,
+            "shop": 4,
+            "matched": 20,
+            "nativeAndroid": true,
+            "allPointerTypeTouch": true,
+            "allTrusted": true,
+            "minimumTarget": 44
+          },
+          "bytes": 421572,
+          "pixels": [
+            1080,
+            1800
+          ],
+          "ink": {
+            "code": 29108,
+            "time": 8398,
+            "date": 748,
+            "path": 9327,
+            "sign": 6000,
+            "other": 7448
+          },
+          "cleanup": {
+            "guest": {
+              "saved": 9,
+              "removed": true,
+              "absent": true
+            },
+            "shop": {
+              "saved": 4,
+              "removed": true,
+              "absent": true
+            }
+          },
+          "paid": 1,
+          "left": 1,
+          "summaryMatches": true,
+          "alternate_ms": null
+        },
+        "adult": {
+          "taps": {
+            "guest": 3,
+            "shop": 4,
+            "matched": 7,
+            "nativeAndroid": true,
+            "allPointerTypeTouch": true,
+            "allTrusted": true,
+            "minimumTarget": 46
+          },
+          "bytes": 401137,
+          "pixels": [
+            1080,
+            1800
+          ],
+          "ink": {
+            "code": 26339,
+            "time": 8398,
+            "date": 748,
+            "path": 5884,
+            "sign": 7360,
+            "other": 3451
+          },
+          "cleanup": {
+            "guest": {
+              "saved": 6,
+              "removed": true,
+              "absent": true
+            },
+            "shop": {
+              "saved": 4,
+              "removed": true,
+              "absent": true
+            }
+          },
+          "paid": 1,
+          "left": 1,
+          "summaryMatches": true,
+          "alternate_ms": null
+        }
+      },
+      "cleanup": {
+        "checked": [
+          {
+            "role": "guest",
+            "own": true,
+            "verifiedProcess": true,
+            "testAppRemoved": true,
+            "forwarded": false
+          },
+          {
+            "role": "merchant",
+            "own": true,
+            "verifiedProcess": true,
+            "testAppRemoved": true,
+            "forwarded": false
+          }
+        ],
+        "active": 0,
+        "paired": 0,
+        "remainingOwnEmulators": 0
+      },
+      "touches_total": 60
+    }
+  },
+  "source_selection": {
+    "evening": [
+      {
+        "source": "OBSERVED",
+        "at": "2026-12-15 18:32:53+09:00",
+        "observation": "2026-12-15 18:00",
+        "fresh": false,
+        "kind": "SNAPSHOT",
+        "ageMin": 32.88,
+        "level": "보통",
+        "status": "HELD_BY_STALENESS",
+        "offers": 0,
+        "clock": "18:33"
+      },
+      {
+        "source": "ARCHIVE",
+        "at": "2026-12-15 18:32:53+09:00",
+        "observation": "2026-12-15 18:00",
+        "fresh": false,
+        "kind": "SNAPSHOT",
+        "ageMin": 32.88,
+        "level": "보통",
+        "status": "HELD_BY_STALENESS",
+        "offers": 0,
+        "clock": "18:33"
+      },
+      {
+        "source": "DEMO",
+        "at": "2026-12-15 18:32:53+09:00",
+        "observation": null,
+        "fresh": true,
+        "kind": "SIMULATION",
+        "ageMin": 0,
+        "level": "보통",
+        "status": "OK",
+        "offers": 4,
+        "clock": "21:20"
+      }
+    ],
+    "at19": [
+      {
+        "source": "OBSERVED",
+        "at": "2026-12-15 19:03:13+09:00",
+        "observation": "2026-12-15 19:00",
+        "fresh": true,
+        "kind": "LIVE_WEB",
+        "ageMin": 3.22,
+        "level": "약간 붐빔",
+        "status": "OK",
+        "offers": 5,
+        "clock": "19:04"
+      },
+      {
+        "source": "ARCHIVE",
+        "at": "2026-12-15 19:03:13+09:00",
+        "observation": "2026-12-15 19:00",
+        "fresh": false,
+        "kind": "SNAPSHOT",
+        "ageMin": 3.22,
+        "level": "약간 붐빔",
+        "status": "HELD_BY_STALENESS",
+        "offers": 0,
+        "clock": "19:04"
+      },
+      {
+        "source": "DEMO",
+        "at": "2026-12-15 19:03:13+09:00",
+        "observation": null,
+        "fresh": true,
+        "kind": "SIMULATION",
+        "ageMin": 0,
+        "level": "보통",
+        "status": "OK",
+        "offers": 4,
+        "clock": "21:20"
+      }
+    ],
+    "at20": [
+      {
+        "source": "OBSERVED",
+        "at": "2026-12-15 20:03:23+09:00",
+        "observation": "2026-12-15 20:00",
+        "fresh": true,
+        "kind": "LIVE_WEB",
+        "ageMin": 3.38,
+        "level": "여유",
+        "status": "OK",
+        "offers": 6,
+        "clock": "20:04"
+      },
+      {
+        "source": "ARCHIVE",
+        "at": "2026-12-15 20:03:23+09:00",
+        "observation": "2026-12-15 20:00",
+        "fresh": false,
+        "kind": "SNAPSHOT",
+        "ageMin": 3.38,
+        "level": "여유",
+        "status": "HELD_BY_STALENESS",
+        "offers": 0,
+        "clock": "20:04"
+      },
+      {
+        "source": "DEMO",
+        "at": "2026-12-15 20:03:23+09:00",
+        "observation": null,
+        "fresh": true,
+        "kind": "SIMULATION",
+        "ageMin": 0,
+        "level": "보통",
+        "status": "OK",
+        "offers": 5,
+        "clock": "21:20"
+      }
+    ],
+    "night": [
+      {
+        "source": "OBSERVED",
+        "at": "2026-12-15 21:03:28+09:00",
+        "observation": "2026-12-15 21:00",
+        "fresh": true,
+        "kind": "LIVE_WEB",
+        "ageMin": 3.47,
+        "level": "여유",
+        "status": "OK",
+        "offers": 5,
+        "clock": "21:04"
+      },
+      {
+        "source": "ARCHIVE",
+        "at": "2026-12-15 21:03:28+09:00",
+        "observation": "2026-12-15 21:00",
+        "fresh": false,
+        "kind": "SNAPSHOT",
+        "ageMin": 3.47,
+        "level": "여유",
+        "status": "HELD_BY_STALENESS",
+        "offers": 0,
+        "clock": "21:04"
+      },
+      {
+        "source": "DEMO",
+        "at": "2026-12-15 21:03:28+09:00",
+        "observation": null,
+        "fresh": true,
+        "kind": "SIMULATION",
+        "ageMin": 0,
+        "level": "보통",
+        "status": "OK",
+        "offers": 5,
+        "clock": "21:20"
+      }
+    ],
+    "at2120": [
+      {
+        "source": "OBSERVED",
+        "at": "2026-12-15 21:20:28+09:00",
+        "observation": "2026-12-15 21:00",
+        "fresh": false,
+        "kind": "SNAPSHOT",
+        "ageMin": 20.47,
+        "level": "여유",
+        "status": "HELD_BY_STALENESS",
+        "offers": 0,
+        "clock": "21:21"
+      },
+      {
+        "source": "ARCHIVE",
+        "at": "2026-12-15 21:20:28+09:00",
+        "observation": "2026-12-15 21:00",
+        "fresh": false,
+        "kind": "SNAPSHOT",
+        "ageMin": 20.47,
+        "level": "여유",
+        "status": "HELD_BY_STALENESS",
+        "offers": 0,
+        "clock": "21:21"
+      },
+      {
+        "source": "DEMO",
+        "at": "2026-12-15 21:20:28+09:00",
+        "observation": null,
+        "fresh": true,
+        "kind": "SIMULATION",
+        "ageMin": 0,
+        "level": "보통",
+        "status": "OK",
+        "offers": 5,
+        "clock": "21:20"
+      }
+    ],
+    "22h": [
+      {
+        "source": "OBSERVED",
+        "at": "2026-12-15 22:03:20+09:00",
+        "observation": "2026-12-15 22:00",
+        "fresh": true,
+        "kind": "LIVE_WEB",
+        "ageMin": 3.33,
+        "level": "여유",
+        "status": "OK",
+        "offers": 4,
+        "clock": "22:04"
+      },
+      {
+        "source": "ARCHIVE",
+        "at": "2026-12-15 22:03:20+09:00",
+        "observation": "2026-12-15 22:00",
+        "fresh": false,
+        "kind": "SNAPSHOT",
+        "ageMin": 3.33,
+        "level": "여유",
+        "status": "HELD_BY_STALENESS",
+        "offers": 0,
+        "clock": "22:04"
+      },
+      {
+        "source": "DEMO",
+        "at": "2026-12-15 22:03:20+09:00",
+        "observation": null,
+        "fresh": true,
+        "kind": "SIMULATION",
+        "ageMin": 0,
+        "level": "보통",
+        "status": "OK",
+        "offers": 5,
+        "clock": "21:20"
+      }
+    ],
+    "23h": [
+      {
+        "source": "OBSERVED",
+        "at": "2026-12-15 23:03:21+09:00",
+        "observation": "2026-12-15 11:00",
+        "fresh": false,
+        "kind": "SNAPSHOT",
+        "ageMin": 723.35,
+        "level": "여유",
+        "status": "HELD_BY_STALENESS",
+        "offers": 0,
+        "clock": "23:04"
+      },
+      {
+        "source": "ARCHIVE",
+        "at": "2026-12-15 23:03:21+09:00",
+        "observation": "2026-12-15 11:00",
+        "fresh": false,
+        "kind": "SNAPSHOT",
+        "ageMin": 723.35,
+        "level": "여유",
+        "status": "HELD_BY_STALENESS",
+        "offers": 0,
+        "clock": "23:04"
+      },
+      {
+        "source": "DEMO",
+        "at": "2026-12-15 23:03:21+09:00",
+        "observation": null,
+        "fresh": true,
+        "kind": "SIMULATION",
+        "ageMin": 0,
+        "level": "보통",
+        "status": "OK",
+        "offers": 3,
+        "clock": "21:20"
+      }
+    ],
+    "00h": [
+      {
+        "source": "OBSERVED",
+        "at": "2026-12-16 00:05:34+09:00",
+        "observation": "2026-12-16 00:00",
+        "fresh": true,
+        "kind": "LIVE_WEB",
+        "ageMin": 5.57,
+        "level": "여유",
+        "status": "OUTSIDE_HOURS",
+        "offers": 0,
+        "clock": "00:06"
+      },
+      {
+        "source": "ARCHIVE",
+        "at": "2026-12-16 00:05:34+09:00",
+        "observation": "2026-12-16 00:00",
+        "fresh": false,
+        "kind": "SNAPSHOT",
+        "ageMin": 5.57,
+        "level": "여유",
+        "status": "HELD_BY_STALENESS",
+        "offers": 0,
+        "clock": "00:06"
+      },
+      {
+        "source": "DEMO",
+        "at": "2026-12-16 00:05:34+09:00",
+        "observation": null,
+        "fresh": true,
+        "kind": "SIMULATION",
+        "ageMin": 0,
+        "level": "보통",
+        "status": "OK",
+        "offers": 3,
+        "clock": "21:20"
+      }
+    ],
+    "01h": [
+      {
+        "source": "OBSERVED",
+        "at": "2026-12-16 01:04:37+09:00",
+        "observation": "2026-12-16 01:00",
+        "fresh": true,
+        "kind": "LIVE_WEB",
+        "ageMin": 4.62,
+        "level": "여유",
+        "status": "OUTSIDE_HOURS",
+        "offers": 0,
+        "clock": "01:05"
+      },
+      {
+        "source": "ARCHIVE",
+        "at": "2026-12-16 01:04:37+09:00",
+        "observation": "2026-12-16 01:00",
+        "fresh": false,
+        "kind": "SNAPSHOT",
+        "ageMin": 4.62,
+        "level": "여유",
+        "status": "HELD_BY_STALENESS",
+        "offers": 0,
+        "clock": "01:05"
+      },
+      {
+        "source": "DEMO",
+        "at": "2026-12-16 01:04:37+09:00",
+        "observation": null,
+        "fresh": true,
+        "kind": "SIMULATION",
+        "ageMin": 0,
+        "level": "보통",
+        "status": "OK",
+        "offers": 5,
+        "clock": "21:20"
+      }
+    ]
+  },
+  "observation_expiry": {
+    "area": "성수카페거리",
+    "source": "PUBLIC_WEB",
+    "recorded": "2026-12-15 19:00",
+    "retrieved": "2026-12-15 19:03:08",
+    "measure": "Clock unchanged. Cached public observation, local demo stores. New sale at test time.",
+    "pass": true,
+    "events": [
+      {
+        "step": "usable",
+        "ageSec": 297,
+        "offered": 8,
+        "source": "LIVE_WEB",
+        "remaining": 296
+      },
+      {
+        "step": "inquiry-before-expiry",
+        "ageSec": 887,
+        "deadlineLeft": 30,
+        "inbox": 1,
+        "counterChecks": 123
+      },
+      {
+        "step": "still-usable",
+        "ageSec": 899,
+        "serverAge": 899
+      },
+      {
+        "step": "no-new-offers",
+        "ageSec": 901,
+        "serverAge": 901,
+        "stop": "HELD_BY_STALENESS",
+        "source": "SNAPSHOT"
+      },
+      {
+        "step": "blocked-at-acceptance",
+        "ageSec": 901,
+        "owner": "STOPPED",
+        "guest": "STOPPED",
+        "secondsLeft": 16,
+        "newOffers": 0,
+        "hasCode": false,
+        "active": 0
+      }
+    ],
+    "active_checks": 120,
+    "restored": true
+  },
+  "recovery": {
+    "label": "pack11",
+    "method": "Windows x64, offline bundle, isolated localhost server process terminated after durable database changes. Two independent Chrome screens and separate issuer. No wall clock change.",
+    "pass": true,
+    "events": [
+      {
+        "elapsedMs": 3393,
+        "what": "online",
+        "native": true
+      },
+      {
+        "elapsedMs": 6569,
+        "what": "held",
+        "remaining": 900
+      },
+      {
+        "elapsedMs": 6591,
+        "what": "disconnected-held",
+        "afterMs": 21,
+        "shopActionsHidden": true,
+        "guestActionsBlocked": true
+      },
+      {
+        "elapsedMs": 9423,
+        "what": "online",
+        "native": true
+      },
+      {
+        "elapsedMs": 9647,
+        "what": "restored-held",
+        "sameCode": true,
+        "sameDeadline": true,
+        "sameVisit": true,
+        "secondsElapsed": 3,
+        "downloadedWhileOffline": true
+      },
+      {
+        "elapsedMs": 9895,
+        "what": "disconnected-paid",
+        "afterMs": 12,
+        "shopActionsHidden": true,
+        "guestActionsBlocked": true
+      },
+      {
+        "elapsedMs": 12755,
+        "what": "online",
+        "native": true
+      },
+      {
+        "elapsedMs": 13046,
+        "what": "restored-paid",
+        "net": 18000,
+        "fees": 1080,
+        "balanced": true,
+        "settled": 1,
+        "cleared": 1
+      },
+      {
+        "elapsedMs": 14641,
+        "what": "opted-in",
+        "remaining": 30
+      },
+      {
+        "elapsedMs": 14655,
+        "what": "disconnected-unanswered",
+        "afterMs": 14,
+        "shopActionsHidden": true,
+        "guestActionsBlocked": true
+      },
+      {
+        "elapsedMs": 56742,
+        "what": "online",
+        "native": true
+      },
+      {
+        "elapsedMs": 56853,
+        "what": "late-restart",
+        "afterDeadline": 12,
+        "guest": "SKIPPED",
+        "code": false,
+        "active": 0,
+        "events": {
+          "ISSUED": 2,
+          "REQUESTED": 2,
+          "HELD": 1,
+          "SETTLED": 1,
+          "TABLE_CLEARED": 1,
+          "TIMED_OUT": 1,
+          "RELAY_SENT": 0,
+          "RELAY_SKIPPED": 1,
+          "HANDOFF_TOO_LATE": 1
+        }
+      },
+      {
+        "elapsedMs": 56855,
+        "what": "done"
+      }
+    ],
+    "errors": [],
+    "cleanedUp": true
+  },
+  "workload": {
+    "method": "Single Windows loopback demo, private test DB. HTTP clients, one test clerk, 40 event streams and 40 requests distributed evenly across eight simulated stores per round. Three consecutive rounds. No real payments.",
+    "pass": true,
+    "rounds": [
+      {
+        "number": 1,
+        "requestMs": {
+          "requests": 40,
+          "median": 159,
+          "p95": 211,
+          "max": 218,
+          "elapsed": 220
+        },
+        "acceptedRequests": 8,
+        "conflicts": 32,
+        "uniqueCodes": 8,
+        "payMs": {
+          "requests": 24,
+          "median": 97,
+          "p95": 179,
+          "max": 181,
+          "elapsed": 183
+        },
+        "paymentResponses": {
+          "200": 24
+        },
+        "cumulative": {
+          "net": 148000,
+          "fees": 8880,
+          "balanced": true,
+          "csv": {
+            "paid": 8,
+            "held": 8,
+            "checked": 8,
+            "leaves": 8,
+            "request": 8
+          }
+        },
+        "active": 0
+      },
+      {
+        "number": 2,
+        "requestMs": {
+          "requests": 40,
+          "median": 173,
+          "p95": 225,
+          "max": 231,
+          "elapsed": 231
+        },
+        "acceptedRequests": 8,
+        "conflicts": 32,
+        "uniqueCodes": 8,
+        "payMs": {
+          "requests": 24,
+          "median": 90,
+          "p95": 130,
+          "max": 131,
+          "elapsed": 132
+        },
+        "paymentResponses": {
+          "200": 24
+        },
+        "cumulative": {
+          "net": 296000,
+          "fees": 17760,
+          "balanced": true,
+          "csv": {
+            "paid": 16,
+            "held": 16,
+            "checked": 16,
+            "leaves": 16,
+            "request": 16
+          }
+        },
+        "active": 0
+      },
+      {
+        "number": 3,
+        "requestMs": {
+          "requests": 40,
+          "median": 184,
+          "p95": 255,
+          "max": 261,
+          "elapsed": 262
+        },
+        "acceptedRequests": 8,
+        "conflicts": 32,
+        "uniqueCodes": 8,
+        "payMs": {
+          "requests": 24,
+          "median": 122,
+          "p95": 172,
+          "max": 174,
+          "elapsed": 174
+        },
+        "paymentResponses": {
+          "200": 24
+        },
+        "cumulative": {
+          "net": 444000,
+          "fees": 26640,
+          "balanced": true,
+          "csv": {
+            "paid": 24,
+            "held": 24,
+            "checked": 24,
+            "leaves": 24,
+            "request": 24
+          }
+        },
+        "active": 0
+      }
+    ],
+    "sse": {
+      "started": 40,
+      "initial": 40,
+      "ended": 0,
+      "errors": 0,
+      "minSignals": 243,
+      "maxSignals": 243
+    },
+    "http": {
+      "200": 741,
+      "409": 120
+    },
+    "stage": "complete",
+    "waitForDeskMs": 14236,
+    "totalMs": 20468,
+    "counterReads": 12
+  },
+  "packaged_tests": {
+    "pytest": 111,
+    "seconds": 25.01,
+    "recomputed_synthetic_nights": 5,
+    "modes": 4
+  },
+  "comparison": {
+    "description": "직전 측정과 구분합니다. 안드로이드 리허설 PDF는 개발본, 다음 회차는 이전 묶음이며 마지막 회차에 저장을 더했습니다.",
+    "development": {
+      "motion": {
+        "n": 25,
+        "version": "158.0.8127.108",
+        "bytesPerSecond": 200000,
+        "latency": 180,
+        "css": 800,
+        "reduced": {
+          "ready": 730,
+          "media": true,
+          "buttons": 4,
+          "timing": "0s",
+          "list": 851
+        },
+        "animationstart": [
+          480,
+          510,
+          544
+        ],
+        "animationend": [
+          1264,
+          1298,
+          1327
+        ],
+        "ready": [
+          1267,
+          1303,
+          1331
+        ],
+        "list": [
+          1381,
+          1420,
+          1436
+        ]
+      },
+      "bundle": {
+        "version": "158.0.8127.108",
+        "rtt_ms": 180,
+        "down_Bps": 200000,
+        "up_Bps": 100000,
+        "cold": {
+          "n": 25,
+          "firstPaint": [
+            436,
+            452,
+            464
+          ],
+          "tappable": [
+            1729,
+            1752,
+            1754
+          ],
+          "visible": [
+            670,
+            690,
+            716
+          ],
+          "illustrated": [
+            698,
+            717,
+            721
+          ],
+          "wire": [
+            95015,
+            95018,
+            95020
+          ],
+          "code": [
+            95015,
+            95018,
+            95020
+          ],
+          "initialResponse": [
+            182,
+            182,
+            182
+          ]
+        },
+        "warm": {
+          "n": 25,
+          "firstPaint": [
+            464,
+            480,
+            484
+          ],
+          "tappable": [
+            1729,
+            1763,
+            1769
+          ],
+          "visible": [
+            753,
+            767,
+            772
+          ],
+          "illustrated": [
+            752,
+            766,
+            771
+          ],
+          "wire": [
+            51643,
+            51648,
+            51652
+          ],
+          "code": [
+            51643,
+            51648,
+            51652
+          ],
+          "initialResponse": [
+            366,
+            376,
+            380
+          ]
+        }
+      }
+    },
+    "before_image_update": {
+      "motion": {
+        "n": 25,
+        "version": "158.0.8127.108",
+        "bytesPerSecond": 200000,
+        "latency": 180,
+        "css": 800,
+        "reduced": {
+          "ready": 697,
+          "media": true,
+          "buttons": 4,
+          "timing": "0s",
+          "list": 797
+        },
+        "animationstart": [
+          477,
+          496,
+          507
+        ],
+        "animationend": [
+          1262,
+          1282,
+          1290
+        ],
+        "ready": [
+          1265,
+          1288,
+          1294
+        ],
+        "list": [
+          1367,
+          1389,
+          1395
+        ]
+      },
+      "bundle": {
+        "version": "158.0.8127.108",
+        "rtt_ms": 180,
+        "down_Bps": 200000,
+        "up_Bps": 100000,
+        "cold": {
+          "n": 25,
+          "firstPaint": [
+            436,
+            464,
+            464
+          ],
+          "tappable": [
+            1727,
+            1745,
+            1763
+          ],
+          "visible": [
+            670,
+            712,
+            731
+          ],
+          "illustrated": [
+            699,
+            718,
+            731
+          ],
+          "wire": [
+            95014,
+            95018,
+            95018
+          ],
+          "code": [
+            95014,
+            95018,
+            95018
+          ],
+          "initialResponse": [
+            181,
+            182,
+            182
+          ]
+        },
+        "warm": {
+          "n": 25,
+          "firstPaint": [
+            464,
+            480,
+            484
+          ],
+          "tappable": [
+            1725,
+            1768,
+            1773
+          ],
+          "visible": [
+            752,
+            767,
+            770
+          ],
+          "illustrated": [
+            750,
+            767,
+            770
+          ],
+          "wire": [
+            51643,
+            51649,
+            51650
+          ],
+          "code": [
+            51643,
+            51649,
+            51650
+          ],
+          "initialResponse": [
+            369,
+            379,
+            383
+          ]
+        }
+      },
+      "slow": {
+        "network": {
+          "down_Bps": 200000,
+          "up_Bps": 100000,
+          "delay_ms": 180
+        },
+        "independentMobileContexts": true,
+        "tries": [
+          {
+            "menuReady": 1278,
+            "tapToList": 100,
+            "askToBoth": 733,
+            "acceptToMap": 1219,
+            "totalToMap": 3330
+          },
+          {
+            "menuReady": 1256,
+            "tapToList": 98,
+            "askToBoth": 720,
+            "acceptToMap": 1233,
+            "totalToMap": 3307
+          },
+          {
+            "menuReady": 1280,
+            "tapToList": 80,
+            "askToBoth": 738,
+            "acceptToMap": 1234,
+            "totalToMap": 3332
+          },
+          {
+            "menuReady": 1262,
+            "tapToList": 100,
+            "askToBoth": 700,
+            "acceptToMap": 1250,
+            "totalToMap": 3312
+          },
+          {
+            "menuReady": 1257,
+            "tapToList": 107,
+            "askToBoth": 694,
+            "acceptToMap": 1217,
+            "totalToMap": 3275
+          }
+        ],
+        "errors": [],
+        "flags": {
+          "offlinePassSaved": true,
+          "saveData": true,
+          "noWasmOrEvents": true,
+          "missingResponseRecovered": true,
+          "noFalseCancellation": true,
+          "cancellationRetriedExplicitly": true
+        },
+        "external": [],
+        "passed": true,
+        "browser": "158.0.8127.108",
+        "paymentCount": 6,
+        "results": {
+          "menuReady": {
+            "min": 1256,
+            "median": 1262,
+            "max": 1280
+          },
+          "tapToList": {
+            "min": 80,
+            "median": 100,
+            "max": 107
+          },
+          "askToBoth": {
+            "min": 694,
+            "median": 720,
+            "max": 738
+          },
+          "acceptToMap": {
+            "min": 1217,
+            "median": 1233,
+            "max": 1250
+          },
+          "totalToMap": {
+            "min": 3275,
+            "median": 3312,
+            "max": 3332
+          }
+        }
+      }
+    },
+    "before_expiry_ui": {
+      "motion": {
+        "n": 25,
+        "version": "158.0.8127.108",
+        "bytesPerSecond": 200000,
+        "latency": 180,
+        "css": 800,
+        "reduced": {
+          "ready": 714,
+          "media": true,
+          "buttons": 4,
+          "timing": "0s",
+          "list": 829
+        },
+        "animationstart": [
+          488,
+          509,
+          527
+        ],
+        "animationend": [
+          1275,
+          1293,
+          1310
+        ],
+        "ready": [
+          1278,
+          1297,
+          1315
+        ],
+        "list": [
+          1384,
+          1412,
+          1430
+        ]
+      },
+      "bundle": {
+        "version": "158.0.8127.108",
+        "rtt_ms": 180,
+        "down_Bps": 200000,
+        "up_Bps": 100000,
+        "cold": {
+          "n": 25,
+          "firstPaint": [
+            448,
+            476,
+            484
+          ],
+          "tappable": [
+            1747,
+            1766,
+            1793
+          ],
+          "visible": [
+            700,
+            727,
+            734
+          ],
+          "illustrated": [
+            716,
+            727,
+            735
+          ],
+          "wire": [
+            96036,
+            96039,
+            96040
+          ],
+          "code": [
+            96036,
+            96039,
+            96040
+          ],
+          "initialResponse": [
+            181,
+            182,
+            182
+          ]
+        },
+        "warm": {
+          "n": 25,
+          "firstPaint": [
+            464,
+            488,
+            496
+          ],
+          "tappable": [
+            1724,
+            1747,
+            1748
+          ],
+          "visible": [
+            746,
+            764,
+            765
+          ],
+          "illustrated": [
+            745,
+            764,
+            764
+          ],
+          "wire": [
+            52666,
+            52670,
+            52674
+          ],
+          "code": [
+            52666,
+            52670,
+            52674
+          ],
+          "initialResponse": [
+            370,
+            378,
+            384
+          ]
+        }
+      }
+    },
+    "before_counter_expansion": {
+      "tests": {
+        "pytest": 88,
+        "elapsed_seconds": 14.37,
+        "rust_tests": 2
+      },
+      "motion": {
+        "n": 25,
+        "version": "158.0.8127.108",
+        "bytesPerSecond": 200000,
+        "latency": 180,
+        "css": 800,
+        "reduced": {
+          "ready": 704,
+          "media": true,
+          "buttons": 4,
+          "timing": "0s",
+          "list": 812
+        },
+        "animationstart": [
+          479,
+          504,
+          512
+        ],
+        "animationend": [
+          1262,
+          1295,
+          1296
+        ],
+        "ready": [
+          1266,
+          1299,
+          1300
+        ],
+        "list": [
+          1375,
+          1406,
+          1422
+        ]
+      },
+      "network": {
+        "version": "158.0.8127.108",
+        "rtt_ms": 180,
+        "down_Bps": 200000,
+        "up_Bps": 100000,
+        "cold": {
+          "n": 25,
+          "firstPaint": [
+            456,
+            476,
+            480
+          ],
+          "tappable": [
+            1761,
+            1784,
+            1790
+          ],
+          "visible": [
+            715,
+            736,
+            741
+          ],
+          "illustrated": [
+            717,
+            736,
+            743
+          ],
+          "wire": [
+            96363,
+            96367,
+            96372
+          ],
+          "code": [
+            96363,
+            96367,
+            96372
+          ],
+          "initialResponse": [
+            181,
+            182,
+            182
+          ]
+        },
+        "warm": {
+          "n": 25,
+          "firstPaint": [
+            464,
+            492,
+            500
+          ],
+          "tappable": [
+            1752,
+            1773,
+            1794
+          ],
+          "visible": [
+            759,
+            777,
+            785
+          ],
+          "illustrated": [
+            758,
+            777,
+            784
+          ],
+          "wire": [
+            52992,
+            52996,
+            52997
+          ],
+          "code": [
+            52992,
+            52996,
+            52997
+          ],
+          "initialResponse": [
+            370,
+            379,
+            379
+          ]
+        }
+      },
+      "display": {
+        "cases": 170,
+        "controls": 1557,
+        "unlabelled": 0,
+        "keyboard": {
+          "distinctActions": true,
+          "trapAndReturn": true,
+          "validation": true,
+          "completed": true,
+          "timers": "quiet",
+          "settled": 18000
+        },
+        "screen_reader_audio": false,
+        "widths": [
+          320,
+          360,
+          390,
+          412,
+          434,
+          490,
+          520,
+          568,
+          600,
+          667,
+          740,
+          844,
+          1024,
+          1366
+        ],
+        "guest_langs": [
+          "ko",
+          "en",
+          "ja",
+          "zh"
+        ],
+        "shop_cases": 4,
+        "min_title_train_gap": 3.2,
+        "first_menu_offscreen": 0,
+        "offers_cta_offscreen": 0,
+        "width_overflow": 0,
+        "small": 0,
+        "missing": 0,
+        "contrast": {
+          "print": {
+            "screens": 170,
+            "inspections": 182,
+            "observed": 3988,
+            "estimated": 886,
+            "unresolved": 329,
+            "observedLow": 0,
+            "estimatedLow": 0,
+            "screenPass": true,
+            "errors": 0
+          },
+          "night": {
+            "screens": 170,
+            "inspections": 182,
+            "observed": 4037,
+            "estimated": 556,
+            "unresolved": 329,
+            "observedLow": 0,
+            "estimatedLow": 0,
+            "screenPass": true,
+            "errors": 0
+          },
+          "sun": {
+            "screens": 170,
+            "inspections": 182,
+            "observed": 3988,
+            "estimated": 886,
+            "unresolved": 329,
+            "observedLow": 0,
+            "estimatedLow": 0,
+            "screenPass": true,
+            "errors": 0
+          }
+        }
+      },
+      "both_slow": {
+        "network": {
+          "down_Bps": 200000,
+          "up_Bps": 100000,
+          "delay_ms": 180
+        },
+        "independentMobileContexts": true,
+        "tries": [
+          {
+            "menuReady": 1271,
+            "tapToList": 117,
+            "askToBoth": 733,
+            "acceptToMap": 1250,
+            "totalToMap": 3371
+          },
+          {
+            "menuReady": 1271,
+            "tapToList": 109,
+            "askToBoth": 726,
+            "acceptToMap": 1249,
+            "totalToMap": 3355
+          },
+          {
+            "menuReady": 1293,
+            "tapToList": 96,
+            "askToBoth": 738,
+            "acceptToMap": 1101,
+            "totalToMap": 3228
+          },
+          {
+            "menuReady": 1269,
+            "tapToList": 121,
+            "askToBoth": 747,
+            "acceptToMap": 1249,
+            "totalToMap": 3386
+          },
+          {
+            "menuReady": 1289,
+            "tapToList": 101,
+            "askToBoth": 702,
+            "acceptToMap": 1215,
+            "totalToMap": 3307
+          }
+        ],
+        "errors": [],
+        "flags": {
+          "offlinePassSaved": true,
+          "saveData": true,
+          "noWasmOrEvents": true,
+          "missingResponseRecovered": true,
+          "noFalseCancellation": true,
+          "cancellationRetriedExplicitly": true
+        },
+        "external": [],
+        "passed": true,
+        "browser": "158.0.8127.108",
+        "paymentCount": 6,
+        "results": {
+          "menuReady": {
+            "min": 1269,
+            "median": 1271,
+            "max": 1293
+          },
+          "tapToList": {
+            "min": 96,
+            "median": 109,
+            "max": 121
+          },
+          "askToBoth": {
+            "min": 702,
+            "median": 733,
+            "max": 747
+          },
+          "acceptToMap": {
+            "min": 1101,
+            "median": 1249,
+            "max": 1250
+          },
+          "totalToMap": {
+            "min": 3228,
+            "median": 3355,
+            "max": 3386
+          }
+        }
+      },
+      "description": "앞선 제출 준비 회차입니다. 현재 성능은 최상단 motion, network, both_slow, display입니다."
+    }
+  },
+  "observation_expiry_20": {
+    "area": "성수카페거리",
+    "source": "PUBLIC_WEB",
+    "recorded": "2026-12-15 20:00",
+    "retrieved": "2026-12-15 20:03:13",
+    "measure": "Clock unchanged. Cached public observation, local demo stores. New sale at test time.",
+    "pass": true,
+    "events": [
+      {
+        "step": "usable",
+        "ageSec": 220,
+        "offered": 8,
+        "source": "LIVE_WEB",
+        "remaining": 219
+      },
+      {
+        "step": "inquiry-before-expiry",
+        "ageSec": 887,
+        "deadlineLeft": 30,
+        "inbox": 1,
+        "counterChecks": 139
+      },
+      {
+        "step": "still-usable",
+        "ageSec": 899,
+        "serverAge": 899
+      },
+      {
+        "step": "no-new-offers",
+        "ageSec": 901,
+        "serverAge": 901,
+        "stop": "HELD_BY_STALENESS",
+        "source": "SNAPSHOT"
+      },
+      {
+        "step": "blocked-at-acceptance",
+        "ageSec": 901,
+        "owner": "STOPPED",
+        "guest": "STOPPED",
+        "secondsLeft": 16,
+        "newOffers": 0,
+        "hasCode": false,
+        "active": 0
+      }
+    ],
+    "active_checks": 132,
+    "restored": true
+  },
+  "first_hour": {
+    "run": "v9-first",
+    "method": "Wall time, local private-address simulation at 4s counter interval, no accelerated clock.",
+    "start": "2026-12-15T10:12:43.099Z",
+    "elapsed": 3601,
+    "http": 1904,
+    "checks": 936,
+    "health": 939,
+    "pingCount": 298,
+    "signals": 11,
+    "sseDisconnects": 0,
+    "events": [
+      {
+        "elapsed": 0,
+        "what": "first-authorized-presence",
+        "stores": 8,
+        "deadlineFromNow": 3600
+      },
+      {
+        "elapsed": 76,
+        "what": "second-device",
+        "extended": false
+      },
+      {
+        "elapsed": 136,
+        "what": "desk-rejoined",
+        "extended": false,
+        "noOtherDesk": true
+      },
+      {
+        "elapsed": 3540,
+        "what": "held-near-close",
+        "deadline": 900
+      },
+      {
+        "elapsed": 3561,
+        "what": "full-response-window",
+        "available": 7,
+        "secondsLeft": 39
+      },
+      {
+        "elapsed": 3571,
+        "what": "fewer-than-thirty-seconds",
+        "available": 0,
+        "secondsLeft": 29
+      },
+      {
+        "elapsed": 3601,
+        "what": "uncommitted-closed",
+        "closed": 7,
+        "held": 1,
+        "sameCode": true,
+        "holdRemaining": 840
+      },
+      {
+        "elapsed": 3601,
+        "what": "manual-reopen-after-payment",
+        "cleared": 1,
+        "paid": 1,
+        "reopened": 8,
+        "unpaired": true
+      }
+    ],
+    "errors": [],
+    "maxMs": 351,
+    "pass": true,
+    "updated": "2026-12-15T11:12:44.512Z",
+    "maxTickGap": 4124
+  },
+  "stand": {
+    "portrait": {
+      "seconds": 18,
+      "frames": 540,
+      "width": 1080,
+      "height": 1920,
+      "codec": "h264",
+      "streamCount": 1,
+      "audio": false,
+      "bytes": 7937144,
+      "playback": {
+        "playback": true,
+        "seeked": 18,
+        "error": 0,
+        "total": 18
+      },
+      "tapAlignment": [
+        [
+          "cafe",
+          145,
+          0.3
+        ],
+        [
+          "ask",
+          200,
+          0.5
+        ],
+        [
+          "approve",
+          304,
+          0.4
+        ]
+      ],
+      "marker_unit": "action / frame / error px",
+      "demo_finished": true
+    },
+    "guide": {
+      "viewer": {
+        "pass": true,
+        "networkRequests": 0,
+        "errors": [],
+        "localMovieRequests": 2,
+        "preload": 0,
+        "checks": [
+          {
+            "w": 1920,
+            "h": 1080,
+            "buttons": 7,
+            "tooSmall": 0,
+            "outside": false,
+            "titleInside": true,
+            "scroll": 0,
+            "letter": 0
+          },
+          {
+            "w": 1366,
+            "h": 768,
+            "buttons": 7,
+            "tooSmall": 0,
+            "outside": false,
+            "titleInside": true,
+            "scroll": 0,
+            "letter": 0
+          },
+          {
+            "w": 1100,
+            "h": 870,
+            "buttons": 7,
+            "tooSmall": 0,
+            "outside": false,
+            "titleInside": true,
+            "scroll": 0,
+            "letter": 0
+          },
+          {
+            "w": 1030,
+            "h": 860,
+            "buttons": 3,
+            "tooSmall": 0,
+            "outside": false,
+            "titleInside": true,
+            "scroll": 0,
+            "letter": 0
+          },
+          {
+            "w": 1024,
+            "h": 768,
+            "buttons": 7,
+            "tooSmall": 0,
+            "outside": false,
+            "titleInside": true,
+            "scroll": 0,
+            "letter": 0
+          },
+          {
+            "w": 920,
+            "h": 680,
+            "buttons": 7,
+            "tooSmall": 0,
+            "outside": false,
+            "titleInside": true,
+            "scroll": 0,
+            "letter": 0
+          },
+          {
+            "w": 800,
+            "h": 600,
+            "buttons": 7,
+            "tooSmall": 0,
+            "outside": false,
+            "titleInside": true,
+            "scroll": 0,
+            "letter": 0
+          },
+          {
+            "w": 768,
+            "h": 1024,
+            "buttons": 3,
+            "tooSmall": 0,
+            "outside": false,
+            "titleInside": true,
+            "scroll": 0,
+            "letter": 0
+          },
+          {
+            "w": 720,
+            "h": 1280,
+            "buttons": 3,
+            "tooSmall": 0,
+            "outside": false,
+            "titleInside": true,
+            "scroll": 0,
+            "letter": 0
+          },
+          {
+            "w": 390,
+            "h": 844,
+            "buttons": 3,
+            "tooSmall": 0,
+            "outside": false,
+            "titleInside": true,
+            "scroll": 0,
+            "letter": 0
+          },
+          {
+            "w": 360,
+            "h": 800,
+            "buttons": 3,
+            "tooSmall": 0,
+            "outside": false,
+            "titleInside": true,
+            "scroll": 0,
+            "letter": 0
+          },
+          {
+            "w": 320,
+            "h": 568,
+            "buttons": 3,
+            "tooSmall": 0,
+            "outside": false,
+            "titleInside": true,
+            "scroll": 0,
+            "letter": 0
+          },
+          {
+            "w": 844,
+            "h": 390,
+            "buttons": 3,
+            "tooSmall": 0,
+            "outside": false,
+            "titleInside": true,
+            "scroll": 0,
+            "letter": 0
+          },
+          {
+            "w": 768,
+            "h": 340,
+            "buttons": 3,
+            "tooSmall": 0,
+            "outside": false,
+            "titleInside": true,
+            "scroll": 0,
+            "letter": 0
+          }
+        ],
+        "metadata": [
+          1080,
+          1920,
+          18,
+          true,
+          true,
+          false
+        ],
+        "quiet": true,
+        "fullscreen": true,
+        "looped": true,
+        "restored": true,
+        "reopened": true
+      },
+      "document": {
+        "sizes": [
+          [
+            320,
+            0,
+            28
+          ],
+          [
+            360,
+            0,
+            28
+          ],
+          [
+            390,
+            0,
+            28
+          ],
+          [
+            740,
+            0,
+            28
+          ],
+          [
+            742,
+            0,
+            24
+          ],
+          [
+            768,
+            0,
+            24
+          ],
+          [
+            940,
+            0,
+            24
+          ],
+          [
+            1000,
+            0,
+            24
+          ],
+          [
+            1001,
+            0,
+            31
+          ],
+          [
+            1024,
+            0,
+            31
+          ],
+          [
+            1137,
+            0,
+            31
+          ],
+          [
+            1280,
+            0,
+            31
+          ],
+          [
+            1366,
+            0,
+            31
+          ],
+          [
+            1440,
+            0,
+            31
+          ]
+        ],
+        "checks": [
+          "4분 부족",
+          "8분 여유"
+        ],
+        "links": 18,
+        "missing": 0,
+        "net": [],
+        "errs": []
+      }
+    }
+  },
+  "sources_note": "서울시 화면에서 확인한 추정 범위입니다. 보관과 모의 상태를 구별합니다. 정부나 가맹 매장의 실제 예약·매출 자료가 아닙니다.",
+  "hour_in_browser": {
+    "method": "Windows x64 Chrome, Korean locale, two independent 390 and 412 CSS pixel pages, wall time. No override, virtual Wi-Fi or synthetic request interception.",
+    "started": "2026-12-15T10:29:48.324Z",
+    "pass": true,
+    "errors": [],
+    "events": [
+      {
+        "what": "receipt-1",
+        "elapsed": 2,
+        "at": 1797330590,
+        "life": 900,
+        "consentDefault": false,
+        "optedIn": true
+      },
+      {
+        "what": "start",
+        "elapsed": 2,
+        "at": 1797330590,
+        "stores": 8,
+        "window": 3600,
+        "screen": "접수 가능 · 8곳"
+      },
+      {
+        "what": "expiry-near",
+        "elapsed": 858,
+        "at": 1797331446,
+        "onReceipt": 42,
+        "onStore": 2742,
+        "visible": 8,
+        "backup": true,
+        "askButtons": 2,
+        "domTime": 1797331446
+      },
+      {
+        "what": "expiry-primary-only",
+        "elapsed": 872,
+        "at": 1797331460,
+        "onReceipt": 28,
+        "onStore": 2728,
+        "visible": 8,
+        "backup": false,
+        "askButtons": 2,
+        "domTime": 1797331460
+      },
+      {
+        "what": "expiry-passed",
+        "elapsed": 901,
+        "at": 1797331489,
+        "requestButtons": 0
+      },
+      {
+        "what": "receipt-2",
+        "elapsed": 3510,
+        "at": 1797334098,
+        "life": 900,
+        "consentDefault": false,
+        "optedIn": true
+      },
+      {
+        "what": "shop-backup",
+        "elapsed": 3529,
+        "at": 1797334117,
+        "onReceipt": 880,
+        "onStore": 71,
+        "visible": 8,
+        "backup": true,
+        "askButtons": 2,
+        "domTime": 1797334117
+      },
+      {
+        "what": "shop-primary-only",
+        "elapsed": 3544,
+        "at": 1797334132,
+        "onReceipt": 865,
+        "onStore": 56,
+        "visible": 8,
+        "backup": false,
+        "askButtons": 2,
+        "domTime": 1797334132
+      },
+      {
+        "what": "shop-closed-to-new",
+        "elapsed": 3575,
+        "at": 1797334163,
+        "onReceipt": 835,
+        "onStore": 26,
+        "visible": 0,
+        "backup": false,
+        "askButtons": 0,
+        "domTime": 1797334163
+      },
+      {
+        "what": "desk-before-end",
+        "elapsed": 3576,
+        "at": 1797334164,
+        "left": 24,
+        "button": "한 시간 더",
+        "noNewRequests": true
+      },
+      {
+        "what": "desk-closed",
+        "elapsed": 3601,
+        "at": 1797334189,
+        "after": 1,
+        "count": 8
+      },
+      {
+        "what": "reopened-one",
+        "elapsed": 3601,
+        "at": 1797334189,
+        "onReceipt": 808,
+        "onStore": -1,
+        "visible": 1,
+        "backup": false,
+        "askButtons": 1,
+        "domTime": 1797334189
+      },
+      {
+        "what": "reopened-two",
+        "elapsed": 3601,
+        "at": 1797334189,
+        "onReceipt": 808,
+        "onStore": -1,
+        "visible": 2,
+        "backup": true,
+        "askButtons": 2,
+        "domTime": 1797334189
+      },
+      {
+        "what": "restored",
+        "elapsed": 3603,
+        "at": 1797334191,
+        "map": true,
+        "codeLength": 6,
+        "final": "CANCELLED",
+        "active": 0
+      }
+    ],
+    "polls": {
+      "shop": 1061,
+      "guest": 209
+    },
+    "maxGap": {
+      "shop": 3861,
+      "guest": 5035
+    },
+    "last": "2026-12-15T11:29:51.335Z",
+    "elapsed": 3603,
+    "done": true,
+    "note": "onStore는 최초 자동 마감까지 남은 초입니다. 수동 재개 후에는 최초 마감부터 지난 시간이 음수로 표시됩니다. 시간 기준은 최초 연결이며 운영체제 시계는 변경하지 않았습니다."
+  },
+  "live_compare": {
+    "description": "21시 03분 21초에 읽은 동일 자료를 유지했습니다. 시간은 KST입니다. now 및 atAccept는 Unix 초입니다.",
+    "fresh": {
+      "local": true,
+      "roleCount": 2,
+      "officialTime": "2026-12-15 21:00",
+      "retrieved": "2026-12-15 21:03:21",
+      "place": "POI068",
+      "pass": true,
+      "errors": [],
+      "external": [],
+      "restored": true,
+      "now": 1797336276,
+      "source": "LIVE_WEB",
+      "gateAge": 4.58,
+      "fresh": true,
+      "simClock": "21:05",
+      "stores": 8,
+      "reason": null,
+      "availableButtons": 2,
+      "caption": "관측 사용",
+      "actions": 2,
+      "atAccept": 1797336280,
+      "visit": "HELD",
+      "metres": 251,
+      "digits": 6,
+      "grantedSeconds": 898,
+      "end": "CANCELLED",
+      "active": 0,
+      "paymentChange": 0
+    },
+    "late": {
+      "local": true,
+      "roleCount": 2,
+      "officialTime": "2026-12-15 21:00",
+      "retrieved": "2026-12-15 21:03:21",
+      "place": "POI068",
+      "pass": true,
+      "errors": [],
+      "external": [],
+      "restored": true,
+      "now": 1797337208,
+      "source": "SNAPSHOT",
+      "gateAge": 20.12,
+      "fresh": false,
+      "simClock": "21:21",
+      "stores": 0,
+      "reason": "HELD_BY_STALENESS",
+      "availableButtons": 0,
+      "caption": "저장 관측",
+      "end": "관측이 오래돼 확인을 멈췄어요.",
+      "emptyDesk": 0,
+      "active": 0,
+      "paymentChange": 0
+    }
+  },
+  "ticket_change": {
+    "version": "v13",
+    "reference": "v11",
+    "scope": "Runtime and app including UI, data, tests and Windows launchers. Excludes app/tools and app/README.md, guide and presentation files.",
+    "current": 4747,
+    "reference_count": 4747,
+    "different": 2,
+    "changes": [
+      "app/static/atlas.js",
+      "app/static/slip.js"
+    ],
+    "manifest": "24D823AB9988A7CB4FBBEA7842CB534E5B3FF62B0A2233B6A1B058AF043FDC47",
+    "extractionMatches": true
+  },
+  "no_external_path": {
+    "pytest": "111 passed in 25.01s",
+    "noExternalTools": true,
+    "simulation": "SIMULATION",
+    "recomputed": true,
+    "comparisonModes": 4,
+    "appLocal": false
+  },
+  "saved_map": {
+    "method": "Windows. 1080×1800 PNG. 가상 시각과 시험 번호를 사용해 통신을 끊고 그렸습니다. counts는 검사한 이미지 수이며 minimum은 해당 영역에 그려진 픽셀 수의 최소치입니다. 모든 문자의 정확한 판독을 보장하지 않습니다.",
+    "engines": {
+      "chromium": {
+        "version": "158.0.8127.108",
+        "counts": 32,
+        "size": [
+          1080,
+          1800
+        ],
+        "minimum": {
+          "code": 19772,
+          "time": 5938,
+          "date": 558,
+          "path": 5728,
+          "start": 2821,
+          "end": 3980,
+          "secondLine": 3165,
+          "warning": 3651
+        }
+      },
+      "webkit": {
+        "version": "26.5",
+        "counts": 32,
+        "size": [
+          1080,
+          1800
+        ],
+        "minimum": {
+          "code": 29048,
+          "time": 8520,
+          "date": 918,
+          "path": 5755,
+          "start": 2750,
+          "end": 4017,
+          "secondLine": 2719,
+          "warning": 3852
+        }
+      },
+      "firefox": {
+        "version": "151.0",
+        "counts": 32,
+        "size": [
+          1080,
+          1800
+        ],
+        "minimum": {
+          "code": 19852,
+          "time": 6025,
+          "date": 608,
+          "path": 5754,
+          "start": 2942,
+          "end": 4133,
+          "secondLine": 3290,
+          "warning": 4467
+        }
+      }
+    },
+    "disconnected": {
+      "direct": {
+        "kind": "webkit",
+        "opts": "en-US",
+        "flow": "direct",
+        "mode": "phone sized browser, QR image; separate desktop Chromium cashier; local private IP simulation",
+        "engine": "26.5",
+        "onScreenQr": [
+          176,
+          177
+        ],
+        "counterQr": [
+          244,
+          244
+        ],
+        "audioApi": false,
+        "sound": false,
+        "fallback": true,
+        "reusedPair": 403,
+        "unpairedDenied": true,
+        "extraWidth": {
+          "first": 0,
+          "notice": 0,
+          "waiting": 0,
+          "route": 0,
+          "done": 0
+        },
+        "language": "en",
+        "toCounterMs": 608,
+        "answerTime": "2026-12-15T12:46:18.936Z",
+        "toGuestMs": 236,
+        "mirrorPrivate": true,
+        "secondGuest": "CLAIMED",
+        "sid": "DEST_03",
+        "party": 2,
+        "serverNow": 1797338780,
+        "expires": 1797339679,
+        "leg": 1,
+        "metres": "Walk · 251 m",
+        "walk": 4,
+        "offlineReadFailed": true,
+        "passSaved": true,
+        "offlinePixels": [
+          1080,
+          1800
+        ],
+        "offlineSaved": true,
+        "savedAt": "2026-12-15T12:46:20.999Z",
+        "cachedWhileOpen": true,
+        "confirmedAfterReload": true,
+        "backAt": 1797338781,
+        "localized": true,
+        "departureReply": 200,
+        "active": 0,
+        "ledger": [
+          18000,
+          1080,
+          true
+        ],
+        "staffRevoked": true,
+        "external": [],
+        "errors": [],
+        "passed": true
+      },
+      "alternate": {
+        "kind": "firefox",
+        "opts": "ja-JP",
+        "flow": "alternate",
+        "mode": "phone sized browser, QR image; separate desktop Chromium cashier; local private IP simulation",
+        "engine": "151.0",
+        "onScreenQr": [
+          176,
+          177
+        ],
+        "counterQr": [
+          244,
+          244
+        ],
+        "audioApi": true,
+        "sound": true,
+        "fallback": false,
+        "reusedPair": 403,
+        "unpairedDenied": true,
+        "extraWidth": {
+          "first": 0,
+          "notice": 0,
+          "waiting": 0,
+          "route": 0,
+          "done": 0
+        },
+        "language": "ja",
+        "toCounterMs": 471,
+        "alternateMs": 31872,
+        "answerTime": "2026-12-15T12:47:08.641Z",
+        "toGuestMs": 469,
+        "mirrorPrivate": true,
+        "secondGuest": "CLAIMED",
+        "sid": "DEST_07",
+        "party": 2,
+        "serverNow": 1797338830,
+        "expires": 1797339729,
+        "leg": 2,
+        "metres": "徒歩 · 346 m",
+        "walk": 6,
+        "offlineReadFailed": true,
+        "passSaved": true,
+        "offlinePixels": [
+          1080,
+          1800
+        ],
+        "offlineSaved": true,
+        "savedAt": "2026-12-15T12:47:10.762Z",
+        "cachedWhileOpen": true,
+        "confirmedAfterReload": true,
+        "backAt": 1797338831,
+        "localized": true,
+        "departureReply": 200,
+        "active": 0,
+        "ledger": [
+          18000,
+          1080,
+          true
+        ],
+        "staffRevoked": true,
+        "external": [],
+        "errors": [],
+        "passed": true
+      },
+      "zero": {
+        "kind": "chromium",
+        "opts": "zh-CN",
+        "flow": "zero",
+        "mode": "phone sized browser, QR image; separate desktop Chromium cashier; local private IP simulation",
+        "engine": "158.0.8127.108",
+        "onScreenQr": [
+          176,
+          177
+        ],
+        "counterQr": [
+          244,
+          244
+        ],
+        "audioApi": true,
+        "sound": true,
+        "fallback": false,
+        "reusedPair": 403,
+        "unpairedDenied": true,
+        "extraWidth": {
+          "first": 0,
+          "notice": 0,
+          "waiting": 0,
+          "route": 0,
+          "done": 0
+        },
+        "language": "zh",
+        "options": [
+          "DEST_14",
+          "DEST_15"
+        ],
+        "toCounterMs": 490,
+        "answerTime": "2026-12-15T12:45:59.870Z",
+        "toGuestMs": 124,
+        "mirrorPrivate": true,
+        "secondGuest": "CLAIMED",
+        "sid": "DEST_14",
+        "party": 1,
+        "serverNow": 1797338761,
+        "expires": 1797339659,
+        "leg": 1,
+        "metres": "步行 · 208 m",
+        "walk": 4,
+        "offlineReadFailed": true,
+        "passSaved": true,
+        "offlinePixels": [
+          1080,
+          1800
+        ],
+        "offlineSaved": true,
+        "savedAt": "2026-12-15T12:46:02.006Z",
+        "cachedWhileOpen": true,
+        "confirmedAfterReload": true,
+        "backAt": 1797338762,
+        "localized": true,
+        "departureReply": 200,
+        "active": 0,
+        "ledger": [
+          18000,
+          1080,
+          true
+        ],
+        "staffRevoked": true,
+        "external": [],
+        "errors": [],
+        "passed": true
+      }
+    },
+    "earlier_bug": {
+      "engine": "Windows Playwright WebKit 26.5",
+      "region": "첫 시안 도착 시각",
+      "before": 0,
+      "after": 8520
+    }
+  },
+  "multi_browser": {
+    "description": "Windows Playwright 휴대폰 너비, 두 역할 별도 브라우저 환경. 사설망 주소는 로컬 모사. 소리 켜짐 상태와 소리 기능이 없는 경우의 화면 대체를 검사했으며 물리적인 소리는 측정하지 않았습니다. iOS와 실제 단말기는 포함하지 않습니다.",
+    "trials": [
+      {
+        "kind": "webkit",
+        "opts": "en-US",
+        "mode": "phone sized browser, QR image; separate desktop Chromium cashier; local private IP simulation",
+        "engine": "26.5",
+        "onScreenQr": [
+          176,
+          177
+        ],
+        "counterQr": [
+          244,
+          244
+        ],
+        "audioApi": false,
+        "sound": false,
+        "fallback": true,
+        "reusedPair": 403,
+        "unpairedDenied": true,
+        "extraWidth": {
+          "first": 0,
+          "notice": 0,
+          "waiting": 0,
+          "route": 0,
+          "done": 0
+        },
+        "language": "en",
+        "toCounterMs": 453,
+        "toGuestMs": 189,
+        "mirrorPrivate": true,
+        "secondGuest": "CLAIMED",
+        "passSaved": true,
+        "offlinePixels": [
+          1080,
+          1800
+        ],
+        "cachedWhileOpen": true,
+        "localized": true,
+        "departureReply": 200,
+        "active": 0,
+        "ledger": [
+          18000,
+          1080,
+          true
+        ],
+        "staffRevoked": true,
+        "external": [],
+        "errors": [],
+        "passed": true
+      },
+      {
+        "kind": "webkit",
+        "opts": "ko-KR",
+        "mode": "phone sized browser, QR image; separate desktop Chromium cashier; local private IP simulation",
+        "engine": "26.5",
+        "onScreenQr": [
+          176,
+          177
+        ],
+        "counterQr": [
+          244,
+          244
+        ],
+        "audioApi": false,
+        "sound": false,
+        "fallback": true,
+        "reusedPair": 403,
+        "unpairedDenied": true,
+        "extraWidth": {
+          "first": 0,
+          "notice": 0,
+          "waiting": 0,
+          "route": 0,
+          "done": 0
+        },
+        "language": "ko",
+        "toCounterMs": 600,
+        "toGuestMs": 203,
+        "mirrorPrivate": true,
+        "secondGuest": "CLAIMED",
+        "passSaved": true,
+        "offlinePixels": [
+          1080,
+          1800
+        ],
+        "cachedWhileOpen": true,
+        "localized": true,
+        "departureReply": 200,
+        "active": 0,
+        "ledger": [
+          18000,
+          1080,
+          true
+        ],
+        "staffRevoked": true,
+        "external": [],
+        "errors": [],
+        "passed": true
+      },
+      {
+        "kind": "webkit",
+        "opts": "ja-JP",
+        "mode": "phone sized browser, QR image; separate desktop Chromium cashier; local private IP simulation",
+        "engine": "26.5",
+        "onScreenQr": [
+          176,
+          177
+        ],
+        "counterQr": [
+          244,
+          244
+        ],
+        "audioApi": false,
+        "sound": false,
+        "fallback": true,
+        "reusedPair": 403,
+        "unpairedDenied": true,
+        "extraWidth": {
+          "first": 0,
+          "notice": 0,
+          "waiting": 0,
+          "route": 0,
+          "done": 0
+        },
+        "language": "ja",
+        "toCounterMs": 588,
+        "toGuestMs": 219,
+        "mirrorPrivate": true,
+        "secondGuest": "CLAIMED",
+        "passSaved": true,
+        "offlinePixels": [
+          1080,
+          1800
+        ],
+        "cachedWhileOpen": true,
+        "localized": true,
+        "departureReply": 200,
+        "active": 0,
+        "ledger": [
+          18000,
+          1080,
+          true
+        ],
+        "staffRevoked": true,
+        "external": [],
+        "errors": [],
+        "passed": true
+      },
+      {
+        "kind": "webkit",
+        "opts": "zh-CN",
+        "mode": "phone sized browser, QR image; separate desktop Chromium cashier; local private IP simulation",
+        "engine": "26.5",
+        "onScreenQr": [
+          176,
+          177
+        ],
+        "counterQr": [
+          244,
+          244
+        ],
+        "audioApi": false,
+        "sound": false,
+        "fallback": true,
+        "reusedPair": 403,
+        "unpairedDenied": true,
+        "extraWidth": {
+          "first": 0,
+          "notice": 0,
+          "waiting": 0,
+          "route": 0,
+          "done": 0
+        },
+        "language": "zh",
+        "toCounterMs": 599,
+        "toGuestMs": 205,
+        "mirrorPrivate": true,
+        "secondGuest": "CLAIMED",
+        "passSaved": true,
+        "offlinePixels": [
+          1080,
+          1800
+        ],
+        "cachedWhileOpen": true,
+        "localized": true,
+        "departureReply": 200,
+        "active": 0,
+        "ledger": [
+          18000,
+          1080,
+          true
+        ],
+        "staffRevoked": true,
+        "external": [],
+        "errors": [],
+        "passed": true
+      },
+      {
+        "kind": "firefox",
+        "opts": "en-US",
+        "mode": "phone sized browser, QR image; separate desktop Chromium cashier; local private IP simulation",
+        "engine": "151.0",
+        "onScreenQr": [
+          176,
+          177
+        ],
+        "counterQr": [
+          244,
+          244
+        ],
+        "audioApi": true,
+        "sound": true,
+        "fallback": false,
+        "reusedPair": 403,
+        "unpairedDenied": true,
+        "extraWidth": {
+          "first": 0,
+          "notice": 0,
+          "waiting": 0,
+          "route": 0,
+          "done": 0
+        },
+        "language": "en",
+        "toCounterMs": 465,
+        "toGuestMs": 110,
+        "mirrorPrivate": true,
+        "secondGuest": "CLAIMED",
+        "passSaved": true,
+        "offlinePixels": [
+          1080,
+          1800
+        ],
+        "cachedWhileOpen": true,
+        "localized": true,
+        "departureReply": 200,
+        "active": 0,
+        "ledger": [
+          18000,
+          1080,
+          true
+        ],
+        "staffRevoked": true,
+        "external": [],
+        "errors": [],
+        "passed": true
+      },
+      {
+        "kind": "firefox",
+        "opts": "ko-KR",
+        "mode": "phone sized browser, QR image; separate desktop Chromium cashier; local private IP simulation",
+        "engine": "151.0",
+        "onScreenQr": [
+          176,
+          177
+        ],
+        "counterQr": [
+          244,
+          244
+        ],
+        "audioApi": true,
+        "sound": true,
+        "fallback": false,
+        "reusedPair": 403,
+        "unpairedDenied": true,
+        "extraWidth": {
+          "first": 0,
+          "notice": 0,
+          "waiting": 0,
+          "route": 0,
+          "done": 0
+        },
+        "language": "ko",
+        "toCounterMs": 467,
+        "toGuestMs": 110,
+        "mirrorPrivate": true,
+        "secondGuest": "CLAIMED",
+        "passSaved": true,
+        "offlinePixels": [
+          1080,
+          1800
+        ],
+        "cachedWhileOpen": true,
+        "localized": true,
+        "departureReply": 200,
+        "active": 0,
+        "ledger": [
+          18000,
+          1080,
+          true
+        ],
+        "staffRevoked": true,
+        "external": [],
+        "errors": [],
+        "passed": true
+      },
+      {
+        "kind": "firefox",
+        "opts": "ja-JP",
+        "mode": "phone sized browser, QR image; separate desktop Chromium cashier; local private IP simulation",
+        "engine": "151.0",
+        "onScreenQr": [
+          176,
+          177
+        ],
+        "counterQr": [
+          244,
+          244
+        ],
+        "audioApi": true,
+        "sound": true,
+        "fallback": false,
+        "reusedPair": 403,
+        "unpairedDenied": true,
+        "extraWidth": {
+          "first": 0,
+          "notice": 0,
+          "waiting": 0,
+          "route": 0,
+          "done": 0
+        },
+        "language": "ja",
+        "toCounterMs": 448,
+        "toGuestMs": 98,
+        "mirrorPrivate": true,
+        "secondGuest": "CLAIMED",
+        "passSaved": true,
+        "offlinePixels": [
+          1080,
+          1800
+        ],
+        "cachedWhileOpen": true,
+        "localized": true,
+        "departureReply": 200,
+        "active": 0,
+        "ledger": [
+          18000,
+          1080,
+          true
+        ],
+        "staffRevoked": true,
+        "external": [],
+        "errors": [],
+        "passed": true
+      },
+      {
+        "kind": "firefox",
+        "opts": "zh-CN",
+        "mode": "phone sized browser, QR image; separate desktop Chromium cashier; local private IP simulation",
+        "engine": "151.0",
+        "onScreenQr": [
+          176,
+          177
+        ],
+        "counterQr": [
+          244,
+          244
+        ],
+        "audioApi": true,
+        "sound": true,
+        "fallback": false,
+        "reusedPair": 403,
+        "unpairedDenied": true,
+        "extraWidth": {
+          "first": 0,
+          "notice": 0,
+          "waiting": 0,
+          "route": 0,
+          "done": 0
+        },
+        "language": "zh",
+        "toCounterMs": 480,
+        "toGuestMs": 114,
+        "mirrorPrivate": true,
+        "secondGuest": "CLAIMED",
+        "passSaved": true,
+        "offlinePixels": [
+          1080,
+          1800
+        ],
+        "cachedWhileOpen": true,
+        "localized": true,
+        "departureReply": 200,
+        "active": 0,
+        "ledger": [
+          18000,
+          1080,
+          true
+        ],
+        "staffRevoked": true,
+        "external": [],
+        "errors": [],
+        "passed": true
+      }
+    ]
+  },
+  "source_precision": "표시 기준 시각과 확인 시각이 다릅니다. 인구 범위가 바뀌어도 표시한 기준 시각이 같으면 같은 기준 시각으로 셉니다.",
+  "screen_note": "검증기록/저장한_약도.pdf의 네 장은 Android 14 가상 기기에서 직접 생성한 다운로드입니다. 확인된 번호는 모두 퇴점 처리됐습니다.",
+  "ui_change": "두 기기 리허설 PDF는 초기 안드로이드, 저장한 약도 PDF는 저장 기능 추가 후 안드로이드입니다. 기한 초과 문구와 길 안내 자동 종료를 뒤이어 변경했습니다. 이 변경은 브라우저 시험 window_end에서 확인했습니다. 매장 철회·환불과 방문 뒤의 귀가 출발지 변경은 이후 Windows에서 세 브라우저 엔진으로 점검했습니다. 실기 OS 미디어 저장소와 카메라는 확인하지 않았습니다.",
+  "recovery_with_saved_pass": {
+    "label": "pack14",
+    "method": "Windows x64, offline bundle, isolated localhost server process terminated after durable database changes. Two independent Chrome screens and separate issuer. No wall clock change.",
+    "pass": true,
+    "events": [
+      {
+        "elapsedMs": 3579,
+        "what": "online",
+        "native": true
+      },
+      {
+        "elapsedMs": 6394,
+        "what": "held",
+        "remaining": 900
+      },
+      {
+        "elapsedMs": 6415,
+        "what": "disconnected-held",
+        "afterMs": 20,
+        "shopActionsHidden": true,
+        "guestActionsBlocked": true
+      },
+      {
+        "elapsedMs": 9887,
+        "what": "online",
+        "native": true
+      },
+      {
+        "elapsedMs": 12808,
+        "what": "restored-held",
+        "sameCode": true,
+        "sameDeadline": true,
+        "sameVisit": true,
+        "secondsElapsed": 6,
+        "downloadedWhileOffline": true
+      },
+      {
+        "elapsedMs": 13027,
+        "what": "disconnected-paid",
+        "afterMs": 14,
+        "shopActionsHidden": true,
+        "guestActionsBlocked": true
+      },
+      {
+        "elapsedMs": 16016,
+        "what": "online",
+        "native": true
+      },
+      {
+        "elapsedMs": 16147,
+        "what": "restored-paid",
+        "net": 18000,
+        "fees": 1080,
+        "balanced": true,
+        "settled": 1,
+        "cleared": 1
+      },
+      {
+        "elapsedMs": 17765,
+        "what": "opted-in",
+        "remaining": 30
+      },
+      {
+        "elapsedMs": 17781,
+        "what": "disconnected-unanswered",
+        "afterMs": 15,
+        "shopActionsHidden": true,
+        "guestActionsBlocked": true
+      },
+      {
+        "elapsedMs": 59857,
+        "what": "online",
+        "native": true
+      },
+      {
+        "elapsedMs": 60099,
+        "what": "late-restart",
+        "afterDeadline": 13,
+        "guest": "SKIPPED",
+        "code": false,
+        "active": 0,
+        "events": {
+          "ISSUED": 2,
+          "REQUESTED": 2,
+          "HELD": 1,
+          "SETTLED": 1,
+          "TABLE_CLEARED": 1,
+          "TIMED_OUT": 1,
+          "RELAY_SENT": 0,
+          "RELAY_SKIPPED": 1,
+          "HANDOFF_TOO_LATE": 1
+        }
+      },
+      {
+        "elapsedMs": 60101,
+        "what": "done"
+      }
+    ],
+    "errors": [],
+    "cleanedUp": true
+  },
+  "release_lineage": {
+    "timed_server": {
+      "version": "v14",
+      "reference": "v13",
+      "scope": "Runtime and app including UI, data, tests and Windows launchers. Excludes app/tools and app/README.md, guide and presentation files.",
+      "current": 4747,
+      "reference_count": 4747,
+      "different": 0,
+      "manifest": "24D823AB9988A7CB4FBBEA7842CB534E5B3FF62B0A2233B6A1B058AF043FDC47",
+      "extractionMatches": true
+    },
+    "guest_updates": {
+      "version": "v15",
+      "reference": "v13",
+      "scope": "Runtime and app including UI, data, tests and Windows launchers. Excludes app/tools and app/README.md, guide and presentation files.",
+      "current": 4747,
+      "reference_count": 4747,
+      "different": 2,
+      "changes": [
+        "app/static/slip.js",
+        "app/static/words.js"
+      ],
+      "manifest": "89627AD7649C6BAA3ACB854F73BCFA2ABEF76A4CBAEE772FD4751EFBC4E7CC81",
+      "extractionMatches": true
+    },
+    "note": "위 실행 파일 대조는 이전 손님용 화면 변경 시점의 기록입니다. 추가한 점주 철회·기기 복원·퇴점 후 환불·귀가 안내·영수증별 집계와 재생은 field 및 새 브라우저 계측에서 구분합니다."
+  },
+  "window_end": {
+    "chromium": {
+      "method": "Offline guest with virtual browser time only. Live local clerk and database. No host clock change.",
+      "engine": "chromium",
+      "cases": [
+        {
+          "lang": "ko",
+          "header": true,
+          "status": true,
+          "visible": true,
+          "closed": true,
+          "noMap": true,
+          "canMove": true,
+          "overflow": 0,
+          "layer": "map",
+          "preservedServerVisit": true,
+          "serverOnReturn": "HELD",
+          "activeAfter": 0,
+          "net": 0
+        },
+        {
+          "lang": "en",
+          "header": true,
+          "status": true,
+          "visible": true,
+          "closed": true,
+          "noMap": true,
+          "canMove": true,
+          "overflow": 0,
+          "layer": "cancel",
+          "preservedServerVisit": true,
+          "serverOnReturn": "CHECKED_IN",
+          "activeAfter": 0,
+          "net": 0
+        },
+        {
+          "lang": "ja",
+          "header": true,
+          "status": true,
+          "visible": true,
+          "closed": true,
+          "noMap": true,
+          "canMove": true,
+          "overflow": 0,
+          "layer": "page",
+          "preservedServerVisit": true,
+          "serverOnReturn": "CHECKED_IN",
+          "activeAfter": 0,
+          "net": 0
+        },
+        {
+          "lang": "zh",
+          "header": true,
+          "status": true,
+          "visible": true,
+          "closed": true,
+          "noMap": true,
+          "canMove": true,
+          "overflow": 0,
+          "layer": "map",
+          "preservedServerVisit": true,
+          "serverOnReturn": "HELD",
+          "activeAfter": 0,
+          "net": 0
+        }
+      ],
+      "errors": [],
+      "outbound": [],
+      "passed": true,
+      "version": "158.0.8127.108"
+    },
+    "webkit": {
+      "method": "Offline guest with virtual browser time only. Live local clerk and database. No host clock change.",
+      "engine": "webkit",
+      "cases": [
+        {
+          "lang": "ko",
+          "header": true,
+          "status": true,
+          "visible": true,
+          "closed": true,
+          "noMap": true,
+          "canMove": true,
+          "overflow": 0,
+          "layer": "map",
+          "preservedServerVisit": true,
+          "serverOnReturn": "HELD",
+          "activeAfter": 0,
+          "net": 0
+        },
+        {
+          "lang": "en",
+          "header": true,
+          "status": true,
+          "visible": true,
+          "closed": true,
+          "noMap": true,
+          "canMove": true,
+          "overflow": 0,
+          "layer": "cancel",
+          "preservedServerVisit": true,
+          "serverOnReturn": "CHECKED_IN",
+          "activeAfter": 0,
+          "net": 0
+        },
+        {
+          "lang": "ja",
+          "header": true,
+          "status": true,
+          "visible": true,
+          "closed": true,
+          "noMap": true,
+          "canMove": true,
+          "overflow": 0,
+          "layer": "page",
+          "preservedServerVisit": true,
+          "serverOnReturn": "CHECKED_IN",
+          "activeAfter": 0,
+          "net": 0
+        },
+        {
+          "lang": "zh",
+          "header": true,
+          "status": true,
+          "visible": true,
+          "closed": true,
+          "noMap": true,
+          "canMove": true,
+          "overflow": 0,
+          "layer": "map",
+          "preservedServerVisit": true,
+          "serverOnReturn": "HELD",
+          "activeAfter": 0,
+          "net": 0
+        }
+      ],
+      "errors": [],
+      "outbound": [],
+      "passed": true,
+      "version": "26.5"
+    },
+    "firefox": {
+      "method": "Offline guest with virtual browser time only. Live local clerk and database. No host clock change.",
+      "engine": "firefox",
+      "cases": [
+        {
+          "lang": "ko",
+          "header": true,
+          "status": true,
+          "visible": true,
+          "closed": true,
+          "noMap": true,
+          "canMove": true,
+          "overflow": 0,
+          "layer": "map",
+          "preservedServerVisit": true,
+          "serverOnReturn": "HELD",
+          "activeAfter": 0,
+          "net": 0
+        },
+        {
+          "lang": "en",
+          "header": true,
+          "status": true,
+          "visible": true,
+          "closed": true,
+          "noMap": true,
+          "canMove": true,
+          "overflow": 0,
+          "layer": "cancel",
+          "preservedServerVisit": true,
+          "serverOnReturn": "CHECKED_IN",
+          "activeAfter": 0,
+          "net": 0
+        },
+        {
+          "lang": "ja",
+          "header": true,
+          "status": true,
+          "visible": true,
+          "closed": true,
+          "noMap": true,
+          "canMove": true,
+          "overflow": 0,
+          "layer": "page",
+          "preservedServerVisit": true,
+          "serverOnReturn": "CHECKED_IN",
+          "activeAfter": 0,
+          "net": 0
+        },
+        {
+          "lang": "zh",
+          "header": true,
+          "status": true,
+          "visible": true,
+          "closed": true,
+          "noMap": true,
+          "canMove": true,
+          "overflow": 0,
+          "layer": "map",
+          "preservedServerVisit": true,
+          "serverOnReturn": "HELD",
+          "activeAfter": 0,
+          "net": 0
+        }
+      ],
+      "errors": [],
+      "outbound": [],
+      "passed": true,
+      "version": "151.0"
+    }
+  },
+  "shifts": [
+    {
+      "run": "final-11",
+      "method": "Wall time, local private-address simulation at 4s counter interval, no accelerated clock.",
+      "start": "2026-12-15T10:52:05.547Z",
+      "elapsed": 14417,
+      "http": 11065,
+      "checks": 3593,
+      "health": 3598,
+      "pingCount": 1196,
+      "signals": 22,
+      "sseDisconnects": 0,
+      "events": [
+        {
+          "elapsed": 0,
+          "what": "open",
+          "desk": 8,
+          "unusedGrantSeconds": 180,
+          "receiptSeconds": 900,
+          "holdSeconds": 900,
+          "slotSeconds": 3600
+        },
+        {
+          "elapsed": 180,
+          "what": "unused-grant-expired",
+          "reply": 403
+        },
+        {
+          "elapsed": 901,
+          "what": "unused-receipt-expired",
+          "ttl": 900
+        },
+        {
+          "elapsed": 901,
+          "what": "no-show-released",
+          "status": "EXPIRED",
+          "after": 902
+        },
+        {
+          "elapsed": 3603,
+          "what": "all-counters-expired",
+          "after": 3603
+        },
+        {
+          "elapsed": 3611,
+          "what": "reopen-after-one-hour",
+          "received": true
+        },
+        {
+          "elapsed": 14280,
+          "what": "near-session-expiry",
+          "received": true
+        },
+        {
+          "elapsed": 14304,
+          "what": "desk-still-open",
+          "remaining": 95,
+          "seats": 7,
+          "backup": true
+        },
+        {
+          "elapsed": 14348,
+          "what": "desk-direct-only",
+          "remaining": 51,
+          "seats": 7,
+          "backup": false,
+          "stillActive": 1
+        },
+        {
+          "elapsed": 14380,
+          "what": "last-desk-too-short",
+          "remaining": 19,
+          "seats": 0,
+          "renew": 7,
+          "stillActive": 1
+        },
+        {
+          "elapsed": 14402,
+          "what": "session-expired",
+          "after": 14403,
+          "reply": 403,
+          "paired": 0,
+          "online": 0
+        },
+        {
+          "elapsed": 14417,
+          "what": "new-session-recovered",
+          "reopened": true,
+          "unpaired": true
+        }
+      ],
+      "errors": [],
+      "maxMs": 134,
+      "pass": true,
+      "updated": "2026-12-15T14:52:23.536Z",
+      "maxTickGap": 4158
+    },
+    {
+      "run": "final-13",
+      "method": "Wall time, local private-address simulation at 4s counter interval, no accelerated clock.",
+      "start": "2026-12-15T12:39:25.035Z",
+      "elapsed": 14417,
+      "http": 11064,
+      "checks": 3594,
+      "health": 3597,
+      "pingCount": 1197,
+      "signals": 22,
+      "sseDisconnects": 0,
+      "events": [
+        {
+          "elapsed": 0,
+          "what": "open",
+          "desk": 8,
+          "unusedGrantSeconds": 180,
+          "receiptSeconds": 900,
+          "holdSeconds": 900,
+          "slotSeconds": 3600
+        },
+        {
+          "elapsed": 184,
+          "what": "unused-grant-expired",
+          "reply": 403
+        },
+        {
+          "elapsed": 901,
+          "what": "unused-receipt-expired",
+          "ttl": 900
+        },
+        {
+          "elapsed": 901,
+          "what": "no-show-released",
+          "status": "EXPIRED",
+          "after": 901
+        },
+        {
+          "elapsed": 3602,
+          "what": "all-counters-expired",
+          "after": 3602
+        },
+        {
+          "elapsed": 3610,
+          "what": "reopen-after-one-hour",
+          "received": true
+        },
+        {
+          "elapsed": 14283,
+          "what": "near-session-expiry",
+          "received": true
+        },
+        {
+          "elapsed": 14307,
+          "what": "desk-still-open",
+          "remaining": 93,
+          "seats": 7,
+          "backup": true
+        },
+        {
+          "elapsed": 14351,
+          "what": "desk-direct-only",
+          "remaining": 49,
+          "seats": 7,
+          "backup": false,
+          "stillActive": 1
+        },
+        {
+          "elapsed": 14379,
+          "what": "last-desk-too-short",
+          "remaining": 21,
+          "seats": 0,
+          "renew": 7,
+          "stillActive": 1
+        },
+        {
+          "elapsed": 14402,
+          "what": "session-expired",
+          "after": 14402,
+          "reply": 403,
+          "paired": 0,
+          "online": 0
+        },
+        {
+          "elapsed": 14417,
+          "what": "new-session-recovered",
+          "reopened": true,
+          "unpaired": true
+        }
+      ],
+      "errors": [],
+      "maxMs": 46,
+      "pass": true,
+      "updated": "2026-12-15T16:39:42.716Z",
+      "maxTickGap": 4021
+    }
+  ],
+  "boundary_before": {
+    "mode": "Chrome touchscreen emulation, demo shops, wall clock, gated PNG render, local only",
+    "errors": [],
+    "outbound": [],
+    "phases": [
+      {
+        "what": "double",
+        "time": "2026-12-15T13:00:27.888Z",
+        "renders": 1,
+        "downloads": 1,
+        "final": "CANCELLED",
+        "active": 0,
+        "net": 0
+      },
+      {
+        "what": "cancel",
+        "time": "2026-12-15T13:00:32.467Z",
+        "renders": 1,
+        "downloads": 0,
+        "final": "CANCELLED",
+        "active": 0,
+        "net": 0
+      },
+      {
+        "what": "waiting-actual-deadline",
+        "time": "2026-12-15T13:00:34.677Z",
+        "maxSeconds": 900,
+        "deadline": 1797340534
+      },
+      {
+        "what": "offline-before-expiry",
+        "time": "2026-12-15T13:15:15.627Z",
+        "remaining": 19
+      },
+      {
+        "what": "expired-while-offline",
+        "time": "2026-12-15T13:15:34.699Z",
+        "afterMs": 699
+      },
+      {
+        "what": "end",
+        "time": "2026-12-15T13:15:35.555Z",
+        "renders": 1,
+        "downloads": 0,
+        "final": "EXPIRED",
+        "active": 0,
+        "net": 0
+      }
+    ],
+    "pass": true,
+    "observation": "입장 기한이 지난 직후 숫자는 가려지고 저장은 멈췄으나, 수락 제목과 길 안내가 남았습니다. 원인을 수정한 뒤 같은 경계를 다시 확인했습니다."
+  },
+  "boundary_after": {
+    "mode": "Chrome touchscreen emulation, demo shops, wall clock, gated PNG render, local only",
+    "errors": [],
+    "outbound": [],
+    "phases": [
+      {
+        "what": "double",
+        "time": "2026-12-15T13:18:41.519Z",
+        "renders": 1,
+        "downloads": 1,
+        "final": "CANCELLED",
+        "active": 0,
+        "net": 0
+      },
+      {
+        "what": "cancel",
+        "time": "2026-12-15T13:18:46.119Z",
+        "renders": 1,
+        "downloads": 0,
+        "final": "CANCELLED",
+        "active": 0,
+        "net": 0
+      },
+      {
+        "what": "waiting-actual-deadline",
+        "time": "2026-12-15T13:18:48.313Z",
+        "maxSeconds": 900,
+        "deadline": 1797341628
+      },
+      {
+        "what": "offline-before-expiry",
+        "time": "2026-12-15T13:33:29.611Z",
+        "remaining": 19
+      },
+      {
+        "what": "enlarged-map",
+        "time": "2026-12-15T13:33:29.781Z",
+        "remaining": 19
+      },
+      {
+        "what": "expired-while-offline",
+        "time": "2026-12-15T13:33:48.311Z",
+        "afterMs": 311
+      },
+      {
+        "what": "end",
+        "time": "2026-12-15T13:33:49.154Z",
+        "renders": 1,
+        "downloads": 0,
+        "final": "EXPIRED",
+        "active": 0,
+        "net": 0
+      }
+    ],
+    "pass": true,
+    "guestSafe": {
+      "closedOverlay": true,
+      "entryRemoved": true,
+      "oldDirectionsRemoved": true,
+      "movementAvailable": true,
+      "notice": true
+    },
+    "note": "실제 시계를 쓴 독립 시험입니다. 연결을 끊은 상태에서 손님 화면의 약도 저장 처리를 보류하고 큰 지도를 연 채 기한을 넘겼습니다. 이미 저장한 사진을 기기에서 지우지는 않습니다."
+  },
+  "population_label_check": {
+    "first_lookup": "2026-12-15 23:03:16",
+    "second_lookup": "2026-12-15 23:03:34",
+    "mapTime": "*11:00 기준",
+    "place": "성수카페거리",
+    "population": "14,000~16,000",
+    "included_in_chart": false,
+    "offers": 0,
+    "note": "지도에 표시된 11시를 조회한 23시로 변경하지 않았습니다. 인구 기준 시각을 추가 표본으로도 세지 않았습니다."
+  },
+  "calendar_transition": {
+    "kind": "firefox",
+    "opts": "ja-JP",
+    "flow": "alternate",
+    "mode": "phone sized browser, QR image; separate desktop Chromium cashier; local private IP simulation",
+    "engine": "151.0",
+    "onScreenQr": [
+      176,
+      177
+    ],
+    "counterQr": [
+      244,
+      244
+    ],
+    "audioApi": true,
+    "sound": true,
+    "fallback": false,
+    "reusedPair": 403,
+    "unpairedDenied": true,
+    "extraWidth": {
+      "first": 0,
+      "notice": 0,
+      "waiting": 0,
+      "route": 0,
+      "done": 0
+    },
+    "language": "ja",
+    "toCounterMs": 469,
+    "alternateMs": 31370,
+    "answerTime": "2026-12-15T14:59:20.783Z",
+    "toGuestMs": 133,
+    "mirrorPrivate": true,
+    "secondGuest": "CLAIMED",
+    "sid": "DEST_07",
+    "party": 2,
+    "serverNow": 1797346762,
+    "expires": 1797347660,
+    "leg": 2,
+    "metres": "徒歩 · 346 m",
+    "walk": 6,
+    "offlineReadFailed": true,
+    "passSaved": true,
+    "offlinePixels": [
+      1080,
+      1800
+    ],
+    "offlineSaved": true,
+    "savedAt": "2026-12-15T14:59:22.591Z",
+    "entryDay": "2026-12-15",
+    "nextDay": "2026-12-16",
+    "afterDay": "2026-12-15T15:00:02.212Z",
+    "cachedWhileOpen": true,
+    "confirmedAfterReload": true,
+    "backAt": 1797346802,
+    "localized": true,
+    "departureReply": 200,
+    "active": 0,
+    "ledger": [
+      18000,
+      1080,
+      true
+    ],
+    "staffRevoked": true,
+    "external": [],
+    "errors": [],
+    "passed": true,
+    "note": "브라우저와 노트북은 실제 서울 시각을 사용했습니다. answerTime, savedAt, afterDay는 UTC ISO 8601이고 serverNow, expires, backAt은 유닉스 초입니다. 가게 영업시간은 부스의 고정된 시연 조건입니다. 금액은 가상 원장에만 기록됩니다."
+  },
+  "through": "2026-12-16",
+  "midnight_observation": {
+    "firstAttempt": "PUBLIC_MAP_UNAVAILABLE",
+    "firstGate": {
+      "source": "OBSERVED",
+      "at": "2026-12-16 00:03:20+09:00",
+      "observation": "2026-12-15 11:00",
+      "fresh": false,
+      "kind": "SNAPSHOT",
+      "ageMin": 783.33,
+      "level": "여유",
+      "status": "HELD_BY_STALENESS",
+      "offers": 0,
+      "clock": "00:04"
+    },
+    "displayed": "*0:00 기준",
+    "firstSeen": "2026-12-16 00:03:35 기준",
+    "acceptedFormatsTestCount": 5,
+    "after": {
+      "local": true,
+      "roleCount": 2,
+      "officialTime": "2026-12-16 00:00",
+      "retrieved": "2026-12-16 00:05:27",
+      "place": "POI068",
+      "pass": true,
+      "errors": [],
+      "external": [],
+      "restored": true,
+      "now": 1797347144,
+      "source": "LIVE_WEB",
+      "gateAge": 5.72,
+      "fresh": true,
+      "simClock": "00:06",
+      "stores": 0,
+      "reason": "OUTSIDE_HOURS",
+      "availableButtons": 0,
+      "caption": "관측 사용",
+      "end": "지금은 접수 시간이 아니에요.",
+      "emptyDesk": 0,
+      "active": 0,
+      "paymentChange": 0
+    },
+    "description": "시가 한 자리인 표기를 처리하기 전에는 과거 표본으로 중지했습니다. 변경 뒤 공개 지도의 자정 표기를 읽었으나 신규 접수 조건에서 벗어나 후보가 0개였습니다. 날짜 변경 후 입장·결제는 별도의 고정 영업 시연입니다."
+  },
+  "early_morning": {
+    "previousObservation": {
+      "source": "OBSERVED",
+      "at": "2026-12-16 01:03:24+09:00",
+      "observation": "2026-12-16 00:00",
+      "fresh": false,
+      "kind": "SNAPSHOT",
+      "ageMin": 63.4,
+      "level": "여유",
+      "status": "HELD_BY_STALENESS",
+      "offers": 0,
+      "clock": "01:04"
+    },
+    "mapRead": "2026-12-16 01:04:09 기준",
+    "mapTime": "*1:00 기준",
+    "population": "8,000~8,500",
+    "secondRead": "2026-12-16 01:04:24",
+    "current": {
+      "source": "OBSERVED",
+      "at": "2026-12-16 01:04:37+09:00",
+      "observation": "2026-12-16 01:00",
+      "fresh": true,
+      "kind": "LIVE_WEB",
+      "ageMin": 4.62,
+      "level": "여유",
+      "status": "OUTSIDE_HOURS",
+      "offers": 0,
+      "clock": "01:05"
+    },
+    "note": "01시 03분에는 수집한 새 표본이 없어 이전 값으로 문의를 멈췄습니다. 01시 04분 재조회 뒤에는 자료가 유효해도 영업시간 밖이었습니다."
+  },
+  "shift_last_health": {
+    "active": 0,
+    "paired": 0,
+    "online": 0,
+    "when": "2026-12-16 01:40:09 +09:00"
+  },
+  "shift_scope": "실제 경과 시간, 같은 노트북의 독립 DB·가상 주소 두 시험입니다. 각 시험에서 손님 요청과 점주 연결을 모의했습니다. 실제 무선망이나 휴대폰의 4시간 연속 동작을 확인한 결과로 해석할 수 없습니다.",
+  "dates": "시간대가 표시된 기록은 그 시간대를 따릅니다. 본선용 기능 확장과 최신 브라우저 계측은 한국 시각 12월 16일입니다. 안드로이드 가상 기기·현장 영상·공개자료 관측·기존 장시간 기록은 각 시점의 결과입니다.",
+  "field": {
+    "scope": "Windows x64, 임시 DB, 가상 매장, 독립된 브라우저 환경, 결제는 모의입니다. 두 번 새로고침하고 동의한 다음 가게까지 기다린 전후 비교와 브라우저별 시나리오는 별도 실행입니다.",
+    "before": {
+      "reloadKeepsQr": false,
+      "issues": 2,
+      "switchMs": 30628,
+      "taxiOrigin": "first-shop",
+      "sent": 2,
+      "teams": null,
+      "visits": 1,
+      "evidence": 404,
+      "afterPurchaseQrSame": false,
+      "deprecatedQR": true,
+      "receiptCount": 3
+    },
+    "after": {
+      "reloadKeepsQr": true,
+      "issues": 1,
+      "switchMs": 31659,
+      "taxiOrigin": "second-shop",
+      "sent": 2,
+      "teams": 1,
+      "visits": 1,
+      "evidence": 200,
+      "afterPurchaseQrSame": true,
+      "deprecatedQR": false,
+      "receiptCount": 1
+    },
+    "per_engine": {
+      "chromium": {
+        "engine": "chromium",
+        "pass": true,
+        "offsite": [],
+        "errors": [],
+        "cases": [
+          {
+            "key": "city",
+            "age": 276,
+            "count": 2
+          },
+          {
+            "key": "past",
+            "age": 1208,
+            "count": 0
+          }
+        ],
+        "proofs": [
+          "paper-card",
+          "withdrawn",
+          "city",
+          "past",
+          "walk-back",
+          "walk-dialog"
+        ],
+        "version": "158.0.8127.108",
+        "reload": true,
+        "a4Same": true,
+        "a4Invalidated": true,
+        "withdrawn": true,
+        "journey": {
+          "departure": "second venue",
+          "stationWalk": 228,
+          "train": "23:42",
+          "custom": true,
+          "taxi": true
+        },
+        "refund": {
+          "first": 2000,
+          "afterExit": 16000,
+          "net": 0,
+          "fees": 0
+        },
+        "recoveredClaim": true,
+        "final": {
+          "teams": 4,
+          "attempts": 4,
+          "first_accepted": 4,
+          "relayed": 0,
+          "accepted": 4,
+          "declined": 0,
+          "timeouts": 0,
+          "arrivals": 1,
+          "paid": 0,
+          "withdrawn": 1,
+          "no_shows": 0,
+          "gross_krw": 18000,
+          "refund_krw": 18000,
+          "net_krw": 0,
+          "cancelled": 2,
+          "relayed_accepted": 0,
+          "waiting": 0,
+          "departed": 1
+        }
+      },
+      "webkit": {
+        "engine": "webkit",
+        "pass": true,
+        "offsite": [],
+        "errors": [],
+        "cases": [
+          {
+            "key": "city",
+            "age": 276,
+            "count": 2
+          },
+          {
+            "key": "past",
+            "age": 1208,
+            "count": 0
+          }
+        ],
+        "proofs": [
+          "paper-card",
+          "withdrawn",
+          "city",
+          "past",
+          "walk-back",
+          "walk-dialog"
+        ],
+        "version": "26.5",
+        "reload": true,
+        "a4Same": true,
+        "a4Invalidated": true,
+        "withdrawn": true,
+        "journey": {
+          "departure": "second venue",
+          "stationWalk": 228,
+          "train": "23:42",
+          "custom": true,
+          "taxi": true
+        },
+        "refund": {
+          "first": 2000,
+          "afterExit": 16000,
+          "net": 0,
+          "fees": 0
+        },
+        "recoveredClaim": true,
+        "final": {
+          "teams": 4,
+          "attempts": 4,
+          "first_accepted": 4,
+          "relayed": 0,
+          "accepted": 4,
+          "declined": 0,
+          "timeouts": 0,
+          "arrivals": 1,
+          "paid": 0,
+          "withdrawn": 1,
+          "no_shows": 0,
+          "gross_krw": 18000,
+          "refund_krw": 18000,
+          "net_krw": 0,
+          "cancelled": 2,
+          "relayed_accepted": 0,
+          "waiting": 0,
+          "departed": 1
+        }
+      },
+      "firefox": {
+        "engine": "firefox",
+        "pass": true,
+        "offsite": [],
+        "errors": [],
+        "cases": [
+          {
+            "key": "city",
+            "age": 276,
+            "count": 2
+          },
+          {
+            "key": "past",
+            "age": 1208,
+            "count": 0
+          }
+        ],
+        "proofs": [
+          "paper-card",
+          "withdrawn",
+          "city",
+          "past",
+          "walk-back",
+          "walk-dialog"
+        ],
+        "version": "151.0",
+        "reload": true,
+        "a4Same": true,
+        "a4Invalidated": true,
+        "withdrawn": true,
+        "journey": {
+          "departure": "second venue",
+          "stationWalk": 228,
+          "train": "23:42",
+          "custom": true,
+          "taxi": true
+        },
+        "refund": {
+          "first": 2000,
+          "afterExit": 16000,
+          "net": 0,
+          "fees": 0
+        },
+        "recoveredClaim": true,
+        "final": {
+          "teams": 4,
+          "attempts": 4,
+          "first_accepted": 4,
+          "relayed": 0,
+          "accepted": 4,
+          "declined": 0,
+          "timeouts": 0,
+          "arrivals": 1,
+          "paid": 0,
+          "withdrawn": 1,
+          "no_shows": 0,
+          "gross_krw": 18000,
+          "refund_krw": 18000,
+          "net_krw": 0,
+          "cancelled": 2,
+          "relayed_accepted": 0,
+          "waiting": 0,
+          "departed": 1
+        }
+      }
+    },
+    "tabs": {
+      "chromium": {
+        "engine": "chromium",
+        "pass": true,
+        "streams": 2,
+        "errors": [],
+        "pages": [
+          {
+            "screen": "/show",
+            "ms": 92
+          },
+          {
+            "screen": "/ops",
+            "ms": 320
+          },
+          {
+            "screen": "/ops/ledger",
+            "ms": 136
+          },
+          {
+            "screen": "/merchant/DEST_10",
+            "ms": 108
+          },
+          {
+            "screen": "/ops/cards",
+            "ms": 62
+          },
+          {
+            "screen": "/ops/pilot",
+            "ms": 111
+          },
+          {
+            "screen": "/merchant/DEST_03",
+            "ms": 96
+          },
+          {
+            "screen": "/merchant/DEST_14",
+            "ms": 109
+          },
+          {
+            "screen": "/ops/ledger",
+            "ms": 64
+          },
+          {
+            "screen": "/counter",
+            "ms": 38
+          }
+        ],
+        "offsite": [],
+        "status": [
+          200,
+          200,
+          200
+        ],
+        "version": "158.0.8127.108",
+        "locks": true,
+        "takeovers": 1,
+        "step": "answer and cancel after handoff"
+      },
+      "webkit": {
+        "engine": "webkit",
+        "pass": true,
+        "streams": 2,
+        "errors": [],
+        "pages": [
+          {
+            "screen": "/show",
+            "ms": 132
+          },
+          {
+            "screen": "/ops",
+            "ms": 283
+          },
+          {
+            "screen": "/ops/ledger",
+            "ms": 214
+          },
+          {
+            "screen": "/merchant/DEST_10",
+            "ms": 461
+          },
+          {
+            "screen": "/ops/cards",
+            "ms": 148
+          },
+          {
+            "screen": "/ops/pilot",
+            "ms": 164
+          },
+          {
+            "screen": "/merchant/DEST_03",
+            "ms": 148
+          },
+          {
+            "screen": "/merchant/DEST_14",
+            "ms": 129
+          },
+          {
+            "screen": "/ops/ledger",
+            "ms": 134
+          },
+          {
+            "screen": "/counter",
+            "ms": 39
+          }
+        ],
+        "offsite": [],
+        "status": [
+          200,
+          200,
+          200
+        ],
+        "version": "26.5",
+        "locks": true,
+        "takeovers": 1,
+        "step": "answer and cancel after handoff"
+      },
+      "firefox": {
+        "engine": "firefox",
+        "pass": true,
+        "streams": 2,
+        "errors": [],
+        "pages": [
+          {
+            "screen": "/show",
+            "ms": 302
+          },
+          {
+            "screen": "/ops",
+            "ms": 397
+          },
+          {
+            "screen": "/ops/ledger",
+            "ms": 303
+          },
+          {
+            "screen": "/merchant/DEST_10",
+            "ms": 435
+          },
+          {
+            "screen": "/ops/cards",
+            "ms": 289
+          },
+          {
+            "screen": "/ops/pilot",
+            "ms": 347
+          },
+          {
+            "screen": "/merchant/DEST_03",
+            "ms": 128
+          },
+          {
+            "screen": "/merchant/DEST_14",
+            "ms": 158
+          },
+          {
+            "screen": "/ops/ledger",
+            "ms": 202
+          },
+          {
+            "screen": "/counter",
+            "ms": 79
+          }
+        ],
+        "offsite": [],
+        "status": [
+          200,
+          200,
+          200
+        ],
+        "version": "151.0",
+        "locks": true,
+        "takeovers": 1,
+        "step": "answer and cancel after handoff"
+      }
+    },
+    "before_tabs": {
+      "opening": "대시보드의 네 번째 탭 로드 시간 초과",
+      "extra_shop_link": false,
+      "timeout": "TimeoutError"
+    },
+    "relative_install": {
+      "before_port": 18745,
+      "after_port": 18746,
+      "expected_port": 18746,
+      "note": "서로 다른 복제본을 동시에 켜고 요청한 폴더의 서버로 연결되는지 비교함."
+    },
+    "css_refresh": {
+      "before": {
+        "before": true,
+        "newer": false,
+        "oldRemains": true,
+        "sameToken": true,
+        "equalSize": true
+      },
+      "after": {
+        "before": true,
+        "newer": true,
+        "oldRemains": false,
+        "sameToken": true,
+        "equalSize": true
+      }
+    },
+    "closed_loop_export": {
+      "negative": {
+        "case": "hidden action",
+        "expectedFailure": true,
+        "failStep": "inquiry button",
+        "previousHashMatched": true,
+        "previousFolders": 1,
+        "newFolders": 0,
+        "restored": true
+      },
+      "repaired": {
+        "browser": "Chrome",
+        "pytest": 111,
+        "extra_art": 1,
+        "input_files": 153,
+        "outputs": 5,
+        "hash_checks": 6
+      },
+      "bundled": {
+        "CODE": 152,
+        "combined": 5,
+        "checked": 6,
+        "extra": 0,
+        "privatePaths": 0,
+        "ok": true
+      }
+    },
+    "replay": {
+      "schema": 1,
+      "observation": {
+        "source": "PUBLIC_WEB",
+        "url": "https://data.seoul.go.kr/SeoulRtd/map?hotspotNm=%EC%84%B1%EC%88%98%EC%B9%B4%ED%8E%98%EA%B1%B0%EB%A6%AC",
+        "area_nm": "성수카페거리",
+        "area_cd": "POI068",
+        "code_basis": "OA-21778 장소 목록의 정확한 명칭과 대조",
+        "ppltn_time": "2026-12-15 21:00",
+        "retrieved_at": "2026-12-15 21:03:21",
+        "congest_lvl": "여유",
+        "pop_min": 22000,
+        "pop_max": 24000,
+        "commercial": "바쁜",
+        "commercial_time": null
+      },
+      "checks": {
+        "city": {
+          "timestamp": 1797336276,
+          "display": "2026-12-15 21:04:36",
+          "preceding_gate_minutes": 4.58,
+          "booking_clock": "21:05"
+        },
+        "past": {
+          "timestamp": 1797337208,
+          "display": "2026-12-15 21:20:08",
+          "preceding_gate_minutes": 20.12,
+          "booking_clock": "21:21"
+        }
+      }
+    },
+    "return_metres": {
+      "DEST_03": 357,
+      "DEST_07": 228,
+      "DEST_10": 351,
+      "DEST_11": 298,
+      "DEST_12": 296,
+      "DEST_13": 290,
+      "DEST_14": 326,
+      "DEST_15": 270
+    }
+  }
+}

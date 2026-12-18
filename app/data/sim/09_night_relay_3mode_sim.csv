@@ -1,0 +1,5 @@
+﻿mode,nights,total_requests,held_by_staleness,total_assigned,total_fulfilled,overbooking_crashes,transit_violations,congestion_violations,stale_dispatched,cannibal_loss_txns,avg_nightly_gmv_krw,avg_nightly_net_new_krw,avg_nightly_merchant_profit_krw,total_30n_net_new_krw,total_30n_merchant_profit_krw
+Mode1_Naive_Rating_QR_6pct,30,3000,0,3000,322,519,763,851,179,127,574766.6666666666,146266.66666666666,31198.920000000006,4388000.0,935967.6000000002
+Mode2A_MILP_NoGate_NoKill,30,3000,0,2229,861,0,551,113,142,155,1590633.3333333333,749459.3333333334,266233.43333333335,22483780.0,7987003.0
+Mode2B_MILP_PublicDataGate_Only,30,3000,179,2031,967,0,0,0,0,180,1836100.0,873874.6666666666,312957.8,26216240.0,9388734.0
+Mode3_NIGHT_RELAY_v2_Full,30,3000,179,1718,848,0,0,0,0,0,1615900.0,903228.0,341641.16000000003,27096840.0,10249234.8

@@ -1,0 +1,203 @@
+{
+  "datasets_verified": {
+    "OA-22175_2025_rows": 67113,
+    "OA-22175_2025_dongs": 425,
+    "OA-22175_2025_gus": 25,
+    "OA-22175_2025_industries": 63,
+    "OA-15572_2025_rows": 85732,
+    "OA-15572_2025_districts": 1577,
+    "OA-22172_2025Q4_stores_similr": 632830,
+    "OA-23016_202611_rows": 307440,
+    "OA-23018_202611_rows": 307440,
+    "midnight_xml_files": 15,
+    "midnight_xml_unique_pois": [
+      "POI009"
+    ]
+  },
+  "macro_sales_2025_oa22175": {
+    "total_sales_tril": 103.792,
+    "night_17_06_tril": 38.19,
+    "night_share_of_24h_pct": 36.8,
+    "late_21_06_tril": 11.095,
+    "late_share_of_24h_pct": 10.69,
+    "late_share_of_night_pct": 29.05,
+    "s_17_21_tril": 27.0949,
+    "s_21_24_tril": 7.6987,
+    "s_00_06_tril": 3.3968,
+    "hourly_density_17_21_eok_hr": 185.58,
+    "hourly_density_21_24_eok_hr": 70.31,
+    "hourly_density_00_06_eok_hr": 15.51,
+    "cliff_21_24_vs_17_21_pct": 62.12,
+    "cliff_00_06_vs_17_21_pct": 91.64,
+    "yoy_17_21_pct": -1.75,
+    "yoy_21_24_pct": -3.8,
+    "yoy_00_06_pct": -2.46,
+    "daily_txns_17_21": 2505905.0,
+    "avg_ticket_17_21_krw": 29623.0,
+    "avg_ticket_21_24_krw": 27758.0
+  },
+  "nonalcohol_vs_alcohol_2025": {
+    "pub_late_eok": 19749.5,
+    "pub_late_yoy_pct": -9.41,
+    "karaoke_pc_late_eok": 4425.1,
+    "karaoke_pc_late_yoy_pct": -8.24,
+    "cafe_bakery_late_eok": 1991.8,
+    "cafe_bakery_share_of_late_pct": 1.8,
+    "culture_sport_late_eok": 2757.3,
+    "culture_sport_share_of_late_pct": 2.49,
+    "nonalc_3stay_17_21_eok": 27580.7,
+    "nonalc_3stay_21_24_eok": 4705.2,
+    "nonalc_3stay_21_24_parity_gap_eok": 15980.3,
+    "nonalc_3stay_cliff_pct": 77.25
+  },
+  "spatial_3gu_vs_22gu": {
+    "core3_local_night_pop_pct": 12.29,
+    "o22_local_night_pop_pct": 87.71,
+    "core3_forn_22h_pct": 33.58,
+    "o22_forn_22h_pct": 66.42,
+    "forn_22h_total": 162191.3,
+    "forn_22h_outside3": 107725.4,
+    "core3_consumer_late_sales_pct": 25.94,
+    "o22_consumer_late_sales_pct": 74.06,
+    "core3_cafe_cult_late_sales_pct": 26.84,
+    "o22_cafe_cult_late_sales_pct": 73.16,
+    "per_capita_cons_c3_krw": 5244.0,
+    "per_capita_cons_o22_krw": 2161.0,
+    "per_capita_cons_ratio": 2.43,
+    "per_capita_cc_c3_krw": 265.0,
+    "per_capita_cc_o22_krw": 104.0,
+    "per_capita_cc_ratio": 2.54,
+    "o22_cons_gap_annual_eok": 102720.8,
+    "o22_cc_gap_annual_eok": 5355.8
+  },
+  "net_new_scenarios": {
+    "model_a": [
+      {
+        "model": "Model_A_BottomUp",
+        "scenario": "스트레스_잠식초과(반례)",
+        "daily_reach_parties": 30000,
+        "reach_pct_of_17_21_txns": 1.2,
+        "conversion_hops_h": 0.15,
+        "avg_ticket_krw_v": 25000,
+        "net_new_rate_q": -0.1,
+        "req_active_stores_est": 500,
+        "assumption_note": "설계가정: 19시 잠식+다음주 대체가 유발매출 초과 시 음수(확대 중단 구간)",
+        "daily_activated_txns": 4500.0,
+        "annual_activated_gmv_eok": 410.6,
+        "annual_net_new_eok": -41.1,
+        "pct_of_official_113_8tril": -0.0036,
+        "pct_of_5tril_target": -0.08
+      },
+      {
+        "model": "Model_A_BottomUp",
+        "scenario": "보수(Conservative)",
+        "daily_reach_parties": 30000,
+        "reach_pct_of_17_21_txns": 1.2,
+        "conversion_hops_h": 0.2,
+        "avg_ticket_krw_v": 25000,
+        "net_new_rate_q": 0.3,
+        "req_active_stores_est": 1000,
+        "assumption_note": "설계가정: 5개 권역·1,000점포(서울 점포의 0.16%), 일 6,000건 활성화, 순증률 30%",
+        "daily_activated_txns": 6000.0,
+        "annual_activated_gmv_eok": 547.5,
+        "annual_net_new_eok": 164.2,
+        "pct_of_official_113_8tril": 0.0144,
+        "pct_of_5tril_target": 0.33
+      },
+      {
+        "model": "Model_A_BottomUp",
+        "scenario": "기준(Base)",
+        "daily_reach_parties": 120000,
+        "reach_pct_of_17_21_txns": 4.79,
+        "conversion_hops_h": 0.28,
+        "avg_ticket_krw_v": 28000,
+        "net_new_rate_q": 0.45,
+        "req_active_stores_est": 4000,
+        "assumption_note": "설계가정: POS·티켓·OTA 제휴 4,000점포(0.63%), 일 33,600건 활성화, 순증률 45%",
+        "daily_activated_txns": 33600.0,
+        "annual_activated_gmv_eok": 3433.9,
+        "annual_net_new_eok": 1545.3,
+        "pct_of_official_113_8tril": 0.1358,
+        "pct_of_5tril_target": 3.09
+      },
+      {
+        "model": "Model_A_BottomUp",
+        "scenario": "적극(Upside)",
+        "daily_reach_parties": 300000,
+        "reach_pct_of_17_21_txns": 11.97,
+        "conversion_hops_h": 0.35,
+        "avg_ticket_krw_v": 32000,
+        "net_new_rate_q": 0.55,
+        "req_active_stores_est": 10000,
+        "assumption_note": "설계가정: 25개구 전역+인바운드 통합 10,000점포(1.58%), 일 105,000건 활성화, 순증률 55%",
+        "daily_activated_txns": 105000.0,
+        "annual_activated_gmv_eok": 12264.0,
+        "annual_net_new_eok": 6745.2,
+        "pct_of_official_113_8tril": 0.5927,
+        "pct_of_5tril_target": 13.49
+      }
+    ],
+    "model_b": [
+      {
+        "model": "Model_B1_22Gu_ConsumerGap",
+        "scenario": "보수(22구 소비격차 1% 순증회복)",
+        "base_gap_eok": 102720.8,
+        "recovery_rate": 0.02,
+        "net_new_rate_q": 0.5,
+        "annual_net_new_eok": 1027.2,
+        "pct_of_official_113_8tril": 0.0903,
+        "pct_of_5tril_target": 2.05
+      },
+      {
+        "model": "Model_B1_22Gu_ConsumerGap",
+        "scenario": "기준(22구 소비격차 3% 순증회복)",
+        "base_gap_eok": 102720.8,
+        "recovery_rate": 0.06,
+        "net_new_rate_q": 0.5,
+        "annual_net_new_eok": 3081.6,
+        "pct_of_official_113_8tril": 0.2708,
+        "pct_of_5tril_target": 6.16
+      },
+      {
+        "model": "Model_B1_22Gu_ConsumerGap",
+        "scenario": "적극(22구 소비격차 5% 순증회복)",
+        "base_gap_eok": 102720.8,
+        "recovery_rate": 0.1,
+        "net_new_rate_q": 0.5,
+        "annual_net_new_eok": 5136.0,
+        "pct_of_official_113_8tril": 0.4513,
+        "pct_of_5tril_target": 10.27
+      },
+      {
+        "model": "Model_B2_NonAlc_21_24_Cliff",
+        "scenario": "보수(비음주3군 21~24공백 3% × 순증40%)",
+        "base_gap_eok": 15980.3,
+        "recovery_rate": 0.03,
+        "net_new_rate_q": 0.4,
+        "annual_net_new_eok": 191.8,
+        "pct_of_official_113_8tril": 0.0169,
+        "pct_of_5tril_target": 0.38
+      },
+      {
+        "model": "Model_B2_NonAlc_21_24_Cliff",
+        "scenario": "기준(비음주3군 21~24공백 8% × 순증45%)",
+        "base_gap_eok": 15980.3,
+        "recovery_rate": 0.08,
+        "net_new_rate_q": 0.45,
+        "annual_net_new_eok": 575.3,
+        "pct_of_official_113_8tril": 0.0506,
+        "pct_of_5tril_target": 1.15
+      },
+      {
+        "model": "Model_B2_NonAlc_21_24_Cliff",
+        "scenario": "적극(비음주3군 21~24공백 15% × 순증55%)",
+        "base_gap_eok": 15980.3,
+        "recovery_rate": 0.15,
+        "net_new_rate_q": 0.55,
+        "annual_net_new_eok": 1318.4,
+        "pct_of_official_113_8tril": 0.1158,
+        "pct_of_5tril_target": 2.64
+      }
+    ]
+  }
+}

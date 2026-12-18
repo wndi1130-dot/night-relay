@@ -1,0 +1,14 @@
+{
+  "source": "PUBLIC_WEB",
+  "url": "https://data.seoul.go.kr/SeoulRtd/map?hotspotNm=%EC%84%B1%EC%88%98%EC%B9%B4%ED%8E%98%EA%B1%B0%EB%A6%AC",
+  "area_nm": "성수카페거리",
+  "area_cd": "POI068",
+  "code_basis": "OA-21778 장소 목록의 정확한 명칭과 대조",
+  "ppltn_time": "2026-12-15 13:00",
+  "retrieved_at": "2026-12-15 13:03:06",
+  "congest_lvl": "보통",
+  "pop_min": 36000,
+  "pop_max": 38000,
+  "commercial": "바쁜",
+  "commercial_time": null
+}

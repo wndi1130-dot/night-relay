@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}성수 시연대{% endblock %}
+{% block body %}
+<main class="shell">
+ <section class="headline">
+  <div><div class="kicker"><span class="dot"></span>성수역에서 성수동카페거리로</div>
+   <h1>두 명, 지금 주문돼요?</h1>
+   <p class="description">손님이 계산대에서 물으면 골목 가게가 마지막 주문을 확인해요.</p>
+  </div>
+  <div class="head-tools"><button class="soft" data-action="idle">처음 상태로</button>
+   <button class="primary" data-action="late">토요일 22:25 보기 ↗</button></div>
+ </section>
+ <div class="alert-line"><span><b>가상 매장 체험</b> · 점주 참여 미검증 · 실제 결제 없음</span><span id="source-state">서울시 데이터 확인 중</span></div>
+ <div class="stage-layout">
+  <section class="guest-window" aria-label="손님용 화면">
+   <div class="stage-tabs"><button id="try" role="tab" aria-selected="true" data-action="try">손님 체험</button><button id="scan" role="tab" aria-selected="false" data-action="scan">휴대폰 QR</button><a id="separate" href="/r/ORIG_01" target="_blank" rel="noopener" aria-label="큰 화면으로 열기">↗</a></div>
+   <iframe src="/r/ORIG_01" id="guest-preview" title="가상 매장 손님 화면"></iframe>
+   <div class="qr-face" hidden id="qr-view">
+    <div class="eyebrow">01 &nbsp; / &nbsp; SEONGSU</div><h2>식사 다음, 한 곳 더</h2>
+    <p>휴대폰은 연무장 식당에서 마지막으로 발급한 영수증을 사용해요.</p>
+    <img id="qr-code" alt="일회용 영수증 QR" width="240" height="240" hidden>
+    <div id="qr-note" role="status"></div>
+    <a href="/show" class="small-link" target="_blank" rel="noopener">발급 화면 ↗</a> · <a href="/ops/cards" class="small-link" target="_blank" rel="noopener">A4 영수증과 표지 ↗</a>
+    <label>노트북 실험 출발지<select id="origin">{% for k,v in origins.items() %}<option value="{{k}}">{{v}} · {{k[-2:]}}</option>{% endfor %}</select></label>
+   </div>
+  </section>
+  <div class="action-column">
+   <section class="panel shop-panel">
+    <div class="row"><span class="kicker">점주가 할 일</span><a href="/merchant/DEST_03" id="merchant-link" class="sub-link">점주 화면 ↗</a></div>
+    <div id="desk-queue" aria-live="polite"><p>문의 내역을 불러옵니다.</p></div>
+   </section>
+   <section class="panel funnel">
+    <div class="row"><h2>손님은 어디서 멈췄을까?</h2><span class="mini">이번 체험</span></div>
+    <div id="metrics"></div>
+    <div id="losses"></div>
+    <div class="inline-foot"><span>점주 입력 순액 <b id="net">0원</b></span><span>순증은 <b>미검증</b></span></div>
+    <a class="sub-link" href="/api/pos/teams.csv" download>영수증 팀별 기록 ↓</a> · <a class="sub-link" href="/api/ops/events.csv" download>전체 사건 기록 ↓</a>
+   </section>
+  </div>
+  <section class="panel route-panel">
+   <div class="row"><span class="kicker">상인회에 돌려줄 기록</span><span class="mini mint">공식 시간표</span></div>
+   <h2>같은 가게, 다른 귀갓길</h2>
+   <div class="route-panel-sub" id="comparison-time"></div>
+   <div id="route-insight"></div>
+   <div class="rail-list" id="rail-list"></div>
+   <div class="small muted">성수역 출발 · 서울교통공사 2026.09.01<br>점포·도보는 가정이며 운행 보증은 없어요.</div>
+   <details><summary>9개 경로와 심야버스</summary><div id="all-routes"></div></details>
+  </section>
+ </div>
+ <section class="band">
+  <header class="band-title"><div><div class="kicker">서울의 밤을 읽는 법</div><h2>이 골목과 이 시간을 고른 이유</h2></div><span class="mini">공공자료와 가정을 분리했어요</span></header>
+  <div class="wide-grid">
+   <article class="panel"><h3>밤 9시를 넘긴 뒤</h3><div id="bars"></div><p class="small muted">성수동카페거리 · 2025 추정매출<br>17~21시 시간당 100 대비 21~24시 지수예요. 빈자리와 수요를 직접 세지는 않아요.</p>
+   <a class="sub-link" href="https://data.seoul.go.kr/dataList/OA-15572/F/1/datasetView.do" target="_blank" rel="noopener">서울시 상권분석 원문 ↗</a></article>
+   <article class="panel"><div class="row"><h3>성수카페거리 관측</h3><span class="mini">POI068</span></div><div id="sample"></div>
+   <div class="rail-actions"><button class="soft" data-action="capture" data-value="web">공개 화면 갱신</button><button class="text-button" data-action="capture" data-value="api">인증키 API</button></div>
+   <p id="capture-state" class="small muted" aria-live="polite">새 관측을 가져와도 아래에서 직접 바꾸기 전에는 시연 조건을 유지해요.</p></article>
+   <article class="panel"><h3>토요일엔 몇 번이나 걸릴까?</h3><div id="window-test"></div><p class="small muted">저녁정원 한 곳의 모의 체류 조건에 매일 20:30~22:30, 5분 간격으로 9개 경로를 대입했어요. 실제 이탈 건수는 알 수 없어요.</p><a class="sub-link" href="/ops/pilot">4주 실험 설계 보기 ↗</a></article>
+  </div>
+ </section>
+ <section class="band" id="testing">
+  <header class="band-title"><div><div class="kicker">시연자가 바꿀 조건</div><h2>약속할 수 없을 땐 멈춰요</h2></div><span class="mini" id="mode-label"></span></header>
+  <div class="wide-grid">
+   <section class="panel"><h3>새 문의를 받는 조건</h3><div class="switches" id="switches"></div>
+   <div class="form-horiz"><label>운행일<select id="ops-day"><option value="DAY">평일</option><option value="SAT">토요일</option><option value="END">일·공휴일</option></select></label><label>현재 시각<input id="clock-input" type="time" min="18:00" max="23:59" value="21:20"></label></div>
+   <label>상생 약정 종료 <span class="muted">· 가정</span><input id="quiet-end" type="text" inputmode="numeric" value="23:30" maxlength="5"></label>
+   <button class="soft wide" data-action="clock">시각 바꾸기</button></section>
+   <section class="panel"><h3>관측 자료를 적용할 때</h3>
+    <p class="small">실제 관측 시험에서는 현재 한국 시각을 써요. 15분 넘게 지난 자료, 미확인 자료, 혼잡 경보에는 새 약속을 막아요. 상권 활성도는 자리를 뜻하지 않아요.</p>
+    <div class="v-actions"><button class="soft" data-action="source" data-value="DEMO">모의 상황</button><button class="soft" data-action="source" data-value="OBSERVED">최신 관측으로 검사</button><button class="soft" data-action="source" data-value="ARCHIVE">저장 관측으로 보류 확인</button></div>
+    <p class="small muted">실제 관측을 대입해도 점포와 결제는 가상이에요. 이미 확정된 입장 약속은 상생 중단을 누를 때만 일괄 중단해요.</p>
+   </section>
+   <section class="panel"><h3>같은 테이블을 동시에 잡으면?</h3><p class="small">경합 시험에만 먼저 연 예시 자리 두 곳을 써요. 손님 두 팀이 동시에 누르면 하나는 원래 매장, 다른 하나는 차선으로 갑니다.</p>
+    <div class="rail-actions"><button data-action="prepare" class="soft">1. 시험 준비</button><button class="primary" data-action="race">2. 동시 요청</button></div>
+    <div id="race-result" aria-live="polite" class="small muted">시험용 입장 기한은 10초예요. 준비하면 직전 체험 기록이 초기화돼요.</div>
+    <button class="text-button" data-action="empty">모든 가게가 닫힌 상태로 시작</button>
+   </section>
+  </div>
+ </section>
+ <details class="panel lower"><summary>가상 점포 10곳과 제외 사유</summary><div id="shop-grid"></div></details>
+ <details class="panel lower"><summary>최근 체험 기록</summary><div id="events"></div></details>
+ <footer class="site-foot">귀제비 &nbsp; / &nbsp; NIGHT RELAY &nbsp; · &nbsp; 성수 로컬 체험판<span>서울 열린데이터광장 · 서울교통공사 · 점주 자료는 가정</span></footer>
+</main>
+{% endblock %}

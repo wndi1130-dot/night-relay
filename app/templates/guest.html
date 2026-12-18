@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}성수에서 다음 한 곳{% endblock %}
+{% block attrs %}data-origin="{{origin}}"{% endblock %}
+{% block body %}
+<main class="phone">
+ <header class="phone-bar">
+  <div class="wordmark"><img src="/static/brand.svg" width="33" height="33" alt="">NIGHT <b>RELAY</b></div>
+  <select id="language" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select>
+ </header>
+ <div id="disclaimer" class="disclaimer"></div>
+ <section id="selection" hidden>
+  <div id="greeting"></div>
+  <div class="trip-controls">
+   <div id="party" role="group" class="seg"></div>
+   <label><span id="day-label"></span><select id="day"></select></label>
+  </div>
+  <label class="station-select"><span id="station-label"></span><select id="route"></select></label>
+  <div id="last" class="last"></div>
+  <div id="options" aria-live="polite"></div>
+ </section>
+ <section id="ticket" aria-live="polite" hidden></section>
+ <div class="phone-foot" id="guest-foot"></div>
+</main>
+{% endblock %}

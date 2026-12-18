@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}실증 설계{% endblock %}
+{% block body %}
+<main class="shell">
+ <section class="headline"><div><div class="kicker">사전 계획 · 실제 참여 미확정</div><h1>원래 올 손님도 셌을까요?</h1><p>같은 요일의 전체 마감액을 비교해요. 연결 결제액과 새로 늘어난 매출은 구분합니다.</p></div><a href="/api/ops/pilot.csv" class="primary as-link" download>28일 기록표 받기 ↓</a></section>
+ <div class="wide-grid split">
+  <article class="panel"><div class="kicker">첫 7일 · 공급부터 확인</div><h2>점주가 답하고 손님이 올까?</h2>
+  <p>식당 3곳과 골목 가게 5곳의 동의를 구해요. 추가 영업 없이 20:30~22:30 사이에 문의를 주고받아요. 35점포일 중 14일 참여, 유효 문의 20팀, 30초 내 수락과 수락 뒤 결제 각각 50%를 가설로 둬요.</p>
+  <p class="notice">중복 약속, 입장 거절, 주민 민원이 한 번이라도 생기면 해당 점포를 중단해요. 노쇼와 현장 손님 거절도 따로 셉니다.</p></article>
+  <article class="panel"><div class="kicker">이후 4주 · 같은 요일 14쌍</div><h2>참여 점포의 하루 전체를 비교해요</h2>
+   <p>식당 10곳과 수용 가게 10곳이 참여할 때의 계획이에요. 블록 전체가 날마다 QR 또는 구두 안내 한 가지만 씁니다. 1~2주와 3~4주를 요일별로 짝지어요.</p>
+   <p class="notice">예시 일정은 모집 후 확정해요. 14쌍의 차이가 나와도 날씨와 행사, 전날 영향, 주변 점포 매출 이동은 따로 검토해요.</p></article>
+ </div>
+ <div class="money-summary" id="pilot-totals"></div>
+ <div class="wide-grid split">
+  <section class="panel">
+   <div class="row"><h2>마감표 입력 연습</h2><span class="mini">로컬 저장</span></div>
+   <p class="small muted">개인정보와 실제 영수증은 입력하지 마세요. 시연 주문과 연결되지 않으며 시연 초기화 후에도 남아요.</p>
+   <label>예시 날짜와 조건<select id="date-select"></select></label>
+   <form id="pilot-form"><div class="form-horiz" id="pilot-fields"></div><button class="primary wide" type="submit">이 날짜의 합계 저장</button></form>
+  </section>
+  <section class="panel"><h2>요일별 마감 순액</h2><div class="table-scroll" id="pilot-table"></div>
+   <p class="small muted">마감 순액은 수용점 전체 일매출에서 환불을 뺀 값이에요. 14쌍이 채워지면 모든 부호 조합 16,384개로 양측 무작위화 검정을 합니다. 날짜 간 영향이 없다는 가정을 둬요. 유료화 판정에는 사용하지 않아요.</p>
+   <a class="sub-link" href="/ops/ledger">6% 과금 가정만 따로 보기 ↗</a></section>
+ </div>
+</main>
+{% endblock %}
