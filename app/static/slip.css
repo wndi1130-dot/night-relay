@@ -488,7 +488,7 @@ svg.walk path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 /* 05: one wide save; giving the table back is a quiet text link under it (it still asks to confirm). */
 .pass-actions{display:flex}
 .pass-actions .ghost{flex:1;min-height:52px;font-size:15.5px}
-.release-row{display:flex;justify-content:center;margin-top:-12px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.release-row{display:flex;justify-content:center;margin-top:14px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
 .price-one{display:block;margin-bottom:3px;font-size:14.5px;font-weight:800;color:var(--ink)}
 .release-link{min-height:48px;padding:0 22px;border-radius:16px;font-size:14.5px;font-weight:800;color:#ffb4ac;background:transparent;
   box-shadow:inset 0 0 0 1px rgba(255,107,94,.42)}   /* bordered and reachable, but narrow and below the wide save */
