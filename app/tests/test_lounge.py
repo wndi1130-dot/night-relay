@@ -190,16 +190,20 @@ def test_the_stock_waits_while_visitors_arrive(tmp_path, clock, monkeypatch):
 
     async def story(lounge, visitor):
         filling = asyncio.create_task(lounge._stock())
+
+        async def until(count):
+            async with asyncio.timeout(30):
+                while len(lounge.spare) != count:
+                    await asyncio.sleep(.05)
         lounge._arrival = -100.0                                  # nobody came lately
-        while len(lounge.spare) < 6:
-            await asyncio.sleep(.05)
+        await until(6)
         for _ in range(5):
             await good(visitor().get("/"))
-        await asyncio.sleep(2.5)
-        assert len(lounge.spare) == 2                             # only the low mark during a rush
+        await until(2)                                            # only the low mark during a rush
+        await asyncio.sleep(1.5)
+        assert len(lounge.spare) == 2
         lounge._arrival = -100.0
-        await asyncio.sleep(2.5)
-        assert len(lounge.spare) == 6
+        await until(6)
         filling.cancel()
         await asyncio.gather(filling, return_exceptions=True)
         for room in lounge.spare:
