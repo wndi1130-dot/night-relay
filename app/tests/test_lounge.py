@@ -7,7 +7,7 @@ import httpx
 import pytest
 
 from app.engine import receipt
-from app.lounge import IDLE, LIFE, REUSE, UNUSED, Lounge
+from app.lounge import IDLE, LIFE, REUSE, SEATED, UNUSED, Lounge
 
 BASE = "https://night.example"
 
@@ -433,6 +433,108 @@ def test_scanning_another_demo_keeps_both(tmp_path, clock):
             thief = {"cookie": f"nr_room={scanned.split('.')[0]}{key}; nr_guest={scanned}"}
             assert (await visitor().get("/api/pos/health", headers=thief)).status_code in (403, 409)
             assert (await visitor().get("/api/counter/state", headers=thief)).status_code in (403, 409)
+    play(story, tmp_path, clock)
+
+
+async def scan(c, seat):
+    page = await good(c.get("/stage/" + seat, follow_redirects=True))
+    return page.url.path.rpartition("/")[2] if seat == "guest" else page.url.path
+
+
+@pytest.mark.parametrize("order", [("shop", "guest"), ("guest", "shop")])
+def test_two_phones_share_the_stage(tmp_path, clock, order):
+    async def story(lounge, visitor):
+        phones, token = {"guest": visitor(), "shop": visitor()}, ""
+        for seat in order:
+            found = await scan(phones[seat], seat)
+            if seat == "guest":
+                token = found
+            else:
+                assert found == "/counter"
+        guest, shop = phones["guest"], phones["shop"]
+        await good(guest.get("/api/counter/state"), 403)               # the guest phone never becomes a shop
+        await good(shop.get("/api/counter/state"))                      # the shop screen is on
+        first = await ask(guest, token)
+        await decide(shop, "no")
+        second = await settle_switch(guest, token)
+        assert second["status"] == "REQUESTED" and second["leg"] == 2
+        await decide(shop, "yes")
+        held = (await good(guest.get("/api/slip/" + token))).json()
+        assert held["status"] == "HELD" and held["code"] and first["sid"]
+        await decide(shop, "check", code=held["code"])
+        assert (await good(guest.get("/api/slip/" + token))).json()["status"] == "CHECKED_IN"
+        assert len(lounge.rooms) == 1
+    play(story, tmp_path, clock)
+
+
+@pytest.mark.parametrize("left", ["READY", "REQUESTED", "SWITCHING", "HELD", "CHECKED_IN"])
+def test_scanning_the_guest_code_again_starts_over(tmp_path, clock, left):
+    async def story(lounge, visitor):
+        shop, guest = visitor(), visitor()
+        await scan(shop, "shop")
+        old = await scan(guest, "guest")
+        await good(shop.get("/api/counter/state"))
+        if left != "READY":
+            await ask(guest, old)
+        if left == "SWITCHING":
+            await decide(shop, "no")
+        if left in ("HELD", "CHECKED_IN"):
+            await decide(shop, "yes")
+        if left == "CHECKED_IN":
+            code = (await good(guest.get("/api/slip/" + old))).json()["code"]
+            await decide(shop, "check", code=code)
+        new = await scan(guest, "guest")
+        assert new != old and len(lounge.rooms) == 1
+        await good(shop.get("/api/counter/state"))                      # still connected, nothing to scan again
+        await ask(guest, new)
+        await decide(shop, "yes")
+        assert (await good(guest.get("/api/slip/" + new))).json()["status"] == "HELD"
+    play(story, tmp_path, clock)
+
+
+def test_the_audience_gets_its_own_demo_while_the_stage_is_on(tmp_path, clock):
+    async def story(lounge, visitor):
+        shop, guest, stranger, spare = (visitor() for _ in range(4))
+        await good(spare.head("/stage/guest"))                          # a link preview takes no seat
+        await scan(shop, "shop")
+        token = await scan(guest, "guest")
+        await good(shop.get("/api/counter/state"))
+        await ask(guest, token)
+        for seat in ("guest", "shop"):
+            page = await good(stranger.get("/stage/" + seat, follow_redirects=True))
+            assert page.url.path == "/" and "nr_stage" not in stranger.cookies
+        await decide(shop, "yes")
+        assert (await good(guest.get("/api/slip/" + token))).json()["status"] == "HELD"
+        # the two phones may change sides without waiting
+        assert await scan(guest, "shop") == "/counter"
+        token = await scan(shop, "guest")
+        await good(guest.get("/api/counter/state"))
+        await ask(shop, token)
+        await decide(guest, "yes")
+        assert (await good(shop.get("/api/slip/" + token))).json()["status"] == "HELD"
+        clock.advance(SEATED)                                            # both screens went dark: another phone may step in
+        assert await scan(spare, "shop") == "/counter"
+        await good(spare.get("/api/counter/state"))
+    play(story, tmp_path, clock)
+
+
+def test_the_stage_survives_a_long_wait_and_a_lost_room(tmp_path, clock):
+    async def story(lounge, visitor):
+        shop, guest = visitor(), visitor()
+        await scan(shop, "shop")
+        await scan(guest, "guest")
+        clock.advance(LIFE - 60)
+        await scan(guest, "guest")                                       # rehearsed long ago, scanned again before the talk
+        clock.advance(120)
+        await lounge.sweep()
+        assert lounge.stage in lounge.rooms
+        await lounge.drop(lounge.rooms[lounge.stage])                    # the server lost it
+        await scan(shop, "shop")
+        token = await scan(guest, "guest")
+        await good(shop.get("/api/counter/state"))
+        await ask(guest, token)
+        await decide(shop, "yes")
+        assert (await good(guest.get("/api/slip/" + token))).json()["status"] == "HELD"
     play(story, tmp_path, clock)
 
 

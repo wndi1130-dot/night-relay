@@ -7,6 +7,8 @@ every visitor gets their own app instance with its own SQLite file. Nobody sees 
 - The browser that opened the room is its presenter (cookie `<room>.<key>`): it plays both the guest and the shop.
 - A phone that scans the receipt or the shop QR joins that room (cookie `<room>`) with the ordinary phone rights.
   The receipt itself is remembered apart (`<room>.<receipt>`), so a phone keeps a demo of its own next to it.
+- The two QR codes on the presenter's slide (/stage/guest, /stage/shop) open one shared room: one phone is the
+  guest, the other the shop. While those phones are on, anybody else who scans them gets an ordinary demo.
 - Presenter tools outside the demo (/ops, /merchant, /show, /r) are not served here at all.
 - Rooms are simulated shops and simulated payments. They are deleted when idle.
 """
@@ -45,6 +47,7 @@ COOKIE, GUEST, TICKET = "nr_room", "nr_guest", "nr_ticket"
 TICKET_FORM = re.compile(r"[A-Za-z0-9_-]{32}")     # the booth app's own anonymous guest cookie
 REUSE, IDLE, LIFE = 40 * 60, 25 * 60, 4 * 3600    # seconds: reopen the same room / no requests / hard limit
 UNUSED = 3 * 60                                   # a page that never loaded its screens: crawlers, link previews
+STAGE, SEATED = "nr_stage", 20                    # cookie of the two phones on stage / seconds a silent one keeps its seat
 SPARE, LOW = 150, 25                              # empty rooms kept ready so a crowd does not wait for a database
 HEADERS = {"Cache-Control": "no-store", "Referrer-Policy": "no-referrer", "X-Content-Type-Options": "nosniff"}
 CSP = ("default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; "
@@ -92,6 +95,7 @@ class Lounge:
         self.static = StaticFiles(directory=APP / "static")
         self.packed = GZipMiddleware(self.static, minimum_size=720, compresslevel=6)
         self.spare, self._building, self._tasks, self._arrival = [], asyncio.Semaphore(3), [], 0.0
+        self.stage, self.seats, self._staging = "", {"guest": ("", 0.0), "shop": ("", 0.0)}, asyncio.Lock()
 
     # ---- rooms -------------------------------------------------------------------------------------------------
     async def create(self, scene):
@@ -174,7 +178,7 @@ class Lounge:
     async def _front(self, request, path):
         """Pages of the entrance itself, or None when the request belongs to a room."""
         if path == "/robots.txt":
-            return PlainTextResponse("User-agent: *\nDisallow: /j/\nDisallow: /s/\n", headers=HEADERS)
+            return PlainTextResponse("User-agent: *\nDisallow: /j/\nDisallow: /s/\nDisallow: /stage/\n", headers=HEADERS)
         if path == "/favicon.ico":
             return RedirectResponse("/static/mark.svg", 308)
         if path == "/":
@@ -183,6 +187,8 @@ class Lounge:
                 page = templates.get_template("framed.html").render(home=self.base)
                 return HTMLResponse(page, headers={**HEADERS, "Content-Security-Policy": CSP})
             return await self._tour(request)
+        if path in ("/stage/guest", "/stage/shop"):
+            return await self._stage(request, path[7:])
         joined = JOIN.fullmatch(path)
         if joined:
             room, (own, presenter) = self.rooms.get(joined[1]), self.find(request)
@@ -198,6 +204,59 @@ class Lounge:
                 self._remember(answer, room.id)
             return answer
         return None
+
+    async def _stage(self, request, seat):
+        """One phone is the guest, another the shop, in the same room. Scanning the guest QR starts a new receipt."""
+        if request.method != "GET":
+            return HTMLResponse("", 200 if request.method == "HEAD" else 405, headers=HEADERS)
+        device = request.cookies.get(STAGE, "")
+        holder, seen = self.seats[seat]
+        ours = bool(device) and device in [name for name, _ in self.seats.values()]
+        if holder and self.clock() - seen < SEATED and not ours:
+            return RedirectResponse("/", 303, headers=HEADERS)          # the audience never lands on the stage
+        if not TICKET_FORM.fullmatch(device):
+            device = secrets.token_urlsafe(24)
+        async with self._staging:
+            room = self.rooms.get(self.stage) or await self._set_stage()
+            token = ""
+            if seat == "guest":
+                try:
+                    token = await asyncio.to_thread(self._next_receipt, room)
+                except Exception:                     # a damaged room must not stop the presentation
+                    room.born = -LIFE
+                    room = await self._set_stage()
+                    token = await asyncio.to_thread(self._next_receipt, room)
+            room.born = room.seen = self.clock()      # the hard limit counts from the latest scan
+            for name, (owner, _) in self.seats.items():
+                if owner == device:                   # this phone changed sides
+                    self.seats[name] = ("", 0.0)
+            self.seats[seat] = (device, 0.0)          # held once its screen asks for something, not by a link preview
+        answer = RedirectResponse("/s/" + token if token else "/counter", 303, headers=HEADERS)
+        self._remember(answer, device, STAGE, 43200)
+        if token:
+            self._remember(answer, f"{room.id}.{token}", GUEST)
+            if not self.find(request)[1]:             # its own demo, or the shop side it had, stays open
+                self._remember(answer, room.id)
+        else:
+            self._remember(answer, f"{room.id}.{room.key}")
+        return answer
+
+    async def _set_stage(self):
+        room = await self.create("normal")
+        self.stage = room.id
+        return room
+
+    def _next_receipt(self, room):
+        """End whatever the last run left open, then hand out a fresh receipt. The shop phone stays connected."""
+        with room.app.state.database.transaction() as db:
+            now = int(self.clock())
+            relay.expire(db, now)
+            receipt.after_expiration(db, now)
+            relay.stop_pending(db, now, "새 영수증", include_held=True)
+            for visit in db.execute("SELECT * FROM visits WHERE released IS NULL").fetchall():
+                relay.release(db, now, visit["dest"], visit["res_id"])
+            db.execute("UPDATE receipts SET due=NULL WHERE due IS NOT NULL")
+            return receipt.booth_round(db, now, "stage-" + secrets.token_hex(12), 2, "normal")["token"]
 
     async def _tour(self, request):
         if request.method not in ("GET", "HEAD"):
@@ -285,6 +344,11 @@ class Lounge:
         inner = dict(scope, scheme=self.scheme, headers=headers, client=("127.0.0.1" if presenter else "phone", 0))
         inner.pop("state", None)
         room.seen, room.entered = self.clock(), True
+        if room.id == self.stage:
+            seat = "guest" if RECEIPT.match(path) or request.query_params.get("slip") else "shop"
+            holder = self.seats[seat][0]
+            if holder and holder == request.cookies.get(STAGE):
+                self.seats[seat] = (holder, room.seen)
         room.played |= scope["method"] == "POST" and path != AWAY
         stream = path == FEED
         room.streams += stream
