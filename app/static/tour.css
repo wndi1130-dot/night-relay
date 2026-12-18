@@ -19,23 +19,34 @@ main{display:grid;max-width:1360px;margin:auto;padding:10px 28px 28px;gap:4px 34
  grid-template:"guide now now" auto "guide guest shop" auto / minmax(290px,1fr) minmax(330px,410px) minmax(330px,410px)}
 .guide{grid-area:guide;padding-top:14px}
 .guide h1{font:900 clamp(27px,2.35vw,34px)/1.28 Ink,system-ui,sans-serif;letter-spacing:-.04em}
-.lead{color:var(--soft);font-size:16px;font-weight:560;margin:12px 0 20px}
-#steps li{display:grid;grid-template-columns:34px 1fr;column-gap:12px;padding:12px 0;border-top:1px solid var(--line);color:#95a1c6}
-#steps li::before{content:attr(data-step);grid-row:1/3;width:30px;height:30px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-weight:800;font-size:15px}
-#steps b{font-size:17px;font-weight:800}
-#steps span{font-size:14.5px;font-weight:540}
+/* The receipt QR stays in plain sight on a wide screen and one clear button away on a phone. */
+.ticket{display:flex;align-items:center;gap:18px;width:100%;margin:18px 0 14px;padding:12px;border-radius:18px;background:#fff;color:#10182f;text-align:left;min-height:156px}
+.ticket:hover{box-shadow:0 0 0 4px #ffb54766}
+.ticket img,#qr{display:block;flex:none;image-rendering:pixelated}
+.ticket b{display:block;font-size:20px;font-weight:850;line-height:1.3}
+.ticket small{display:block;font-size:15.5px;font-weight:600;color:#4b5674;margin:5px 0 8px}
+.ticket i{font-style:normal;font-size:14.5px;font-weight:800;color:#2f49d8}
+.qr-open{display:none}
+#qr-box{width:min(400px,calc(100vw - 28px));padding:24px 22px 18px;border:0;border-radius:24px;background:#fff;color:#10182f;text-align:center}
+#qr-box::backdrop{background:#040814d9}
+#qr-box h2{font-size:25px;font-weight:850;line-height:1.3}
+#qr{width:min(300px,72vw);height:auto;margin:14px auto 10px}
+#qr-note{font-size:17px;font-weight:650;color:#3b4564}
+#qr-box button,#qr-new{display:grid;place-items:center;width:100%;min-height:52px;margin-top:14px;border-radius:26px;font-size:17px;font-weight:800;text-decoration:none;background:#e9edfb;color:#10182f}
+#qr-new{background:var(--amber);color:#1c1400}
+#steps li{display:flex;align-items:center;gap:11px;padding:11px 0;border-top:1px solid var(--line);color:#a3aed0}
+#steps li::before{content:attr(data-step);flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-weight:800;font-size:15px}
+#steps b{font-size:18px;font-weight:800}
+em{font-style:normal;flex:none;padding:3px 10px;border-radius:12px;font-size:14px;font-weight:800;background:#33437f;color:#dfe6ff}
 #steps .on{color:var(--ink)}
 #steps .on::before{background:var(--amber);border-color:var(--amber);color:#1c1400}
 #steps .done::before{content:"✓";color:#05261a;background:var(--mint);border-color:var(--mint)}
-.phone{border-top:1px solid var(--line);padding:6px 0 12px}
-.phone summary{cursor:pointer;font-weight:750;min-height:44px;display:flex;align-items:center}
-.phone summary::after{content:"＋";margin-left:auto;font-weight:600}
-.phone[open] summary::after{content:"－"}
-#qr{display:block;background:#fff;border-radius:10px;padding:6px;margin:4px 0 8px;image-rendering:pixelated}
-#qr-note,.facts{font-size:13.5px;color:var(--soft);font-weight:540}
+.facts{font-size:14px;color:var(--soft);font-weight:560}
 .facts{border-top:1px solid var(--line);padding-top:12px;margin-top:0}
 .facts+.facts{border:0;padding-top:6px}
-.now{grid-area:now;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:54px;padding:8px 18px;border-radius:16px;background:#1b2a66;font-size:16.5px;font-weight:720;margin-top:10px}
+.now{grid-area:now;display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 18px;border-radius:16px;background:#1b2a66;font-size:20px;font-weight:800;margin-top:10px}
+.now em{background:var(--amber);color:#1c1400;font-size:16px;padding:4px 12px;border-radius:15px}
+#now-text{flex:1}
 #jump{display:none}
 .pane h2{font-size:15px;font-weight:780;color:var(--soft);padding:8px 4px 6px;transition:color .2s}
 .guest{grid-area:guest}.shop{grid-area:shop}
@@ -49,12 +60,14 @@ body[data-turn=guest] .guest h2,body[data-turn=shop] .shop h2{color:var(--amber)
 @media(max-width:1119px){
  html,body{height:100%;overflow:hidden}
  body{display:flex;flex-direction:column;min-height:0;height:100dvh}
- .top{width:100%;padding:6px 14px;min-height:0;gap:8px}
- .brand span{display:none}.brand b{font-size:16px;white-space:nowrap}
- .top nav{gap:6px}.top nav a{font-size:13px;padding:0 11px;min-height:40px}
+ .top{width:100%;padding:8px 10px;min-height:0}
+ .brand{display:none}
+ .top nav{width:100%;gap:7px}.top nav a{font-size:14.5px;padding:0 13px;min-height:46px;border-radius:23px}
+ .qr-open{display:flex;flex:1;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:0 10px;border-radius:23px;background:var(--amber);color:#1c1400;font-size:16.5px;font-weight:850;white-space:nowrap}
  main{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;padding:0;gap:0}
  .guide{display:none}
- .now{margin:0 10px 8px;min-height:50px;font-size:15px;line-height:1.4;padding:7px 8px 7px 14px;border-radius:14px}
+ .now{align-self:stretch;margin:0 10px 8px;min-height:50px;font-size:16.5px;line-height:1.35;padding:7px 8px 7px 10px;border-radius:14px;gap:9px}
+ .now em{font-size:14.5px;padding:3px 10px}
  #jump{display:block;flex:none;min-height:42px;padding:0 13px;border-radius:21px;background:var(--amber);color:#1c1400;font-weight:800;font-size:14.5px}
  .pane{position:absolute;visibility:hidden;width:100%;height:60%;left:0;top:0;pointer-events:none}
  .pane h2{display:none}

@@ -12,27 +12,26 @@
 <body data-scene="{{ scene }}" data-side="guest" data-home="{{ home }}" data-token="{{ slip.token }}" data-printable="{{ '1' if slip.printable else '0' }}">
 <header class="top">
  <p class="brand"><b>NIGHT RELAY</b><span>나이트 릴레이</span></p>
- <nav><a href="/?new=1">처음부터 다시</a><a href="/?new=1&amp;scene=late">토요일 22:25 막차 편</a></nav>
+ <nav><button type="button" class="qr-open" data-qr aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h3v3h-3zm5 0h3v3h-3zm-2 3h2v2h-2zm-3 2h3v3h-3zm5 0h3v3h-3z"/></svg>QR 띄우기</button><a href="/?new=1">처음부터 다시</a><a href="/?new=1&amp;scene=late">막차 편</a></nav>
 </header>
 <main>
  <section class="guide" aria-label="따라 하기">
   <h1>영수증 한 장으로,<br>지금 받아 주는 다음 가게까지</h1>
-  <p class="lead">식사를 마친 손님이 영수증 QR을 열었어요. 손님과 점주를 모두 직접 눌러 보세요.</p>
+  <button type="button" class="ticket" data-qr aria-haspopup="dialog">
+   <img id="qr-small" alt="" width="132" height="132" hidden>
+   <span><b id="ticket-title">폰으로 찍어 보세요</b><small id="ticket-note">찍은 폰이 손님,<br>이 화면이 점주예요</small><i>크게 보기</i></span></button>
   <ol id="steps">
-   <li data-step="1"><b>손님이 묻기</b><span>「카페」를 누르고 「릴레이 시작」을 눌러요.</span></li>
-   <li data-step="2"><b>첫 가게가 거절</b><span>점주 화면에서 「지금은 어려워요」. 20초 동안 답이 없어도 넘어가요.</span></li>
-   <li data-step="3"><b>다음 가게가 수락</b><span>손님은 다시 누르지 않아요. 새 문의에서 「받을게요」.</span></li>
-   <li data-step="4"><b>약도와 입장 번호</b><span>손님 화면의 여섯 자리를 점주 화면에 넣고 입장과 결제를 기록해요.</span></li>
+   <li data-step="1"><em>손님</em><b>카페 → 릴레이 시작</b></li>
+   <li data-step="2"><em>점주</em><b>첫 가게는 거절</b></li>
+   <li data-step="3"><em>점주</em><b>다음 가게가 수락</b></li>
+   <li data-step="4"><em>점주</em><b>번호 넣고 입장 확인</b></li>
   </ol>
-  <details class="phone"><summary>내 폰을 손님으로 쓰기</summary>
-   <img id="qr" alt="손님 화면을 여는 QR" width="190" height="190" hidden>
-   <p id="qr-note">QR을 준비하고 있어요.</p></details>
-  <p class="facts">가상 매장 16곳과 모의 결제로 움직이는 시연판이에요. 화면은 방문자마다 따로 열리고 개인정보를 받지 않아요.</p>
-  <p class="facts">서울 열린데이터광장: <a href="https://data.seoul.go.kr/dataList/OA-15572/S/1/datasetView.do" target="_blank" rel="noopener">상권 추정매출</a>,
-   <a href="https://data.seoul.go.kr/dataList/OA-21778/S/1/datasetView.do" target="_blank" rel="noopener">실시간 도시데이터</a>,
-   <a href="https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do" target="_blank" rel="noopener">버스 정류소</a>. 막차 시각은 서울교통공사 시각표예요.</p>
+  <p class="facts">가상 매장 · 모의 결제 · 개인정보 없음</p>
+  <p class="facts">서울 열린데이터 <a href="https://data.seoul.go.kr/dataList/OA-15572/S/1/datasetView.do" target="_blank" rel="noopener">추정매출</a> ·
+   <a href="https://data.seoul.go.kr/dataList/OA-21778/S/1/datasetView.do" target="_blank" rel="noopener">도시데이터</a> ·
+   <a href="https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do" target="_blank" rel="noopener">버스 정류소</a> · 막차 서울교통공사</p>
  </section>
- <p class="now" id="now" role="status"><span id="now-text">시연을 준비하고 있어요.</span><button type="button" id="jump" hidden></button></p>
+ <p class="now" id="now" role="status"><em id="now-who" hidden></em><span id="now-text">시연을 준비하고 있어요.</span><button type="button" id="jump" hidden></button></p>
  <section class="pane guest" aria-label="손님 화면"><h2>손님</h2>
   <div class="glass"><iframe id="visitor" title="영수증을 받은 손님" src="/s/{{ slip.token }}?stage=true" allow="fullscreen"></iframe></div></section>
  <section class="pane shop" aria-label="점주 화면"><h2>점주</h2>
@@ -42,6 +41,13 @@
  <button type="button" data-side="guest" aria-pressed="true">손님</button>
  <button type="button" data-side="shop" aria-pressed="false">점주</button>
 </div>
+<dialog id="qr-box" aria-labelledby="qr-title">
+ <h2 id="qr-title">폰으로 찍어 보세요</h2>
+ <img id="qr" alt="손님 화면을 여는 QR" width="300" height="300" hidden>
+ <p id="qr-note">찍은 폰이 손님, 이 화면이 점주예요.</p>
+ <a id="qr-new" href="/?new=1" hidden>새 QR 받기</a>
+ <button type="button" data-close>닫기</button>
+</dialog>
 <a class="framed" id="framed" href="{{ home }}/" target="_blank" rel="noopener" hidden>새 창에서 열어야 시연이 움직여요. 여기를 누르세요 ↗</a>
 <noscript><p class="framed">자바스크립트를 켜면 시연이 시작돼요.</p></noscript>
 </body></html>
