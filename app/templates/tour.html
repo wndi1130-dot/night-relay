@@ -9,7 +9,7 @@
  <link rel="stylesheet" href="/static/tour.css">
  <script defer src="/static/kit.js"></script><script defer src="/static/tour.js"></script>
 </head>
-<body data-scene="{{ scene }}" data-side="guest" data-home="{{ home }}">
+<body data-scene="{{ scene }}" data-side="guest" data-home="{{ home }}" data-token="{{ slip.token }}" data-printable="{{ '1' if slip.printable else '0' }}">
 <header class="top">
  <p class="brand"><b>NIGHT RELAY</b><span>나이트 릴레이</span></p>
  <nav><a href="/?new=1">처음부터 다시</a><a href="/?new=1&amp;scene=late">토요일 22:25 막차 편</a></nav>
@@ -34,9 +34,9 @@
  </section>
  <p class="now" id="now" role="status"><span id="now-text">시연을 준비하고 있어요.</span><button type="button" id="jump" hidden></button></p>
  <section class="pane guest" aria-label="손님 화면"><h2>손님</h2>
-  <div class="glass"><iframe id="visitor" title="영수증을 받은 손님" allow="fullscreen"></iframe></div></section>
+  <div class="glass"><iframe id="visitor" title="영수증을 받은 손님" src="/s/{{ slip.token }}?stage=true" allow="fullscreen"></iframe></div></section>
  <section class="pane shop" aria-label="점주 화면"><h2>점주</h2>
-  <div class="glass"><iframe id="cashier" title="가상 매장 점주" src="/counter"></iframe></div></section>
+  <div class="glass"><iframe id="cashier" title="가상 매장 점주"></iframe></div></section>
 </main>
 <div class="tabs" role="group" aria-label="화면 바꾸기">
  <button type="button" data-side="guest" aria-pressed="true">손님</button>

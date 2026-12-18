@@ -1,11 +1,12 @@
 # rust-exception: existing 본선 FastAPI 앱의 공개 입구를 같은 시험 환경에서 확인한다.
 """The public URL: private rooms, the whole relay without any login, and nothing else exposed."""
 import asyncio
-from urllib.parse import urlsplit
+import re
 
 import httpx
 import pytest
 
+from app.engine import receipt
 from app.lounge import IDLE, LIFE, REUSE, Lounge
 
 BASE = "https://night.example"
@@ -39,9 +40,9 @@ async def good(awaitable, code=200):
 async def enter(c, scene="normal"):
     page = await good(c.get("/" if scene == "normal" else "/?new=1&scene=" + scene, follow_redirects=True))
     assert 'data-scene="%s"' % scene in page.text
-    await good(c.get("/api/counter/state"))
-    r = await good(c.post("/api/pos/round", json={"event_id": "tour-0001", "party": 2, "scenario": scene}))
-    return r.json()
+    token = re.search(r'data-token="([A-Za-z0-9_-]{22})"', page.text)[1]
+    assert f'src="/s/{token}?stage=true"' in page.text            # the guest frame starts with the page itself
+    return {"token": token, "link": f"/j/{c.cookies['nr_room'].split('.')[0]}/s/{token}"}
 
 
 async def ask(c, token):
@@ -91,6 +92,50 @@ def test_two_visitors_finish_the_relay_side_by_side(tmp_path, clock):
     play(story, tmp_path, clock)
 
 
+def test_a_quick_guest_finds_shops_before_the_shop_screen_has_opened(tmp_path, clock):
+    """On a slow phone the shop frame opens last. The first tap must not meet an empty list."""
+    async def story(lounge, visitor):
+        c = visitor()
+        token = (await enter(c))["token"]
+        page = await good(c.get(f"/s/{token}?stage=true"))
+        assert page.text.count('"chain"') >= 3                      # the first paint already knows its shops
+        clock.advance(12)
+        row = await ask(c, token)                                  # nothing under /counter has been requested yet
+        assert len(row["chain"]) == 2
+        desk = (await good(c.get("/api/counter/state"))).json()
+        assert [v["status"] for v in desk["current"]] == ["REQUESTED"]
+        await decide(c, "yes")
+        assert (await good(c.get("/api/slip/" + token))).json()["status"] == "HELD"
+    play(story, tmp_path, clock)
+
+
+def test_shops_go_quiet_when_the_shop_screen_never_opens(tmp_path, clock):
+    async def story(lounge, visitor):
+        c = visitor()
+        token = (await enter(c))["token"]
+        clock.advance(15)
+        items = (await good(c.get("/api/slip/" + token))).json()["items"]
+        assert not items
+        await good(c.get("/api/counter/state"))
+        assert any(i["chain"] for i in (await good(c.get("/api/slip/" + token))).json()["items"])
+    play(story, tmp_path, clock)
+
+
+def test_one_identity_for_every_frame_and_one_receipt_per_reload(tmp_path, clock):
+    async def story(lounge, visitor):
+        c = visitor()
+        token = (await enter(c))["token"]
+        who = c.cookies["nr_ticket"]
+        frames = await asyncio.gather(c.get(f"/s/{token}?stage=true"), c.get("/counter"), c.get("/api/pos/health"))
+        assert all(f.status_code == 200 and "nr_ticket" not in f.headers.get("set-cookie", "") for f in frames)
+        assert (await enter(c))["token"] == token
+        await ask(c, token)
+        assert (await enter(c))["token"] == token and c.cookies["nr_ticket"] == who    # a reload keeps the live visit
+        await decide(c, "yes")
+        assert (await good(c.get("/api/slip/" + token))).json()["code"]
+    play(story, tmp_path, clock)
+
+
 def test_the_demo_still_works_hours_after_the_freeze(tmp_path, clock):
     async def story(lounge, visitor):
         early = visitor()
@@ -113,9 +158,15 @@ def test_reload_keeps_the_room_until_it_is_old(tmp_path, clock):
         assert set(lounge.rooms) == first
         clock.advance(REUSE + 1)
         await good(c.get("/"))
-        assert len(lounge.rooms) == 1 and set(lounge.rooms) != first
-        await good(c.get("/?new=1"), 303)
-        assert len(lounge.rooms) == 1
+        second = set(lounge.rooms) - first
+        assert len(second) == 1
+        old = {"cookie": "nr_room=" + c.cookies["nr_room"]}
+        await good(c.get("/?new=1&scene=late"), 303)
+        # The page being left still gets answers, so it cannot pull the visitor back to the weekday demo.
+        await good(visitor().get("/api/pos/health", headers=old))
+        await lounge.sweep()
+        assert len(lounge.rooms) == 1 and not set(lounge.rooms) & (first | second)
+        assert 'data-scene="late"' in (await good(c.get("/"))).text
     play(story, tmp_path, clock)
 
 
@@ -130,6 +181,42 @@ def test_a_room_prepared_hours_earlier_is_as_good_as_new(tmp_path, clock):
         await whole_round(c, ticket["token"])
         await lounge.sweep()
         assert list(lounge.rooms) == [ready]                      # its age counts from the visitor, not the stock
+    play(story, tmp_path, clock)
+
+
+def test_the_stock_waits_while_visitors_arrive(tmp_path, clock, monkeypatch):
+    monkeypatch.setattr("app.lounge.SPARE", 6)
+    monkeypatch.setattr("app.lounge.LOW", 2)
+
+    async def story(lounge, visitor):
+        filling = asyncio.create_task(lounge._stock())
+        lounge._arrival = -100.0                                  # nobody came lately
+        while len(lounge.spare) < 6:
+            await asyncio.sleep(.05)
+        for _ in range(5):
+            await good(visitor().get("/"))
+        await asyncio.sleep(2.5)
+        assert len(lounge.spare) == 2                             # only the low mark during a rush
+        lounge._arrival = -100.0
+        await asyncio.sleep(2.5)
+        assert len(lounge.spare) == 6
+        filling.cancel()
+        await asyncio.gather(filling, return_exceptions=True)
+        for room in lounge.spare:
+            await room.close()
+    play(story, tmp_path, clock)
+
+
+def test_a_damaged_room_is_replaced_for_its_visitor(tmp_path, clock):
+    async def story(lounge, visitor):
+        c = visitor()
+        await enter(c, "late")
+        broken = next(iter(lounge.rooms.values()))
+        with broken.app.state.database.transaction() as db:
+            db.execute("DROP TABLE desk_presence")
+        page = await good(c.get("/"))
+        assert 'data-scene="late"' in page.text and not c.cookies["nr_room"].startswith(broken.id)
+        await whole_round(c, (await enter(c, "late"))["token"])
     play(story, tmp_path, clock)
 
 
@@ -156,10 +243,12 @@ def test_a_phone_joins_as_a_guest_only(tmp_path, clock):
     async def story(lounge, visitor):
         desk, phone, stranger = visitor(), visitor(), visitor()
         ticket = await enter(desk)
-        link = urlsplit(ticket["link"])
-        assert f"{link.scheme}://{link.netloc}" == BASE and link.path.startswith("/j/")
+        sale = {"event_id": "tour-0003", "party": 2, "scenario": "normal"}
+        issued = (await good(desk.post("/api/pos/round", json=sale))).json()      # the printed QR carries the room
+        assert issued["link"] == BASE + ticket["link"].replace(ticket["token"], issued["token"])
+        ticket = {"token": issued["token"], "link": issued["link"].removeprefix(BASE)}
         await good(stranger.get("/s/" + ticket["token"]), 303)    # the bare receipt address leads to the entrance
-        page = await good(phone.get(link.path, follow_redirects=True))
+        page = await good(phone.get(ticket["link"], follow_redirects=True))
         assert page.url.path == "/s/" + ticket["token"]
         for path in ("/api/pos/health", "/api/pos/report", "/api/pos/print/" + ticket["token"]):
             await good(phone.get(path), 403)
@@ -170,7 +259,7 @@ def test_a_phone_joins_as_a_guest_only(tmp_path, clock):
         assert seen["status"] == "HELD" and seen["code"]
         watching = (await good(desk.get(f"/api/slip/{ticket['token']}?stage=true"))).json()
         assert watching["mirror"] and "code" not in watching
-        await good(desk.get(link.path), 303)                      # scanning on the same computer keeps its rights
+        await good(desk.get(ticket["link"]), 303)                      # scanning on the same computer keeps its rights
         await good(desk.get("/api/pos/health"))
     play(story, tmp_path, clock)
 
@@ -219,6 +308,43 @@ def test_rooms_stay_bounded_and_open_screens_survive(tmp_path, clock):
 def test_the_public_address_must_be_an_origin(tmp_path, bad):
     with pytest.raises(ValueError):
         Lounge(bad, tmp_path)
+
+
+def test_rooms_sleep_until_someone_watches(tmp_path, clock):
+    """Left rooms must cost nothing, and a watched one must still relay by itself when a shop stays silent."""
+    async def story(lounge, visitor):
+        c = visitor()
+        token = (await enter(c))["token"]
+        row = await ask(c, token)
+        database, reads = next(iter(lounge.rooms.values())).app.state.database, []
+        inner = database.transaction
+        database.transaction = lambda *a: reads.append(1) or inner(*a)
+        clock.advance(21)
+        await asyncio.sleep(2.3)
+        assert not reads                                          # nobody is watching
+        with inner() as db:                                       # the shop screen is on, only silent
+            receipt.pulse(db, clock(), "pc/shop", receipt.ALL)
+        cookies = "; ".join(f"{k}={v}" for k, v in c.cookies.items()).encode()
+        scope = {"type": "http", "asgi": {"version": "3.0"}, "http_version": "1.1", "method": "GET", "scheme": "https",
+                 "path": "/api/events/stream", "raw_path": b"/api/events/stream", "query_string": b"", "root_path": "",
+                 "headers": [(b"host", b"night.example"), (b"cookie", cookies)],
+                 "client": ("198.51.100.7", 1), "server": ("night.example", 443)}
+        sent, closed = [], asyncio.Event()
+
+        async def send(message):
+            sent.append(message)
+        watching = asyncio.create_task(lounge(scope, closed.wait, send))
+        await asyncio.sleep(3.5)
+        with inner(False) as db:
+            last = db.execute("SELECT dest,status FROM visits ORDER BY rowid DESC LIMIT 1").fetchone()
+        assert tuple(last) == (row["chain"][0]["sid"], "REQUESTED")   # moved on without a single request
+        assert sum(b"refresh" in m.get("body", b"") for m in sent) >= 2
+        reads.clear()
+        await asyncio.sleep(3.2)
+        assert len(reads) <= 1                                    # watched, but nothing is due
+        watching.cancel()
+        await asyncio.gather(watching, return_exceptions=True)
+    play(story, tmp_path, clock)
 
 
 def test_page_files_are_compressed_and_bounded(tmp_path, clock):

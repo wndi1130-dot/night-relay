@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import asyncio
 from contextlib import suppress
+import hashlib
 import os
 from pathlib import Path
 import re
@@ -29,15 +30,17 @@ from starlette.responses import HTMLResponse, JSONResponse, PlainTextResponse, R
 from starlette.staticfiles import StaticFiles
 
 from .catalog import APP
+from .engine import receipt, relay
 from .main import create_app, templates
 
 SCENES = ("normal", "late")
 TREES = ("/s/", "/api/slip/", "/api/counter/", "/api/pos/")
 PAGES = {"/counter", "/resume-visit", "/api/events/stream"}
 JOIN = re.compile(r"/j/([A-Za-z0-9_-]{16})(/s/[A-Za-z0-9_-]{22}|/counter)")
-COOKIE = "nr_room"
+COOKIE, TICKET = "nr_room", "nr_ticket"
+TICKET_FORM = re.compile(r"[A-Za-z0-9_-]{32}")     # the booth app's own anonymous guest cookie
 REUSE, IDLE, LIFE = 40 * 60, 25 * 60, 4 * 3600    # seconds: reopen the same room / no requests / hard limit
-SPARE = 150                                       # empty rooms kept ready so a crowd does not wait for a database
+SPARE, LOW = 150, 25                              # empty rooms kept ready so a crowd does not wait for a database
 HEADERS = {"Cache-Control": "no-store", "Referrer-Policy": "no-referrer", "X-Content-Type-Options": "nosniff"}
 CSP = ("default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; "
        "base-uri 'none'; form-action 'self'; frame-ancestors 'self' https://*.aifactory.space")
@@ -78,12 +81,13 @@ class Lounge:
         self.clock, self.limit, self.rooms = clock, limit, {}
         self.static = StaticFiles(directory=APP / "static")
         self.packed = GZipMiddleware(self.static, minimum_size=720, compresslevel=6)
-        self.spare, self._building, self._tasks = [], asyncio.Semaphore(3), []
+        self.spare, self._building, self._tasks, self._arrival = [], asyncio.Semaphore(3), [], 0.0
 
     # ---- rooms -------------------------------------------------------------------------------------------------
     async def create(self, scene):
         while len(self.rooms) >= self.limit:   # the longest-idle room goes first; open screens go last
             await self.drop(min(self.rooms.values(), key=lambda r: (r.streams > 0, r.seen)))
+        self._arrival = time.monotonic()
         room = await (self.spare.pop() if self.spare else await self._build()).open()
         room.scene, room.born, room.seen = scene, self.clock(), self.clock()
         self.rooms[room.id] = room
@@ -95,11 +99,14 @@ class Lounge:
 
     async def _stock(self):
         while True:
-            with suppress(Exception):
-                while len(self.spare) < SPARE:
+            # Building a room takes as much work as a whole visit. Refill in quiet moments, unless the shelf is low.
+            quiet = time.monotonic() - self._arrival > 15
+            if len(self.spare) < (SPARE if quiet else LOW):
+                with suppress(Exception):
                     self.spare.append(await self._build())
-                    await asyncio.sleep(.3 if self.rooms else .02)      # visitors come before the stock
-            await asyncio.sleep(.5)
+                await asyncio.sleep(.1 if self.rooms else .01)
+            else:
+                await asyncio.sleep(1)
 
     async def drop(self, room):
         self.rooms.pop(room.id, None)
@@ -142,7 +149,7 @@ class Lounge:
             return await self._static(scope, receive, send)
         answer = await self._front(request, path)
         if answer is not None:
-            return await answer(scope, receive, send)
+            return await GZipMiddleware(answer, minimum_size=720)(scope, receive, send)
         await self._enter(request, path, scope, receive, send)
 
     async def _front(self, request, path):
@@ -173,20 +180,48 @@ class Lounge:
         room, presenter = self.find(request)
         if "new" in request.query_params or not presenter or self.clock() - room.born > REUSE:
             if presenter:
-                await self.drop(room)
+                room.born = -LIFE                     # swept within a minute: the page being left may still ask
             room = await self.create(scene if scene in SCENES else "normal")
             if request.query_params:                  # a reload of the clean address keeps the running demo
                 answer = RedirectResponse("/", 303, headers=HEADERS)
                 self._remember(answer, f"{room.id}.{room.key}")
                 return answer
         room.seen = self.clock()
-        page = templates.get_template("tour.html").render(scene=room.scene, home=self.base)
+        # The guest frame, the shop frame and this page start together. Give them one identity before any of them asks,
+        # or each first answer would hand out its own cookie and the last one would win.
+        ticket = request.cookies.get(TICKET, "")
+        known = bool(TICKET_FORM.fullmatch(ticket))
+        ticket = ticket if known else secrets.token_urlsafe(24)
+        owner = hashlib.sha256(ticket.encode("ascii")).hexdigest()
+        try:
+            slip = await asyncio.to_thread(self._prepare, room, owner)
+        except Exception:                             # a damaged room must not lock its visitor out
+            room.born = -LIFE
+            room = await self.create(room.scene)
+            slip = await asyncio.to_thread(self._prepare, room, owner)
+        page = templates.get_template("tour.html").render(scene=room.scene, home=self.base, slip=slip)
         answer = HTMLResponse(page, headers={**HEADERS, "Content-Security-Policy": CSP})
         self._remember(answer, f"{room.id}.{room.key}")
+        if not known:
+            self._remember(answer, ticket, TICKET, 43200)
         return answer
 
-    def _remember(self, answer, value):
-        answer.set_cookie(COOKIE, value, max_age=LIFE, httponly=True, samesite="lax", secure=self.scheme == "https")
+    def _prepare(self, room, owner):
+        """The receipt this visitor sees first, so the guest screen needs no extra round trips.
+
+        The shop frame of the same page may open a moment later on a phone. Its desk counts as present from now on
+        for one heartbeat period; if the frame never comes, the shops go quiet exactly as they do at the booth.
+        """
+        with room.app.state.database.transaction() as db:
+            now = int(self.clock())
+            relay.expire(db, now)
+            receipt.after_expiration(db, now)
+            receipt.pulse(db, now, "pc/" + owner, receipt.ALL)
+            return (receipt.resume(db, now, owner=owner)
+                    or receipt.booth_round(db, now, "tour-" + secrets.token_hex(12), 2, room.scene))
+
+    def _remember(self, answer, value, name=COOKIE, age=LIFE):
+        answer.set_cookie(name, value, max_age=age, httponly=True, samesite="lax", secure=self.scheme == "https")
 
     async def _static(self, scope, receive, send):
         async def respond(message):

@@ -183,14 +183,14 @@ def create_app(db_path=None, clock=time.time, base=None, *, legacy_guest=False, 
 
     def cleanup_due():
         with database.transaction(False) as db:
-            due=db.execute("""SELECT EXISTS(SELECT 1 FROM slots WHERE valid_to<=?)
-                         OR EXISTS(SELECT 1 FROM visits WHERE expires<=?)
-                         OR EXISTS(SELECT 1 FROM receipts WHERE due<=?)""",(current(),current(),current())).fetchone()[0]
-        if due:
+            due=db.execute("""SELECT MIN(at) FROM (SELECT MIN(valid_to) AS at FROM slots
+                         UNION ALL SELECT MIN(expires) FROM visits UNION ALL SELECT MIN(due) FROM receipts)""").fetchone()[0]
+        if due is not None and due<=current():
             with database.transaction() as db:
                 instant=current()
                 relay.expire(db,instant)
                 receipt.after_expiration(db,instant)
+        return due
 
     @asynccontextmanager
     async def lifespan(_app):
@@ -205,10 +205,16 @@ def create_app(db_path=None, clock=time.time, base=None, *, legacy_guest=False, 
         cleanup_due()
         notify(sequence())
         async def timer():
+            seen,due,again=-1,None,0
             while True:
                 await asyncio.sleep(1)
+                # Hundreds of public rooms share one host. A room nobody watches sleeps: the next request settles its
+                # deadlines first. A watched room reads the database after a change, at a deadline, or every 10 s.
+                if link and (not signals or (seen==latest and current()<min(again,due or again))):
+                    continue
+                seen,again=latest,current()+10
                 try:
-                    await run_in_threadpool(cleanup_due)
+                    due=await run_in_threadpool(cleanup_due)
                 except sqlite3.OperationalError:
                     # Every state-changing request independently checks expiry under a write lock.
                     await asyncio.sleep(1)

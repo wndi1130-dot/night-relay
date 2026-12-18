@@ -1,11 +1,12 @@
 'use strict';
 // The public entrance: one visitor plays both the guest and the shop, and the guide follows what really happened.
 (()=>{
- const {el,request,text,uid,watch}=NR,body=document.body;
+ const {el,request,text,watch}=NR,body=document.body;
  const framed=window.top!==window;
  if(framed)el('framed').hidden=false;
- const small=matchMedia('(max-width:1119px)');
- let current=null,phase='',leg=0,arrived=0,busy=false;
+ const small=matchMedia('(max-width:1119px)'),phone=document.querySelector('details.phone');
+ const current={token:body.dataset.token,printable:body.dataset.printable==='1'};
+ let phase='',leg=0,arrived=0,leaving=false;
 
  // step, whose turn it is, what to do now
  function plan(state,n){
@@ -25,6 +26,7 @@
  function look(side){
    body.dataset.side=side;
    for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-pressed',String(b.dataset.side===side));
+   if(side==='shop')openShop();
    hint();
  }
  function hint(){
@@ -40,7 +42,7 @@
      const at=+li.dataset.step;
      li.classList.toggle('on',at===step);li.classList.toggle('done',at<step);
    }
-   if(state==='HELD'&&current)remind();
+   if(state==='HELD')remind();
    // The accepted moment happens on the guest side: show it before asking for the entry code.
    if(state==='HELD'&&before&&small.matches){clearTimeout(arrived);arrived=setTimeout(()=>look('guest'),500)}
    else hint();
@@ -49,28 +51,18 @@
  // One person plays both sides here, so the code need not be memorised while switching screens.
  async function remind(){
    const seen=await request('/api/slip/'+current.token).catch(()=>null);
-   if(phase==='HELD'&&seen?.code)text('now-text','약도와 번호가 열렸어요. 점주 화면에 '+seen.code.slice(0,3)+' '+seen.code.slice(3)+'을 넣고 「입장 확인」을 누르세요.');
+   if(phase==='HELD'&&seen?.code)text('now-text','약도와 번호가 열렸어요. 점주 화면에 '+seen.code.slice(0,3)+' '+seen.code.slice(3)+' 번을 넣고 「입장 확인」을 누르세요.');
  }
- function show(r){
-   current=r;el('visitor').src='/s/'+r.token+'?stage=true';
-   if(r.printable){
-     el('qr').src='/api/pos/print/'+r.token;el('qr').hidden=false;
-     text('qr-note','폰 카메라로 찍으면 폰이 손님이 되고, 이 화면의 점주가 답해요. 한 번만 쓸 수 있어요.');
-     follow('READY',0);
-   }
- }
- async function begin(){
-   if(current||busy)return;
-   busy=true;
-   try{
-     const {receipt}=await request('/api/pos/resume',{});
-     if(receipt)show(receipt);
-     else show(await request('/api/pos/round',{event_id:'tour-'+uid(),party:2,scenario:body.dataset.scene}));
-   }finally{busy=false}
+ // On a phone the shop sits behind a tab: it opens once the guest screen has been drawn, not before.
+ function openShop(){if(!el('cashier').getAttribute('src'))el('cashier').src='/counter'}
+ function loadQr(){
+   if(!phone.open||!current.printable||phase!=='READY'||el('qr').getAttribute('src'))return;
+   el('qr').src='/api/pos/print/'+current.token;el('qr').hidden=false;
  }
  window.addEventListener('message',e=>{
    if(e.origin!==location.origin||e.source!==el('visitor').contentWindow||e.data?.scene!=='night-relay')return;
    if(e.data.mirror)text('qr-note','폰이 손님으로 연결됐어요.');
+   openShop();
    follow(e.data.state,e.data.leg||0);
  });
  document.addEventListener('click',e=>{
@@ -78,13 +70,22 @@
    if(tab)look(tab.dataset.side);
    if(e.target.id==='jump')look(body.dataset.turn);
  });
+ phone.addEventListener('toggle',loadQr);
+ if(current.printable){
+   text('qr-note','폰 카메라로 찍으면 폰이 손님이 되고, 이 화면의 점주가 답해요. 한 번만 쓸 수 있어요.');
+   follow('READY',0);
+ }
+ if(small.matches){
+   el('visitor').addEventListener('load',openShop);setTimeout(openShop,4000);
+   small.addEventListener('change',openShop);
+ }else openShop();
+ window.addEventListener('beforeunload',()=>{leaving=true});window.addEventListener('pageshow',()=>{leaving=false});
+ // Both frames follow the demo themselves. This page only has to notice that its room is gone.
  watch(async()=>{
-   try{await request('/api/pos/health');await begin()}
+   try{await request('/api/pos/health')}
    catch(e){
-     // The room was cleared after a long break: a clean address opens a new one.
-     if(e.key==='ROOM_GONE'&&!framed){location.replace('/');return}
-     if(!current)text('now-text','연결을 다시 확인하고 있어요.');
+     if(e.key==='ROOM_GONE'&&!framed&&!leaving)location.replace('/');
      throw e;
    }
- },8000);
+ },30000,true);
 })();
