@@ -23,6 +23,7 @@ import time
 from urllib.parse import urlsplit
 
 from starlette.datastructures import MutableHeaders
+from starlette.middleware.gzip import GZipMiddleware
 from starlette.requests import Request
 from starlette.responses import HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse
 from starlette.staticfiles import StaticFiles
@@ -36,7 +37,7 @@ PAGES = {"/counter", "/resume-visit", "/api/events/stream"}
 JOIN = re.compile(r"/j/([A-Za-z0-9_-]{16})(/s/[A-Za-z0-9_-]{22}|/counter)")
 COOKIE = "nr_room"
 REUSE, IDLE, LIFE = 40 * 60, 25 * 60, 4 * 3600    # seconds: reopen the same room / no requests / hard limit
-SPARE = 24                                        # empty rooms kept ready so a crowd does not wait for a database
+SPARE = 150                                       # empty rooms kept ready so a crowd does not wait for a database
 HEADERS = {"Cache-Control": "no-store", "Referrer-Policy": "no-referrer", "X-Content-Type-Options": "nosniff"}
 CSP = ("default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; "
        "base-uri 'none'; form-action 'self'; frame-ancestors 'self' https://*.aifactory.space")
@@ -76,28 +77,28 @@ class Lounge:
         self.folder = folder or tempfile.mkdtemp(prefix="night-relay-")
         self.clock, self.limit, self.rooms = clock, limit, {}
         self.static = StaticFiles(directory=APP / "static")
+        self.packed = GZipMiddleware(self.static, minimum_size=720, compresslevel=6)
         self.spare, self._building, self._tasks = [], asyncio.Semaphore(3), []
 
     # ---- rooms -------------------------------------------------------------------------------------------------
     async def create(self, scene):
         while len(self.rooms) >= self.limit:   # the longest-idle room goes first; open screens go last
             await self.drop(min(self.rooms.values(), key=lambda r: (r.streams > 0, r.seen)))
-        room = self.spare.pop() if self.spare else await self._build()
+        room = await (self.spare.pop() if self.spare else await self._build()).open()
         room.scene, room.born, room.seen = scene, self.clock(), self.clock()
         self.rooms[room.id] = room
         return room
 
     async def _build(self):
         async with self._building:             # off the event loop: visitors already inside keep moving
-            room = await asyncio.to_thread(Room, self.folder, self.base, self.clock)
-            return await room.open()
+            return await asyncio.to_thread(Room, self.folder, self.base, self.clock)
 
     async def _stock(self):
         while True:
             with suppress(Exception):
                 while len(self.spare) < SPARE:
                     self.spare.append(await self._build())
-                    await asyncio.sleep(.05)
+                    await asyncio.sleep(.3 if self.rooms else .02)      # visitors come before the stock
             await asyncio.sleep(.5)
 
     async def drop(self, room):
@@ -195,7 +196,8 @@ class Lounge:
             await send(message)
         inner = dict(scope, path=scope["path"][len("/static"):], root_path="")
         try:
-            await self.static(inner, receive, respond)
+            text = scope["path"].endswith((".js", ".css", ".svg", ".json"))
+            await (self.packed if text else self.static)(inner, receive, respond)
         except Exception as exc:                       # StaticFiles raises HTTPException when nothing matches
             code = getattr(exc, "status_code", 500)
             await JSONResponse({"status": "NOT_FOUND"}, code, headers=HEADERS)(scope, receive, send)

@@ -219,3 +219,13 @@ def test_rooms_stay_bounded_and_open_screens_survive(tmp_path, clock):
 def test_the_public_address_must_be_an_origin(tmp_path, bad):
     with pytest.raises(ValueError):
         Lounge(bad, tmp_path)
+
+
+def test_page_files_are_compressed_and_bounded(tmp_path, clock):
+    async def story(lounge, visitor):
+        c = visitor()
+        script = await good(c.get("/static/tour.js", headers={"accept-encoding": "gzip"}))
+        assert script.headers["content-encoding"] == "gzip" and "max-age" in script.headers["cache-control"]
+        assert "content-encoding" not in (await good(c.get("/static/night.woff2"))).headers
+        await good(c.get("/static/nothing.js"), 404)
+    play(story, tmp_path, clock)
