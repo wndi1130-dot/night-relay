@@ -36,7 +36,7 @@
   // Values from .spearhead/redesign-261216/MOTION_SPEC.md §6·§7: energy kept in 1–3.2 kHz so it cuts through a loud bar,
   // nothing under 400 Hz. Our own synthesis; no game or library samples.
   const EARCONS={
-    tap:{osc:[{type:'triangle',f0:1900,f1:1200,sweep:28,a:1,d:40,gain:.5}],noise:{ms:12,type:'highpass',f:3000,gain:.18}},
+    tap:{osc:[{type:'triangle',f0:990,a:2,d:56,gain:.34},{type:'sine',f0:1705,a:1,d:26,gain:.133},{type:'sine',f0:2655,a:1,d:13,gain:.074}],lowpass:2600,noise:{ms:12,type:'bandpass',f:1850,q:3,a:1,d:10,gain:.414}},
     swoosh:{noise:{ms:220,type:'bandpass',f:600,f1:3200,q:1.2,a:40,d:180,gain:.28}},
     hop:{notes:[{f:1568,at:0},{f:1175,at:110}],type:'sine',partial:{type:'triangle',mult:2,gain:.25},a:3,d:160,gain:.45},
     declined:{osc:[{type:'triangle',f0:740,f1:587,sweep:140,a:5,d:220,gain:.35}],lowpass:2000},
