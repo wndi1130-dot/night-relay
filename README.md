@@ -1,5 +1,14 @@
 # 나이트 릴레이
 
+> **In English.** After dinner in Seoul, you scan the code on your receipt and ask the next bar or café for a free table. If the answer is no, the request moves on to the next place by itself. If it is yes, the table is held for 15 minutes and you get a number and a walking map.
+>
+> **Try it:** https://night-relay-893737404072.asia-northeast3.run.app (no login). The start page is in Korean. Scan its QR code with a phone: the phone becomes the guest and follows its own language (English, Korean, Japanese or Chinese), and the page you came from becomes the owner's screen.
+>
+> - All shops and payments are invented. No personal data is asked for.
+> - Tables are assigned by fixed rules on the server. The app does not call a generative AI model.
+> - Built by one person in December 2026 with AI coding tools, for the 2026 Seoul night economy hackathon.
+> - The tests are in `app/tests`. The public version is only built if the core tests pass.
+
 식사를 마친 일행이 계산대 영수증의 QR로 다음 가게의 지금 앉을 자리를 묻는 서비스입니다. 거절되면 손님이 다시 누르지 않아도 다음 가게로 넘어갑니다.
 
 **바로 써 보기: https://night-relay-893737404072.asia-northeast3.run.app** (로그인 없음)
