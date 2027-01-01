@@ -93,6 +93,6 @@ I haven't tested how often real shops answer, POS integration or real card payme
 
 ## License
 
-I haven't chosen a license yet. The Pretendard font is under SIL OFL 1.1 ([notice](app/static/Font-License.txt)).
+The code is under the [MIT License](LICENSE). The public data and maps keep their sources' terms. The Pretendard font is under SIL OFL 1.1 ([notice](app/static/Font-License.txt)).
 
 <sub>Made by [Gwijebi](https://wndi1130-dot.github.io/).</sub>
