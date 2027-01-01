@@ -89,6 +89,6 @@ py -3.13 -m venv app/.venv
 
 ## 라이선스
 
-라이선스는 아직 정하지 않았음. 글꼴 Pretendard는 SIL OFL 1.1을 따름([고지](app/static/Font-License.txt)).
+코드는 [MIT 라이선스](LICENSE)를 따름. 가져다 쓴 공공데이터와 지도는 각 출처의 조건을 따름. 글꼴 Pretendard는 SIL OFL 1.1을 따름([고지](app/static/Font-License.txt)).
 
 <sub>[귀제비](https://wndi1130-dot.github.io/)가 만들었음</sub>
